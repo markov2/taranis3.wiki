@@ -1,22 +1,6 @@
-# 1	  Introduction
-
-***
- 
-NCSC-NL is the Dutch National Cyber Security Centre. NCSC-NL supports the Dutch government and Dutch critical infrastructure in preventing IT-related security incidents. For this purpose, NCSC-NL scans the internet for digital threats and vulnerabilities in software and operating systems. They do so by daily keeping track of more than 1.500 sources like websites, both public and closed mailing lists, and RSS-feeds.
-
-Relevant news items and mail messages get analyzed through analysis reports. Based on these news items, NCSC-NL publishes a number of products for its target audience: advisories, End-of-Week e-mails, e-mails to internal mailing lists, and alert e-mails. The analysis reports also serve as input for a number of other products that NCSC-NL publishes, such as factsheets and white papers. 
-
-Processing and enriching large amounts of information and transforming them into various publications is an demanding task and can only be performed by using specialized tools. To ease this process, NCSC-NL developed Taranis. Taranis is completely developed in-house and is specifically designed to fit the typical workflow for a CERT organization; collecting, analyzing and publishing information. Traceability and transparency have been constant considerations in the design and development of the application.
 
 ## 1.1	Goal of this document 
 This document is aimed at functional and technical administrators of Taranis. The goal of the document is to give administrators enough information to configure and maintain a Taranis installation.
-
-## 1.2	References
-Besides this ‘Administration Guide’, there are some additional documents that will help you use Taranis in your organization:
-
-*  	The ‘Taranis 3.4 Installation Guides’, describing how to install Taranis 3.4 on CentOS or Ubuntu LTS.
-*  	The ‘Taranis 3.4 User Guide’, aimed at end users of Taranis.
-*  	The Release Notes that describe the differences between Taranis 3.3.3 and 3.4.
 
 ## 1.3	Use of Taranis
 NCSC-NL feels that Taranis can be a useful tool for other CERT organizations that more or less follow the same workflow. NCSC-NL first started sharing Taranis in 2009. Over the years, we have increasingly sought community involvement in discussing issues and bugs. More importantly, we have increasingly reached out to the growing Taranis community to determine which functionality would enrich the tool, while staying close to its goal of helping CERT-teams.
