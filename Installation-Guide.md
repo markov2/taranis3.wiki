@@ -21,7 +21,7 @@ Taranis requires several components to be installed on the operating
 system. This chapter provides step-by-step descriptions on how to install
 the application.
 
-## Hardware requirements
+## hardware requirements
 
 It is difficult to provide hard requirements regarding CPU, internal memory and disk space needed to run Taranis. We recommend a minimal configuration with around 10 GB of disk space, 1 processor with 4 cores, and 4 GB of internal RAM. 
 
@@ -48,7 +48,7 @@ no longer runs on the same server as the other Taranis components. This
 way you make sure that both your current Taranis configuration as well
 as future Taranis configurations can be handled by your infrastructure.
 
-## Supported Linux Distributions
+## supported Linux distributions
 
 Taranis installation is only supported for the latest versions of
 CentOS (currently version 7 with or without SELinux), Ubuntu (currently
@@ -60,13 +60,13 @@ NCSC will try to help you with Taranis on request, but without guarantee on succ
 
 # Before Bootstrapping
 
-## Prepare a server
+## prepare a server
 
 Install a server or VM with one of the supported operating systems. Configure a hostname.
 
 > NOTE: It is not easy to install Taranis in Docker, because we run multiple daemons. Although there are some tricks to get it work, of course.
 
-## Install if Perl not installed.
+## install Perl, if not installed.
 
 For CentOS, run "yum install perl”. 
 On Ubuntu, run "apt-get install perl-modules" 
@@ -76,29 +76,27 @@ Upgrade Perl’s CPAN.pm to at least 1.94\_63 (released in 2011) with
 perl -MCPAN -e 'install CPAN'
 ```
 
-## Configure an MTA (mail transfer agent)
+## configure an MTA (mail transfer agent)
 
 The best results are with local delivery of email.   Probably you want to configure postfix.   Look careful at the headers of sent messages, to see that it does not expose too much details about your infrastructure.
 
-## Configure a Domain Name
+## configure a Domain Name
 
 You will need a name for the web-interface of   Taranis. Please configure this  before starting the installation.
 
 # Bootstrapping Taranis
 
-## Taranis Distribution Package
+## get a Taranis distribution package
 
 Since release 3.4.0, Taranis will install under a username, by
 default **'taranis'**. You may already have an older version of Taranis
-installed on the same system, in a separate directory under **'/home**'
-or **'/opt**' (the suggestion of older installation guides)
 
-On a freshly installed host, you need to start with a Taranis distribution package. A Taranis distribution package is named as **'taranis-<version>.tar.gz'**.
+On a freshly installed host, you need to start with a Taranis distribution package. A Taranis distribution package is named as **'taranis-$version.tar.gz'**.
 
 If you have not received the bootstrap script separately, you can collect extract it from the package:
 ```bash
-root# tar xzf taranis-<version>.tar.gz   taranis-<version>/taranis-bootstrap
-root# mv taranis-<version>/taranis-bootstrap
+root# tar xzf taranis-$version.tar.gz   taranis-$version/taranis-bootstrap
+root# mv taranis-$version/taranis-bootstrap
 ```
 or
 ```bash
@@ -106,13 +104,13 @@ tara$ taranis install --version 3.4    # Newest version in 3.4
 ```
 With a recent bootstrap script, you run:
 ```bash
-root# ./taranis-bootstrap taranis-<version>.tar.gz
+root# ./taranis-bootstrap taranis-$version.tar.gz
 ```
-The bootstrap script will start with creating the user ‘taranis’ (if the name doesn’t already exist). It will unpack the sources (if not unpacked already) into **~taranis/sources/taranis-<version>**/ 
+The bootstrap script will start with creating the user ‘taranis’ (if the name doesn’t already exist). It will unpack the sources (if not unpacked already) into **~taranis/sources/taranis-$version**/ 
 
 Then it starts the install scripts which are contained in the package.
 
-## Bootstrap Options
+## bootstrap Options
 
 The more popular options of the taranis-bootstrap commands are: 
 ```
@@ -122,20 +120,20 @@ The more popular options of the taranis-bootstrap commands are:
 ```
 Install the software under this username. You can safely run very distinct releases of Taranis under different usernames on the same server.
 
-## Questions During Installation
+## questions During Installation
 
-During installation, you will get some questions. These values will get stored in** ~taranis/etc/setup-generic** or **~taranis/etc/setup-<version>** may change them later, by hand in that file, but need to rerun **"taranis install"** to effectuate them.
+During installation, you will get some questions. These values will get stored in** ~taranis/etc/setup-generic** or **~taranis/etc/setup-$version** may change them later, by hand in that file, but need to rerun **"taranis install"** to effectuate them.
 
 Also, you may get some questions from the Perl modules during the installation. You can simply accept the defaults.
 
-## Upgrading from 3.3.x to 3.4.x
+## upgrading from 3.3.x to 3.4.x
 Please, read the release notes.
 
-## Upgrading after 3.4.0
+## upgrading after 3.4.0
 When you wish to upgrade to a newer release, you have the following options:
 
   * Bootstrap with a new username: read the taranis bootstrap procedure.
-  * Share an installation under an existing username: become that user and run 'taranis install taranis-<new.version>.tar.gz'
+  * Share an installation under an existing username: become that user and run 'taranis install taranis-$new\_version.tar.gz'
   * Install from GIT under the existing username
 
 In both the second and third case, you must be careful which database
@@ -164,7 +162,9 @@ these checks via:
 tara$  taranis install --no-internet   # Skip external  checks
 ```
 
-## Solving issues during installation
+# Solving issues during installation
+
+## fixing the scripts
 
 During installation bootstrap or upgrade, you will see the scripts
 which are executed. Each installation script can be run as often as
@@ -177,7 +177,7 @@ the issue to info@ncsc.nl!)  Then simply rerun the bootstrap or install
 from the start. The modified install scripts will not get overwritten
 once unpacked.
 
-## Installation problems with Perl modules.
+## installation problems with Perl modules.
 
 Taranis uses dozens of Perl packages, which are downloaded from Perl’s
 distribution archive 'CPAN'. That does not always work flawless: sometimes
@@ -192,7 +192,7 @@ There are two ways around it:
 
 ```bash
 root#   su – taranis
-tara$   cpan -i <module>
+tara$   cpan -i $module
 ```
   * If that results in a regression test failure then attempt it again adding the ‘-f’ (force) option. Simply rerun the installation again.
 
@@ -202,7 +202,7 @@ Taranis can be configured on many different aspects. This chapter will
 guide you through the configuration options you should take a look at
 after installing Taranis.
 
-## The main configuration file
+## the main configuration file
 
 Most of the settings of Taranis can be changed in the file
 `~taranis/etc/taranis.conf.xml`. You can keep much of the default settings
@@ -226,7 +226,7 @@ After you purchased a license, you must create the license file
 
 If you don’t purchase a license, you will see a message on the bottom of every statistic you generate.
 
-## Web-based configuration 
+## web-based configuration 
 
 After you’ve performed all the basic configuration steps as outlined in
 this chapter it is time to login to the Taranis web interface and start
@@ -242,7 +242,7 @@ Start adding sources to your installation.
   * Create at least one constituent type, followed by at least one constituent group, one constituent role and one constituent individual.
   * Create another Taranis-user. You’ll need at least two users to be able to approve any product (advisory, End-of-Week)
 
-## Software/Hardware definitions (CPE)
+## software/hardware definitions (CPE)
 
 Published advisories contain information about the inflicted software and/or hardware. The international "CPE" (Common Platform Enumeration) registration contains over 120k unique identifiers.   When you want to use them all, run:
 ```bash
