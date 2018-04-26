@@ -25,15 +25,7 @@ development of the application.
 # Documentation
 
   * [Installation Guide](https://github.com/NCSC-NL/taranis3/wiki/Installation-Guide)
-
-[TARANIS Administration Guide](https://github.com/NCSC-NL/taranis3/wiki/Taranis-3.4-Administration-Guide)
-
-  * [Taranis Architecture](https://github.com/NCSC-NL/taranis3/wiki/Taranis-3.4-Administration-Guide#2--taranis-architecture)
-  * [Collecting sources](https://github.com/NCSC-NL/taranis3/wiki/Taranis-3.4-Administration-Guide#3--collect)
-  * [Configuration, command-line](https://github.com/NCSC-NL/taranis3/wiki/Taranis-3.4-Administration-Guide#4configuration-xml-files)
-  * [Configuration, web based](https://github.com/NCSC-NL/taranis3/wiki/Taranis-3.4-Administration-Guide#5--configuration-web-based)
-  * [Maintenance](https://github.com/NCSC-NL/taranis3/wiki/Taranis-3.4-Administration-Guide#6--maintenance)
-
+  * [Administration Guide](https://github.com/NCSC-NL/taranis3/wiki/Administration-Guide)
   * Taranis Release Notes: (include migration information)
      * [3.4.0 Release notes](https://github.com/NCSC-NL/taranis3/wiki/Release-Notes-3.4.0)
      * 3.4.1
