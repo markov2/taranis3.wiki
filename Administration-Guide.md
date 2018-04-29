@@ -3,7 +3,7 @@ This document is aimed at functional and technical administrators of
 Taranis. The goal of the document is to give administrators enough
 information to configure and maintain a Taranis installation.
 
-## Use of Taranis
+## The application of Taranis
 NCSC-NL feels that Taranis can be a useful tool for other CERT
 organizations that more or less follow the same workflow. NCSC-NL first
 started sharing Taranis in 2009. Over the years, we have increasingly
@@ -19,6 +19,8 @@ find more information on this license on the European Commission website .
 ## How to use this Administration Guide
 This guide describes components of Taranis that are typically used by
 Taranis administrators.
+
+1. [Taranis Architecture](Administration-Guide/Architecture)
 
 # Taranis architecture
  
@@ -78,10 +80,7 @@ Combining the five phase workflow and the design principles has resulted in the 
 
 _Figure: Taranis architecture_
 
-![TaranisArchitecture](https://www.dropbox.com/home/public/business/NCSC/AdminGuide?preview=image013.png)
-
-
-The basis of the architecture of figure 2-1 is formed by the different steps of the workflow (collect-assess-analyze-write-publish). The process is started by different kinds of input as HTML and POP3 and ends with different products as part of the publish phase. 
+The basis of the architecture is formed by the different steps of the workflow (collect-assess-analyze-write-publish). The process is started by different kinds of input as HTML and POP3 and ends with different products as part of the publish phase. 
 
 On top of the different steps in the workflow, you can see the User Interface (UI) and authorization framework. The idea behind this is that all of the steps are supported through the same interface and the same uniform authorization framework. 
 
@@ -196,9 +195,9 @@ With debugging enabled, the Collector shows information about the parser used fo
 ## Using cookies
 The Collector supports the use of a cookie jar to automatically insert cookie information when checking a source. This is useful when you want to add a source that requires authentication based on a cookie. Cookie information is kept in: `~/var/collector/cookie_jar.txt`
 
-When  you add a new source, let’s say www.thissiterequirescookies.com, you first add this source through the Taranis web interface (‘Configuration’  ‘Taranis Sources’; see chapter 4 for more information about adding sources). After that, you add the cookie to the cookie jar. Below is an example of a cookie for this website:
+When  you add a new source, let’s say www.thissiterequirescookies.com, you first add this source through the Taranis web interface (‘Configuration’ / ‘Taranis Sources’; see chapter 4 for more information about adding sources). After that, you add the cookie to the cookie jar. Below is an example of a cookie for this website:
 ```
-Set-Cookie3: myid=123abc; path=”/”; 
+Set-Cookie3: myid=123abc; path='/'; 
 domain=.thissiterequirescookies.com; version=0
 ```
 
@@ -206,7 +205,7 @@ If you configure a rule like this, the Collector will send this cookie with ever
 
 Every line in the cookie jar is constructed as follows:
 ```
-Set-Cookie3: \<name\>=\<value\>; \<extra_option\>=\<extra_value\>; 
+Set-Cookie3: <name>=<value>; <extra_option>=<extra_value>; 
 [...]
 ```
 
@@ -223,17 +222,15 @@ Cookie properties:
   * **version:** The cookie-spec version number (0).
 
 ## Troubleshooting
-If you experience problems with the Collector, the best thing to do is to start it manually and see what happens. If you experience problems with specific sources, you should use the debugging options described in §3.3.
+If you experience problems with the Collector, the best thing to do is to start it manually and see what happens. If you experience problems with specific sources, you should use the debugging options.
 
 The Collector will log  any problems with sources to the Taranis database. You can check the Collector-log through the Taranis web interface (‘Configuration’  ‘Collector Error Logging’).
 
 _Figure: Collector errors_
  
-Every error reported by the Collector has an error type. In the above example, the Collector ran into a C012-error which means that this source results in items with hyperlinks that are too long. Most of the error codes are closely linked to standard HTTP error codes. The table below describes all the possible errors.
+Every error reported by the Collector has an error type. In the above example, the Collector ran into a C012-error which means that this source results in items with hyperlinks that are too long. Most of the error codes are closely linked to standard HTTP error codes.
 
-_Table: Collector error codes_
-
-Code	Description
+Collector error codes:
 * C000	Unknown error
 * C001	Time-out
 * C010	IMAP/POP3 connection error
@@ -264,16 +261,16 @@ The Collect phase is implemented Taranis offers a lot of configuration options, 
 The Taranis XML configuration files can be found in the ~/var directory of your taranis user. As a Taranis administrator you should become familiar with at least a few of those configuration files, especially these files that cannot be alterd through the Taranis web interface. 
 
 Different configuration files along with a short description of their purpose and whether or not you should edit these files by hand:
-* **~/etc/taranis.conf.xml:**	The main Taranis configuration file. It contains core settings, like database connection details and e-mail settings. It also list the exact location of the other config files.
-* **~/var/dashboard.layout.xml:**	Influences the working of the Taranis dashboard. Controls e.g. the item categories shown in the tag cloud.	 
-* **~/var/website/ entitlements.xml:**	Controls the authorizations that roles have on the different Taranis components and options.	 
-* **~/var/dashboard/tagcloud_blacklist.xml:**	Words not to be included in the tagcloud on the dashboard	 
-* **~/var/collector/ identifiers.xml:**	To be able to automatically extract unique identifiers from items, this file contains regular expressions for well-known identifiers. Add your own definitions for missing identifiers. Edited through the Taranis web interface.
-* **~/var/publications/templates.xml:**	Defines the templates that are used by Taranis to create default products.	 
-* **~/var/website/ path.shortcuts.html:**	Contains shortcuts so that users can create bookmarks to often used parts of the Taranis web interface.	 
-* **~/var/stats/external.xml:**	Defines external statistics to be downloaded to the Taranis server. These statistics will show up in the Taranis web interface once downloaded.	 
-* **~/var/collector/strips.xml:**	Sometimes using regular expressions for identifiers on items can result in undesired identifiers. By using strips you can strip off parts of a webpage before looking for identifiers. Edited through the Taranis web interface.	 
-* **~/var/tools/external.xml:**	Defines the tools plugged into Taranis. Edited through the Taranis web interface.	 
+* **~/etc/taranis.conf.xml**	The main Taranis configuration file. It contains core settings, like database connection details and e-mail settings. It also list the exact location of the other config files.
+* **~/var/dashboard.layout.xml**	Influences the working of the Taranis dashboard. Controls e.g. the item categories shown in the tag cloud.	 
+* **~/var/website/ entitlements.xml**	Controls the authorizations that roles have on the different Taranis components and options.	 
+* **~/var/dashboard/tagcloud_blacklist.xml**	Words not to be included in the tagcloud on the dashboard	 
+* **~/var/collector/ identifiers.xml**	To be able to automatically extract unique identifiers from items, this file contains regular expressions for well-known identifiers. Add your own definitions for missing identifiers. Edited through the Taranis web interface.
+* **~/var/publications/templates.xml**	Defines the templates that are used by Taranis to create default products.	 
+* **~/var/website/ path.shortcuts.html**	Contains shortcuts so that users can create bookmarks to often used parts of the Taranis web interface.	 
+* **~/var/stats/external.xml**	Defines external statistics to be downloaded to the Taranis server. These statistics will show up in the Taranis web interface once downloaded.	 
+* **~/var/collector/strips.xml**	Sometimes using regular expressions for identifiers on items can result in undesired identifiers. By using strips you can strip off parts of a webpage before looking for identifiers. Edited through the Taranis web interface.	 
+* **~/var/tools/external.xml**	Defines the tools plugged into Taranis. Edited through the Taranis web interface.	 
 
 As you can see from the list above, not all XML files are meant to be edited by hand or not meant to be edited at all. The next paragraphs describe those files that you should or could edit in more detail.
 
@@ -548,7 +545,7 @@ _Figure: Dashboard tag cloud_
  
 You can control the tags that are included in the tag cloud by specifying the news categories that should be included in the tag cloud. Specifying these categories works in the same way as specifying the categories for the unread items.
 
-## 4.4	shortcuts.xml
+## shortcuts.xml
 Taranis handles all requests from clients through a single URL.  This makes it impossible for users to bookmark specific pages of Taranis. In order to give users the possibility to use bookmarks, Taranis supports the use of shortcuts. An example shortcut is shown below:
 
 ```xml
@@ -608,7 +605,7 @@ Per statistic, you have to specify the following information:
 *  	Link (\<link\>). A link to the page where this image will be downloaded from. Users will be redirected to this link if they click on the image in the Taranis web interface.
 *  	Image (\<image\>).  The URI of the image-file to be downloaded.
 *  	Mean Time Between Checks (\<mtbc\>). Just as with regular sources, this parameter defines how often a fresh version of the image file must be downloaded. MTBC is defined in minutes. If you want an image file to be downloaded every hour you must specify a MTBC of 60.
-*  	Source (\<source\>). Name of the source. This name must match an icon file in source_icons .
+*  	Source (\<source\>). Name of the source. This name must match an icon file in `source_icons`.
 *  	Category (\<category\>). The category for the statistic.
 
 # Configuration (web based)
@@ -841,24 +838,25 @@ Let’s assume the page we are parsing is the same as the one before, but starts
 
 _Figure_
 
-If we were to parse the webpage with the parser we just defined, not only would we see the messages we need, but also the ‘Unwanted content’ message at the top of the page. To prevent this, we configure to first strip of all the contents starting at \<head\> and ending at \</ul\>.  This way, the unwanted content is removed before parsing. The resulting parser configuration in Taranis is:
+If we were to parse the webpage with the parser we just defined, not only would we see the messages we need, but also the ‘Unwanted content’ message at the top of the page. To prevent this, we configure to first strip of all the contents starting at `<head>` and ending at `</ul>`.  This way, the unwanted content is removed before parsing. The resulting parser configuration in Taranis is:
 
 _Figure: Parser example_
 
-### 5.9.3	 Strips
+### Strips
 By using ID patterns in combination with the ‘Check ID’ feature with sources, Taranis will automatically parse all IDs with a given item. Sometimes, you will receive ‘false positives’ because a webpage shows IDs that are related to some other message. An example of such a webpage:
 
 _Figure: False positives on IDs_
 
 Above example shows a web interface for a mailing list, in this case the former ‘Full Disclosure’ list. The web interface not only shows the current message, but also references to other messages posted on the list (‘Prev by Date’ and ‘Next by Date’). If these references contain an ID, these IDs will be added to an item. If you want to prevent this, you can configure strips. By using a strip you make sure that unwanted content is stripped from an item before Taranis will search for IDs.
 
-The figure belowshows an example of a strip. You can specify a maximum of three strips per host (strip 0, strip 1 and strip 2). Each strip is a regular expression describing the contents that should be stripped off. The strip definition of figure 5-17 specifies that all content from `\<HTML\>…` to `END PGP…` should be stripped off in case the hostname is equal to `lists.vmware.com`.
+The figure belowshows an example of a strip. You can specify a maximum of three strips per host (strip 0, strip 1 and strip 2). Each strip is a regular expression describing the contents that should be stripped off. The strip definition of figure 5-17 specifies that all content from `<HTML>…` to `END PGP…` should be stripped off in case the hostname is equal to `lists.vmware.com`.
 
 _Figure: Strip example_
 
 When checking items for IDs, Taranis will automatically apply all relevant strips to the page.
 
 ### ID patterns
+
 One of the prime goals of Taranis is to link different items, analyses, and publications with each other, based on common identifiers. When different news sources report about a vulnerability and include the same identifier in their report, it is simple to link these reports and to find-out whether or not you already created a publication for it. In order to extract identifiers from news items, you must define patterns for these identifiers first. By default, Taranis already has patterns for some of the most used identifier types like CVE-ID.
 
 An identifier pattern is a Perl5 regular expression. Every identifier pattern has three properties: the name, the pattern, and an optional substitution. The substitution also is a regular expression that serves to substitute parts of the item in order to be able to extract identifier patterns. An example identifier pattern for Adobe security advisories:
@@ -1087,10 +1085,11 @@ The strength of templates lies in the fact that you can easily create publicatio
 
 When describing vulnerabilities and solutions, for example, you will regularly see updates from the same vendor. The texts you use to describe these solutions are often the same. To ease this process you decide to create a template to describe an update from Ubuntu. The text you use for Ubuntu-updates is something like this:
 
-Ubuntu released updates for Ubuntu 12.04 LTS to resolve this issue. You can install these updates by using 'apt-get update' and 'apt-get upgrade'. More information about the vulnerability can be found here:
-`http://www.ubuntu.com/usn/USN-1439-1`
+```
+Ubuntu released updates for Ubuntu 12.04 LTS to resolve this issue. You can install these updates by using 'apt-get update' and 'apt-get upgrade'. More information about the vulnerability can be found here: http://www.ubuntu.com/usn/USN-1439-1
+```
 
-You can create a template for the text shown above by choosing “Publication Templates” from the main configuration screen and then clicking   . The window that will open, allows you to specify some general properties of the template you’re about to create.
+You can create a template for the text shown above by choosing “Publication Templates” from the main configuration screen and then clicking ???. The window that will open, allows you to specify some general properties of the template you’re about to create.
 
 _Figure: New publication template_
 
@@ -1131,9 +1130,7 @@ Now that we defined these two variables, we will have to tell Taranis what kind 
 
 The input type of the variables is defined in the **\<fields\>** container. For the Ubuntu version we want to show a list of supported versions that can be checked by the user:
 ```
-<fld_ubuntuversion desc="Ubuntu 
-version(s)">multiple:10.04 LTS:11.10:12.04 
-LTS</fld_ubuntuversion>
+<fld_ubuntuversion desc="Ubuntu version(s)">multiple:10.04 LTS:11.10:12.04 LTS</fld_ubuntuversion>
 ```
 
 Each variable must be represented as an XML-tag. The description for the variable is stored in the desc-attribute. Between the variable tags, the user can specify the type of input field (textarea, text, dropdown, radio or multiple). Properties for the input field are placed behind the type-indicator, divided by colons.
@@ -1141,9 +1138,9 @@ Each variable must be represented as an XML-tag. The description for the variabl
 Example	Result:
 * **textarea:10:20** Shows a text area with 10 columns and 20 rows.
 * **text:10** Shows a textbox with size 10.
-* **dropdown:a:b:c** Shows a dropdown list with values ‘a’, ‘b’ and ‘c’.
-* **radio:a:b:c** Shows three radio buttons with values ‘a’, ‘b’ and ‘c’.
-* **multiple:a:b:c** Shows three checkboxes with values ‘a’, ‘b’ and ‘c’.
+* **dropdown\:a\:b:c** Shows a dropdown list with values ‘a’, ‘b’ and ‘c’.
+* **radio\:a\:b:c** Shows three radio buttons with values ‘a’, ‘b’ and ‘c’.
+* **multiple\:a\:b:c** Shows three checkboxes with values ‘a’, ‘b’ and ‘c’.
 
 To configure our Ubuntu-template we enter the following XML into the ‘Template’ tab:
 ```xml
@@ -1303,7 +1300,7 @@ _Figure: Manage CVE download files_
 
 Use the add URL link to add additional URL’s. The descriptions are downloaded and processed with `taranis cve descriptions`.
 
-### 5.13.4	CVE Templates
+### CVE Templates
 CVE descriptions can be very similar for vulnerabilities that are related to each other. In such a case you can use a CVE Template. A new template can be added with the ???-button. 
 
 # Maintenance
