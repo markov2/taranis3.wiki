@@ -20,7 +20,7 @@ find more information on this license on the European Commission website .
 This guide describes components of Taranis that are typically used by
 Taranis administrators.
 
-1. [Taranis Architecture](Administration-Guide/Architecture)
+1. [Taranis Architecture](Administration-Guide-Architecture)
 
 # Taranis architecture
  
