@@ -23,5 +23,5 @@ Taranis administrators.
 1. [Taranis Architecture](Administration-Guide-Architecture)
 2. [Collecting Assess Items](Administration-Guide-Collector)
 3. [Configuration (via CLI)](Administration-Guide-ConfigCLI)
-4. [Configuration (Graphical)](Administration-Guide-Configure)
+4. [Configuration (Graphical)](Administration-Guide-ConfigWeb)
 5. [Maintenance](Administration-Guide-Maintenance)
