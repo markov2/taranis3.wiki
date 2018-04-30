@@ -1,0 +1,21 @@
+We need your feedback on issues which arise during the installation of
+Taranis.  Please contact us when the hints below are insufficient.
+
+= fixing the scripts =
+
+During installation bootstrap or upgrade, you will see the scripts which are executed. Each installation script can be run as often as you want: they will attempt to make minimal changes into the desired situation. Any failure will cause installation to stop.
+
+The lines before the error message show which script fails. You can ask our help to fix the script or attempt it yourself (please report the issue to info@ncsc.nl!) Then simply rerun the bootstrap or install from the start. The modified install scripts will not get overwritten once unpacked.
+
+= installation problems with Perl modules =
+
+Taranis uses dozens of Perl packages, which are downloaded from Perl’s distribution archive 'CPAN'. That does not always work flawless: sometimes packages do not install smoothly. When you encounter installation problems, please inform us.
+
+There are two ways around it:
+
+# Most Perl modules we install from CPAN are also available as package from your Linux distribution. When you install it that way, the Taranis installation will not attempt to install the module anymore.
+# Become user 'taranis' and install the module by hand, before attempting the bootstrap/install again:
+<source lang="bash">root#   su – taranis
+tara$   cpan -i $module
+</source>
+If that results in a regression test failure then attempt it again adding the <code>-f</code> (force) option. Simply rerun the installation again.
