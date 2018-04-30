@@ -6,7 +6,7 @@ NCSC-NL feels that Taranis can be a useful tool for other CERT organizations tha
 
 That’s why NCSC-NL decided to make Taranis available to the community free of charge under the European Union Public License (EUPL). You can find more information on this license on the European Commission website .
 
-# [[Prepare a System]]
+# [[Install-Prepare-a-System|Prepare a System]]
 
 = Bootstrapping Taranis =
 
