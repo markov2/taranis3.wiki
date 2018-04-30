@@ -66,7 +66,7 @@ Call the Collector with the <code>--help</code>  switch to get an overview of th
     ~ tools        run-backends
 </source>
 
-== Debugging ==
+== debugging ==
 
 The only switch that might need some more explanation is the <code>--debug</code> switch, witch is used for troubleshooting purposes. For example, when source (‘SourceA’) is experiencing problems, you can tell the Collector to exclusively check this source and present detailed findings:
 
