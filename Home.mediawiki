@@ -6,7 +6,7 @@ Processing and enriching large amounts of information and transforming them into
 
 = Documentation =
 
-* [[Install:|Installation Guide]]
+* [[Installallation-Guide:Overview|Installation Guide]]
 * [[Administration-Guide|Administration Guide]]
 * Taranis Release Notes: (includes migration information)
 ** [[Release-Notes-3.4.0|3.4.0 Release notes]]
