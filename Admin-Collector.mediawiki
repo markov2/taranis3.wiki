@@ -77,18 +77,18 @@ With this switch, the Collector will ignore all other sources configured. The Co
 <pre>
 processing PHP http://www.php.net/news.rss
 $VAR1 = {
-category =&gt; 'security-vuln',
-clustering_enabled =&gt; 0,
-collector_id =&gt; 2,
-contains_advisory =&gt; 0,
-enabled =&gt; 1,
-fullurl =&gt; 'http://www.php.net/news.rss',
-language =&gt; 'en',
-mtbc =&gt; 60,
-mtbc_random_delay_max =&gt; 0,
-parser =&gt; 'xml',
-sourcename =&gt; 'PHP',
-use_keyword_matching =&gt; 0,
+category => 'security-vuln',
+clustering_enabled => 0,
+collector_id => 2,
+contains_advisory => 0,
+enabled => 1,
+fullurl => 'http://www.php.net/news.rss',
+language => 'en',
+mtbc => 60,
+mtbc_random_delay_max => 0,
+parser => 'xml',
+sourcename => 'PHP',
+use_keyword_matching => 0,
 [...]
 };
 request http://www.php.net/news.rss
@@ -107,7 +107,7 @@ With debugging enabled, the Collector shows information about the parser used fo
 
 The Collector supports the use of a cookie jar to automatically insert cookie information when checking a source. This is useful when you want to add a source that requires authentication based on a cookie. Cookie information is kept in: <code>~/var/collector/cookie_jar.txt</code>
 
-When you add a new source, let’s say www.thissiterequirescookies.com, you first add this source through the Taranis web interface (''Configuration -&gt; Taranis Sources''). After that, you add the cookie to the cookie jar. Below is an example of a cookie for this website:
+When you add a new source, let’s say <code>www.thissiterequirescookies.com</code>, you first add this source through the Taranis web interface (''Configuration -&gt; Taranis Sources''). After that, you add the cookie to the cookie jar. Below is an example of a cookie for this website:
 
 <pre>Set-Cookie3: myid=123abc; path='/'; 
 domain=.thissiterequirescookies.com; version=0</pre>
