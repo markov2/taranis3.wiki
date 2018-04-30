@@ -1,8 +1,8 @@
 The Collect phase is implemented Taranis offers a lot of configuration options, both through the web interface as through files on the file system. This chapter describes the options contained in the files.
 
-== Location of the configuration files ==
+= Location of the configuration files =
 
-The Taranis XML configuration files can be found in the ~/var directory of your taranis user. As a Taranis administrator you should become familiar with at least a few of those configuration files, especially these files that cannot be alterd through the Taranis web interface.
+The Taranis XML configuration files can be found in the <code>~/var</code> directory of your taranis user. As a Taranis administrator you should become familiar with at least a few of those configuration files, especially these files that cannot be alterd through the Taranis web interface.
 
 Different configuration files along with a short description of their purpose and whether or not you should edit these files by hand:
 ; ~/etc/taranis.conf.xml
@@ -51,7 +51,7 @@ Parameters in the main Taranis configuration file:
 : Reference to the XML Schema Definition (XSD) used to create XML versions of advisories.
 
 ; analyze_published_status
-Statuses that are considered ‘end statuses’ by Taranis. These settings are used by Taranis for statistical purposes. The string specified here should be a subset of the statuses specified in analyze_status_options.
+: Statuses that are considered ‘end statuses’ by Taranis. These settings are used by Taranis for statistical purposes. The string specified here should be a subset of the statuses specified in analyze_status_options.
 
 ; analyze_status_options
 : Subset of analyse statuses which will be offered to the user by the web-interface. Available options are: pending, done, eow, eow done, skipped, waiting and joined.
@@ -275,7 +275,7 @@ Statuses that are considered ‘end statuses’ by Taranis. These settings are u
 ; webroot
 : Directory of the Taranis web root.
 
-== dashboard.xml ==
+= File dashboard.xml =
 
 The <code>dashboard.xml</code> file contains attributes for the creation of the dashboard screen that is visible upon login and the minified dashboard on the right side of the screen.
 
@@ -308,7 +308,7 @@ Taranis handles all requests from clients through a single URL. This makes it im
 
 Administrators can add their own shortcuts based on the desires of their users. Let’s go through an example to illustrate how this works. Let’s assume users want to bookmark the WHOIS tool. This is not possible by default, so the administrator decides to add a bookmark. First, the administrator needs to find out where the WHOIS script is located at: <code>~taranis/scripts/mod_tools/whois/whois.pl</code>
 
-The module name is mod_tools and the scriptname is whois.pl. The string <code>mod\_</code> is stripped of the module name and “.pl” is stripped off the script name so that the resulting attributes are:
+The module name is mod_tools and the scriptname is whois.pl. The string <code>mod_</code> is stripped of the module name and “.pl” is stripped off the script name so that the resulting attributes are:
 
 <source lang="xml"><modname>tools</modname>
 <scriptname>whois</scriptname></source>
