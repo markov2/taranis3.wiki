@@ -339,10 +339,15 @@ Editing the list of externally stored statistics is not (yet) possible through t
 This XML-file contains a list of all statistics to be downloaded. Each statistic is defined in &lt;stat&gt; container. To add new statistics, add a new container to the configuration file, and supply the information required.
 
 Per statistic, you have to specify the following information:
-* Description (&lt;description&gt;). Description of the statistic, to be displayed above the image.
-* Link (&lt;link&gt;). A link to the page where this image will be downloaded from. Users will be redirected to this link if they click on the image in the Taranis web interface.
-* Image (&lt;image&gt;). The URI of the image-file to be downloaded.
-* Mean Time Between Checks (&lt;mtbc&gt;). Just as with regular sources, this parameter defines how often a fresh version of the image file must be downloaded. MTBC is defined in minutes. If you want an image file to be downloaded every hour you must specify a MTBC of 60.
-* Source (&lt;source&gt;). Name of the source. This name must match an icon file in <code>source_icons</code>.
-* Category (&lt;category&gt;). The category for the statistic.
-
+; description
+: Description of the statistic, to be displayed above the image.
+; link
+: A link to the page where this image will be downloaded from. Users will be redirected to this link if they click on the image in the Taranis web interface.
+; image
+: The URI of the image-file to be downloaded.
+; mtbc
+: Mean Time Between Checks. Just as with regular sources, this parameter defines how often a fresh version of the image file must be downloaded. MTBC is defined in minutes. If you want an image file to be downloaded every hour you must specify a MTBC of 60.
+; source
+: Name of the source. This name must match an icon file in <code>source_icons</code>.
+; category
+: The category for the statistic.
