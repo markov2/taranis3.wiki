@@ -387,36 +387,36 @@ Depending on the status (color) of the item, you can perform different actions:
 The status of each item is based on various factors. With every item on the import list, Taranis will check whether it can match the item based on CPE and/or name, and whether or not the item is in use by any of the other Constituents. Depending on the results, every item is colored green, orange and red.
 
 {| class="wikitable"
- |+ All possible import statuses for items
- ! style="text-align: left" | CPE-match
- ! Exact match
- ! In use
- !
- |-
- | Yes || Yes || Yes
- | Taranis found a match on both CPE-ID and name. This product is already in use by another Constituent so it is safe to link this item
- |-
- | Yes || Yes || No
- | Although Taranis found a match on both CPE-ID and name, attention is required because this product isn’t used by any of the other Constituents.
- |-
- | Yes || No  || Yes
- | Taranis found a match based on CPE-ID and the product is already in use. We can link it without intervention.
- |-
- | Yes || No  || No
- | Taranis found a match based on CPE-ID but the product is not in use by any of the other Constituents.
- |-
- | No  || Yes || Yes
- | Taranis found a match (based on name) and this product is in use by at least one of the other Constituents. It is safe to link without intervention.
- |-
- | No  || Yes || No
- | Taranis found a match (based on name) but this product is not yet in use by any of the other Constituents.
- |-
- | No  || No  || Yes
- | This situation cannot occur: a product that is in use but is not listed in the soft-/hardware list.
- |-
- | No  || No  || No
- | The product is not known by Taranis. You must first add a new item to the soft-/hardware list before you can import this item.
- |}
+|+ All possible import statuses for items
+! style="text-align: left" | CPE-match
+! Exact match
+! In use
+!
+|-
+| Yes || Yes || Yes
+| Taranis found a match on both CPE-ID and name. This product is already in use by another Constituent so it is safe to link this item
+|-
+| Yes || Yes || No
+| Although Taranis found a match on both CPE-ID and name, attention is required because this product isn’t used by any of the other Constituents.
+|-
+| Yes || No  || Yes
+| Taranis found a match based on CPE-ID and the product is already in use. We can link it without intervention.
+|-
+| Yes || No  || No
+| Taranis found a match based on CPE-ID but the product is not in use by any of the other Constituents.
+|-
+| No  || Yes || Yes
+| Taranis found a match (based on name) and this product is in use by at least one of the other Constituents. It is safe to link without intervention.
+|-
+| No  || Yes || No
+| Taranis found a match (based on name) but this product is not yet in use by any of the other Constituents.
+|-
+| No  || No  || Yes
+| This situation cannot occur: a product that is in use but is not listed in the soft-/hardware list.
+|-
+| No  || No  || No
+| The product is not known by Taranis. You must first add a new item to the soft-/hardware list before you can import this item.
+|}
 
 Every import will most probably result in issues that need to be resolved before the list can be linked to the Constituent group. The list of all open issues can be seen by just opening Photo management again. All open issues are indicated with a red background:
 
@@ -468,72 +468,72 @@ Taranis supports a granular authorization framework in which users can get acces
 A role is used to group a list of entitlements and to specify the exact rights on this entitlement. Possible rights on an entitlement are “Read” (R), “Write” (W) and “Execute (X). When a user has for example only Read-access to items he or she can read the items collected but cannot change the status of these items.
 
 {| class="wikitable"
- |+ Current entitlements
- |-
- | admin_generic || Defines access to generic administration features
- |-
- | analysis || Analyses
- |-
- | configuration_generic || Item categories, collector logs, ID patterns
- |-
- | configuration_parser || Parser definitions
- |-
- | configuration_strips || &lt;currently not in use&gt;
- |-
- | Constituent_groups || Constituent groups, soft-/hardware linked to Constituent groups
- |-
- | Constituent_individuals || Constituent individuals, Constituent roles
- |-
- | cve || CVE Descriptions
- |-
- | damage_description || Damage descriptions
- |-
- | entitlements || &lt;currently not in use&gt;
- |-
- | dossiers || The dossier functionality
- |-
- | generic || Basic access (required for every user)
- |-
- | item_analysis || Items from assessment to analyze, bulk analysis, multiple analyses
- |-
- | items || Items
- |-
- | membership || &lt;currently not in use&gt;
- |-
- | photo_import || Photo management features under Configuration
- |-
- | publication || Publications, soft-/hardware list, publishing, calling lists
- |-
- | publication_template || Publication templates
- |-
- | publication_type || &lt;currently not in use&gt;
- |-
- | report || Report functionality
- |-
- | rest_level_1-4 || Access to the REST API
- |-
- | role_right || Roles, role rights
- |-
- | roles || Roles, role rights
- |-
- | soft_hard_usage || &lt;currently not in use&gt;
- |-
- | software_hardware || Soft-/hardware types, soft-/hardware list
- |-
- | sources_errors || &lt;currently not in use&gt;
- |-
- | sources_items || Sources, strips
- |-
- | sources_stats || Statistics
- |-
- | tools || Tools
- |-
- | user_action || User actions
- |-
- | user_role || User roles, users
- |-
- | users || Users
- |}
+|+ Current entitlements
+|-
+| admin_generic || Defines access to generic administration features
+|-
+| analysis || Analyses
+|-
+| configuration_generic || Item categories, collector logs, ID patterns
+|-
+| configuration_parser || Parser definitions
+|-
+| configuration_strips || &lt;currently not in use&gt;
+|-
+| Constituent_groups || Constituent groups, soft-/hardware linked to Constituent groups
+|-
+| Constituent_individuals || Constituent individuals, Constituent roles
+|-
+| cve || CVE Descriptions
+|-
+| damage_description || Damage descriptions
+|-
+| entitlements || &lt;currently not in use&gt;
+|-
+| dossiers || The dossier functionality
+|-
+| generic || Basic access (required for every user)
+|-
+| item_analysis || Items from assessment to analyze, bulk analysis, multiple analyses
+|-
+| items || Items
+|-
+| membership || &lt;currently not in use&gt;
+|-
+| photo_import || Photo management features under Configuration
+|-
+| publication || Publications, soft-/hardware list, publishing, calling lists
+|-
+| publication_template || Publication templates
+|-
+| publication_type || &lt;currently not in use&gt;
+|-
+| report || Report functionality
+|-
+| rest_level_1-4 || Access to the REST API
+|-
+| role_right || Roles, role rights
+|-
+| roles || Roles, role rights
+|-
+| soft_hard_usage || &lt;currently not in use&gt;
+|-
+| software_hardware || Soft-/hardware types, soft-/hardware list
+|-
+| sources_errors || &lt;currently not in use&gt;
+|-
+| sources_items || Sources, strips
+|-
+| sources_stats || Statistics
+|-
+| tools || Tools
+|-
+| user_action || User actions
+|-
+| user_role || User roles, users
+|-
+| users || Users
+|}
 
 The ‘Rights’ tab for a role shows all the entitlements along with three checkboxes (R, W, X) and sometimes a particularization.
 
