@@ -1,0 +1,49 @@
+Taranis can be configured on many different aspects. This chapter will guide you through the configuration options you should take a look at after installing Taranis.
+
+= The main configuration file =
+
+Most of the settings of Taranis can be changed in the file <code>~taranis/etc/taranis.conf.xml</code>. You can keep much of the default settings in this file, but not all of them. Please see the Administration Guide for a list of the settings that you should review at this time.
+
+= Graphs via ChartDirector =
+
+Taranis optionally offers extensive statistics on all the information stored and produced. These statistics can be shown through different types of charts like pie charts and bar charts. Taranis makes use of ChartDirector to produce these graphs.
+
+If you want to make use of these statistics, you are required to
+[[http://www.advsofteng.com/purchase.html|purchase a ChartDirector license]] through the website of Advanced Software Engineering (ASE).
+
+After you purchased a license, you must create the license file <code>chartdir.lic</code> with the license key you received and place it here: <code>~taranis/etc/chartdir.lic</code>
+
+If you don’t purchase a license, you will see a message on the bottom of every statistic you generate.
+
+= Web-based configuration =
+
+After you’ve performed all the basic configuration steps as outlined in this chapter it is time to login to the Taranis web interface and start adding sources, parsers, users, etc. Please refer to the [[Administration Guide]] for more information or the configuration options Taranis offers. We advise you to at least configure the following items in Taranis before actual use.
+
+See the administration for details on these items:
+* Compile a list of possible damage descriptions if you plan to use the advisory-functionality of Taranis.
+* Create at least one constituent type, followed by at least one constituent group, one constituent role and one constituent individual.
+* Create another Taranis-user. You’ll need at least two users to be able to approve any product (advisory, End-of-Week)
+
+= Software/hardware definitions (CPE) =
+
+Published advisories contain information about the inflicted software and/or hardware. The international CPE (Common Platform Enumeration) registration contains over 120k unique identifiers. When you want to use them all, run:
+
+<source lang="bash">
+tara$ taranis cpe dictionary --versions
+</source>
+This action can take up to five minutes or longer depending on your environment.
+
+One complication with using CPEs, is that products have many versions, which are each represented as separate record. For example, when you want to link “any linux kernel version” to an advisory, you have to link over 2100 CPEs.
+
+For the purpose of Taranis, it is sufficient to work without all the detailed version numbers. The number of products decreases to 18k. To use the simplified CPEs, run:
+
+<source lang="bash">
+# --no-versions is default
+tara$ taranis cpe dictionary
+</source>
+In either case, put your dictionary import in cron for your taranis user. Run this at least once a month.
+
+Alternatively you may choose to add your own definitions via the web-interface. Via ''Taranis configuration -&gt; publication configuration -&gt; Software/Hardware'', the product specification can be added manually. You may delete (hide) items you do not want to use anymore, even when they were imported as dictionary.
+
+Please refer to the [[Administration Guide]] for more information.
+
