@@ -74,20 +74,21 @@ The only switch that might need some more explanation is the <code>--debug</code
 
 With this switch, the Collector will ignore all other sources configured. The Collector will show a lot of debugging information as shown below:
 
-<pre>processing PHP http://www.php.net/news.rss
+<pre>
+processing PHP http://www.php.net/news.rss
 $VAR1 = {
-category =\&gt; 'security-vuln',
-clustering_enabled =\&gt; 0,
-collector_id =\&gt; 2,
-contains_advisory =\&gt; 0,
-enabled =\&gt; 1,
-fullurl =\&gt; 'http://www.php.net/news.rss',
-language =\&gt; 'en',
-mtbc =\&gt; 60,
-mtbc_random_delay_max =\&gt; 0,
-parser =\&gt; 'xml',
-sourcename =\&gt; 'PHP',
-use_keyword_matching =\&gt; 0,
+category =&gt; 'security-vuln',
+clustering_enabled =&gt; 0,
+collector_id =&gt; 2,
+contains_advisory =&gt; 0,
+enabled =&gt; 1,
+fullurl =&gt; 'http://www.php.net/news.rss',
+language =&gt; 'en',
+mtbc =&gt; 60,
+mtbc_random_delay_max =&gt; 0,
+parser =&gt; 'xml',
+sourcename =&gt; 'PHP',
+use_keyword_matching =&gt; 0,
 [...]
 };
 request http://www.php.net/news.rss
@@ -97,7 +98,9 @@ title: PHP 7.1.10 Release Announcement
 description: The PHP development team announces the immediate [...]
 Vx5UKkFNoRKALFsdCH2jpw Exists in table item
 title: PHP 7.2.0 Release Candidate 3 Released
-[...]</pre>
+[...]
+</pre>
+
 With debugging enabled, the Collector shows information about the parser used for the specific source as well as an overview of all the news items collected.
 
 = Using cookies =
@@ -113,17 +116,17 @@ If you configure a rule like this, the Collector will send this cookie with ever
 
 Every line in the cookie jar is constructed as follows:
 
-<pre>Set-Cookie3: &lt;name&gt;=&lt;value&gt;; &lt;extra_option&gt;=&lt;extra_value&gt;; 
+<pre>Set-Cookie3: $name=$value; $extra_option=$extra_value; 
 [...]</pre>
 A cookie line always starts with the text “Set-Cookie3:”. Then, the name of the cookie and the value of the cookie are specified followed by a semicolon. After the semicolon you can add extra option/value pairs of cookie properties.
 
 Cookie properties:
-* ''Property:'' Description
 * ''domain:'' The domain name for which this cookie is valid.
 * ''expires:'' Expiration date and time for the cookie (forever if empty).
-* ''path:'' The path for which the cookie is valid (for example “/”).
 * ''path_spec:'' True/false value indicating whether or not this cookie is valid for all the URLs in the domain or just the specific URL path.
-* ''Port:'' The port number for which the cookie is valid.
+* ''path:'' The path for which the cookie is valid (for example “/”).
+* ''port:'' The port number for which the cookie is valid.
+* ''property:'' Description
 * ''secure:'' True/false value indicating that the cookie should only be used over secure connections (https).
 * ''version:'' The cookie-spec version number (0).
 
