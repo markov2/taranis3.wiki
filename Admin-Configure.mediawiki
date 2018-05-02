@@ -682,17 +682,18 @@ The ‘Template’-tab contains the actual template, formatted as XML. Taranis f
   <fields>
   </fields>
 </publication></source>
-The template-text must be placed in the &lt;template&gt; container. Variables to be used in the text must be placed in the <code><fields></code> container.
+The template-text must be placed in the <code><template></code> container. Variables to be used in the text must be placed in the <code><fields></code> container.
 
 If we use the example text for Ubuntu and replace the dynamic parts with variables, the text could look something like this:
 
-<pre>Ubuntu released updates for Ubuntu
-&lt;_fld_ubuntuversion_&gt; to resolve this issue. 
+<pre>
+Ubuntu released updates for Ubuntu _fld_ubuntuversion_ to resolve this issue. 
 You can install these updates by using 'apt-get update' 
 and 'apt-get upgrade'. More information about the vulnerability 
-can be found here:
-http://www.ubuntu.com/usn/USN-&lt;_fld_ID_&gt;</pre>
-Variables in the text must be enclosed by underscores (_). The first variable in the text is the Ubuntu versions that are updated which we will call variable <code>_fld_ubuntuversion_</code>. The second variable is the ID of the Ubuntu advisory-ID which we will call variable <code>_fld_ID_</code>.
+can be found here: http://www.ubuntu.com/usn/USN-_fld_ID_
+</pre>
+
+Variables in the text must be enclosed by underscores ('_'). The first variable in the text is the Ubuntu versions that are updated which we will call variable <code>_fld_ubuntuversion_</code>. The second variable is the ID of the Ubuntu advisory-ID which we will call variable <code>_fld_ID_</code>.
 
 Now that we defined these two variables, we will have to tell Taranis what kind of variables these are. Taranis supports the following input types for variables:
 * Text area;
@@ -701,9 +702,12 @@ Now that we defined these two variables, we will have to tell Taranis what kind 
 * Radio buttons;
 * Checkboxes.
 
-The input type of the variables is defined in the &lt;fields&gt; container. For the Ubuntu version we want to show a list of supported versions that can be checked by the user:
+The input type of the variables is defined in the <code><fields></code> container. For the Ubuntu version we want to show a list of supported versions that can be checked by the user:
 
-<pre>&lt;fld_ubuntuversion desc=&quot;Ubuntu version(s)&quot;&gt;multiple:10.04 LTS:11.10:12.04 LTS&lt;/fld_ubuntuversion&gt;</pre>
+<pre>
+<fld_ubuntuversion desc="Ubuntu version(s)">multiple:10.04 LTS:11.10:12.04 LTS</fld_ubuntuversion>
+</pre>
+
 Each variable must be represented as an XML-tag. The description for the variable is stored in the desc-attribute. Between the variable tags, the user can specify the type of input field (textarea, text, dropdown, radio or multiple). Properties for the input field are placed behind the type-indicator, divided by colons.
 
 Example Result:
@@ -725,10 +729,14 @@ http://www.ubuntu.com/usn/USN-_fld_ID_
 <fld_ubuntuversion desc="Ubuntu version(s)">multiple:8.04 LTS:10.04 LTS:11.10:12.04 LTS:12.10</fld_ubuntuversion>
 <fld_ID desc="Ubuntu-ID (USN-XXX-X):">text:170</fld_ID>
 </fields>
-</publication></source>
+</publication>
+</source>
+
 After you’ve entered the template, press the button to find out if your XML is syntactically correct. If validation of the template was successful, you can save it and use it in your publications. The figure below shows how the Ubuntu-template can be used in an advisory.
 
 ''Figure: Using templates''
+
+[[Using templates.png]]
 
 == damage descriptions ==
 
