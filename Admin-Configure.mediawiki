@@ -261,7 +261,24 @@ To write a parser for this page, you must first take a look at its HTML-code beh
 </html>
 </pre>
 
-Try to find out how the website is structured and especially look for strings defining the news items. In the previous example, we can see that every news item starts with &lt;li&gt; and is closed with &lt;/li&gt;. We use these start- and end-tags as the basis of our parser. If we tell Taranis that it should parse this page based on these tags, Taranis will find three items on this page.
+Try to find out how the website is structured and especially look for strings defining the news items. In the previous example, we can see that every news item starts with <code><li></code> and is closed with <code></li></code>. We use these start- and end-tags as the basis of our parser. If we tell Taranis that it should parse this page based on these tags, Taranis will find three items on this page.
+
+<pre>
+<li>
+  <a href="/1.html">Message 1</a><br />
+  Description1<br /><br />
+</li>
+
+<li>
+  <a href="/2.html">Message 2</a><br />
+  Description2<br /><br />
+</li>
+
+<li>
+  <a href="/3.html">Message 3</a><br />
+  Description3<br /><br />
+</li>
+</pre>
 
 Now that we isolated the different news items, we must further parse these items into titles, descriptions and links. Again, we will look for strings that help us split the different items into these components. Looking at the items, we can conclude the following:
 * The message title starts at <code>"></code> and ends at <code></a></code>.
