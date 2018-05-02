@@ -308,8 +308,16 @@ This seems to be good, except for the fact that the links are not absolute. If T
 The example described here is simplified. However, most websites that have a news page or the like, have a structured design. It can be a little bit tricky to figure out what the best way is to parse a website, but most of the time you will succeed. If, after parsing, you end up with both valid items and invalid items, you could consider to first strip the page from unwanted content.
 
 Let’s assume the page we are parsing is the same as the one before, but starts with the following HTML-code:
-
-''Figure''
+<pre>
+<html>
+  <head>
+    <title>Test website</title>
+  </head>
+  <body>
+    <ul><li><a href="#unwanted">Unwanted content</a></li></ul>
+    <li>
+      ...
+</pre>
 
 If we were to parse the webpage with the parser we just defined, not only would we see the messages we need, but also the ‘Unwanted content’ message at the top of the page. To prevent this, we configure to first strip of all the contents starting at <code><head></code> and ending at <code></ul></code>. This way, the unwanted content is removed before parsing. The resulting parser configuration in Taranis is:
 
@@ -323,11 +331,15 @@ By using ID patterns in combination with the ‘Check ID’ feature with sources
 
 ''Figure: False positives on IDs''
 
+[[False positives on IDs.png]]
+
 Above example shows a web interface for a mailing list, in this case the former ‘Full Disclosure’ list. The web interface not only shows the current message, but also references to other messages posted on the list (‘Prev by Date’ and ‘Next by Date’). If these references contain an ID, these IDs will be added to an item. If you want to prevent this, you can configure strips. By using a strip you make sure that unwanted content is stripped from an item before Taranis will search for IDs.
 
-The figure belowshows an example of a strip. You can specify a maximum of three strips per host (strip 0, strip 1 and strip 2). Each strip is a regular expression describing the contents that should be stripped off. The strip definition of figure 5-17 specifies that all content from <code>&lt;HTML&gt;…</code> to <code>END PGP…</code> should be stripped off in case the hostname is equal to <code>lists.vmware.com</code>.
+The figure below shows an example of a strip. You can specify a maximum of three strips per host (strip 0, strip 1 and strip 2). Each strip is a regular expression describing the contents that should be stripped off. The strip definition of figure 5-17 specifies that all content from <code><HTML>…</code> to <code>END PGP…</code> should be stripped off in case the hostname is equal to <code>lists.vmware.com</code>.
 
 ''Figure: Strip example''
+
+[[Strip example.png]]
 
 When checking items for IDs, Taranis will automatically apply all relevant strips to the page.
 
