@@ -705,7 +705,9 @@ Now that we defined these two variables, we will have to tell Taranis what kind 
 The input type of the variables is defined in the <code><fields></code> container. For the Ubuntu version we want to show a list of supported versions that can be checked by the user:
 
 <pre>
-<fld_ubuntuversion desc="Ubuntu version(s)">multiple:10.04 LTS:11.10:12.04 LTS</fld_ubuntuversion>
+<fld_ubuntuversion desc="Ubuntu version(s)">
+  multiple:10.04 LTS:11.10:12.04 LTS
+</fld_ubuntuversion>
 </pre>
 
 Each variable must be represented as an XML-tag. The description for the variable is stored in the desc-attribute. Between the variable tags, the user can specify the type of input field (textarea, text, dropdown, radio or multiple). Properties for the input field are placed behind the type-indicator, divided by colons.
