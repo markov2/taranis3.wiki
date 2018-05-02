@@ -19,3 +19,12 @@ There are two ways around it:
 tara$   cpan -i $module
 </source>
 If that results in a regression test failure then attempt it again adding the <code>-f</code> (force) option. Simply rerun the installation again.
+
+= Various errors =
+
+==="could not find ParserDetails.ini in ../lib/XML/SAX"===
+Cross-dependency issue when installing XML::SAX.  Force a reinstallation like this:
+<source lang="bash">
+tara$  cpan -if XML::SAX::Expat
+</source>
+
