@@ -681,7 +681,9 @@ The ‘Template’-tab contains the actual template, formatted as XML. Taranis f
   </template>
   <fields>
   </fields>
-</publication></source>
+</publication>
+</source>
+
 The template-text must be placed in the <code><template></code> container. Variables to be used in the text must be placed in the <code><fields></code> container.
 
 If we use the example text for Ubuntu and replace the dynamic parts with variables, the text could look something like this:
@@ -721,14 +723,17 @@ Example Result:
 
 To configure our Ubuntu-template we enter the following XML into the ‘Template’ tab:
 
-<source lang="xml"><publication>
+<source lang="xml">
+<publication>
 <template>
 Ubuntu released updates for Ubuntu _fld_ubuntuversion_ to resolve this issue. You can install these updates by using 'apt-get update' and 'apt-get upgrade'. More information about the vulnerability can be found here:
 http://www.ubuntu.com/usn/USN-_fld_ID_
 </template>
 
 <fields>
-<fld_ubuntuversion desc="Ubuntu version(s)">multiple:8.04 LTS:10.04 LTS:11.10:12.04 LTS:12.10</fld_ubuntuversion>
+<fld_ubuntuversion desc="Ubuntu version(s)">
+  multiple:8.04 LTS:10.04 LTS:11.10:12.04 LTS:12.10
+</fld_ubuntuversion>
 <fld_ID desc="Ubuntu-ID (USN-XXX-X):">text:170</fld_ID>
 </fields>
 </publication>
@@ -746,7 +751,9 @@ To standardize the damage descriptions for advisories, Taranis enables you to ad
 
 Examples of damage description that NCSC-NL uses in its advisories are ‘Remote code execution’ and ‘Denial of Service’. All the damage descriptions you add to this list, will automatically be loaded into the advisory.
 
-''Figure: a list of possible damage descriptions loaded in the advisory''
+''Figure: a list of possible damage descriptions loaded in an advisory''
+
+[[List of possible damage descriptions loaded in an advisory.png]]
 
 == software/hardware ==
 
@@ -756,6 +763,8 @@ Below an example of the soft-/hardware list. For each piece of soft-/hardware, T
 
 ''Figure: The soft-/hardware list''
 
+[[Hard-software list.png]]
+
 When a particular piece of soft-/hardware is in use (see the ‘in use indicator’), you can move your mouse pointer over the indicator to see which organizations use this soft-/hardware. An administrator can open the details of the soft-/hardware by clicking on the ???-icon next to it.
 
 == manually adding new hard- or software ==
@@ -763,6 +772,8 @@ When a particular piece of soft-/hardware is in use (see the ‘in use indicator
 You can add new hard- or software to the list by clicking on the button at the top of the page. This will open up a pop-up like:
 
 ''Figure: Add new hard- or software''
+
+[[Add new hard or software.png]]
 
 Specify the name of the producer (vendor), the name of the product, and optionally a version number of the soft- or hardware. CPE ID is only used with soft- and hardware imported from the CPE-list. The type indicates what you want to add to the list:
 * Hardware;
@@ -777,9 +788,12 @@ Keeping the list of soft- and hardware up-to-date can be a daunting task. To eas
 
 <blockquote>“CPE is a structured naming scheme for information technology systems, platforms, and packages. Based upon the generic syntax for Uniform Resource Identifiers (URI), CPE includes a formal name format, a language for describing complex platforms, a method for checking names against a system, and a description format for binding text and tests to a name.”
 </blockquote>
+
 You can import the latest CPE-dictionary by clicking on the button on top of the screen. Clicking on this button will open up this screen:
 
 ''Figure: Import CPE dictionary''
+
+[[Import CPE dictionary.png]]
 
 MITRE offers the CPE dictionary in the form of an XML file that is regularly updated. You can import this file directly by specifying the URL or you can enter a full path to the file on the server.
 
@@ -789,9 +803,13 @@ Click on ‘load file’ to start the import. This process is RAM intensive, so 
 
 ''Figure: Download and processing''
 
+[[Download and processing.png]]
+
 After Taranis successfully processed the dictionary, it will show:
 
 ''Figure: CPE-import''
+
+[[CPE import.png]]
 
 Taranis presents you a list of all new and changed items from the CPE-list. All new items are flagged with ???.
 
@@ -799,9 +817,13 @@ The figure below shows an example of a CPE-item where the product name name in T
 
 ''Figure: Changed CPE-item''
 
+[[Changed CPE item.png]]
+
 It is up to you to decide how you want to process the information from the CPE. The easiest way to make your choice is by clicking on the words on the bottom of the page:
 
 ''Figure: Actions on CPE-items''
+
+[[Actions on CPE items.png]]
 
 By clicking on the words you can define the actions to be taken on which pieces of information:
 * What you want to do: import or discard.
@@ -812,6 +834,8 @@ Usually you ‘discard all changed items’ and ‘import all new items’. Neve
 After you finished the complete list, Taranis may ask you if you want to import items that are only listed with a version number. This will happen if you selected the ‘Don’t import items with version’ option at the start of the import. The reason Taranis asks you this question, is because there are apparently products listed in the CPE that are only listed with a version number and not without. If you would ignore these items, you would end up with an incomplete list of hard- and software. What Taranis can do in this situation is to create a new soft- or hardware item based on the information in the CPE but without a version-number. Because this item is not listed in the CPE, it will not receive a CPE-ID. If you want to do this, click on the ???-button. If not, choose the ???-button.
 
 ''Figure: Remaining CPE-items after the import''
+
+[[Remaining CPE items after import.png]]
 
 == software/hardware types ==
 
@@ -825,6 +849,8 @@ Based on the CPE-list, Taranis distinguishes the following software and hardware
 Users can add their own soft- and hardware types but these types are always linked to one of the main soft- and hardware types. For example, you could create a software type ‘E-mail clients’ that is a specialization of the ‘Application’ main type.
 
 ''Figure: Creating a custom soft-/hardware type''
+
+[[Creating a custom hard or software type.png]]
 
 = Other configuration =
 
@@ -845,9 +871,26 @@ The figure below shows the configuration of the phishing checker that has both a
 
 ''Figure: tool configuration''
 
+[[Tool configuration.png]]
+
 '''Create your own tool''' You can easily add your own tools to Taranis. All you need is some creativity, some Perl knowledge, and the information provided in this paragraph. As an example we create a tool called the “Hello World” tool which will only display the message “Hello World”. In order to create this tool, you first create this very simplistic <code>helloworld.pl</code> script:
 
-''Figure''
+<pre>
+#!/usr/bin/perl
+
+my @EXPORT_OK = qw(displayHelloWorld);
+
+sub helloworld_export {
+  return @EXPOERT_OK;
+}
+
+sub displayHelloWorld {
+  my $htmlContent = "<h1>Hello world!</h1>";
+  return { content => $htmlContent };
+}
+
+1;
+</pre>
 
 The following things are important in creating this script:
 
@@ -857,17 +900,30 @@ The following things are important in creating this script:
 
 Before users of Taranis are allowed to use your new tool, you must configure an entitlement for this tool in the conf/taranis.conf.entitlements.xml file:
 
+<source lang="xml">
+<entitlement id="helloworld">
+  <menuitem>1</menuitem>
+  <use_entitlement>tools</use_entitlement>
+</entitlement>
+</source>
+
 Make sure that the ID of your entitlement matches the name of your script (without the <code>.pl</code> extension).
 
 Place your <code>helloworld.pl</code> in a subdirectory of the <code>mod_tools</code>-directory of Taranis. The directory name and the script name should correspond. In this case you create the directory <code>scripts/mod_tools/helloworld/</code> and copy the script helloworld.pl to this newly created directory.
 
 Your tool is now almost ready to use. Make sure that the permissions and ownership of your new tool are set correctly. On Ubuntu you should e.g. issue the following commands:
 
-''Figure''
+<pre>
+cd /opt/Taranis/mod_tools/
+chown -R apache: ./helloworld/
+chmod -R 755 ./helloworld/
+</pre>
 
 Now add your tool definition by following the steps outlined in the previous paragraph. Use the settings as shown below:
 
 ''Figure: Tool details''
+
+[[Tool configuration2.png]]
 
 The last step is to restart or reload your Apache daemon and login to Taranis for all changes to take effect. If all went well, you should now see your tool listed in the Tools menu. Of course, the example shown is very simple but it should help you get up and running with the tools functionality. You could check the other tools scripts included with Taranis to see what other functionalities are offered by this functionality. You can make use of all core Taranis components which should enable you to easily integrate your extension into Taranis!
 
@@ -880,6 +936,8 @@ Access Tokens are used to grant users access to the REST API of Taranis. Use the
 CVE descriptions can be used to translate or describe a CVE once and then use it in multiple advisories. The original descriptions are provided by MITRE. The URL from which these descriptions are downloaded can be managed with the ???-button. This will show the page shown here:
 
 ''Figure: Manage CVE download files''
+
+[[Manage CVE downloads.png]]
 
 Use the add URL link to add additional URL’s. The descriptions are downloaded and processed with <code>taranis cve descriptions</code>.
 
