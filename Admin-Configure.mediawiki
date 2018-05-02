@@ -4,15 +4,21 @@ The configuration of Taranis is opened through the “Configuration” link on t
 
 ''Figure: Configuration options''
 
+[[Configuration options.png]]
+
 = Collector configuration =
 
 Taranis supports multiple collectors all reporting to the same Taranis database. The Collectors configuration option allows you to administer those collectors. When you want to add a new Collector to your installation, you click “Add new collector” on the top of the screen. A popup will then enable you to register this Collector based on a description.
 
 ''Figure: Add a new collector''
 
+[[Add new a collector.png]]
+
 After saving the configuration Taranis will create a secret that you’ll need on the Collector side to successfully establish a connection to the Taranis server. As you will see, next to the Description the Secret will show up in the screen.
 
 ''Figure: Looking up the Collector secret''
+
+[[Looking up the collector secret.png]]
 
 = Source configuration =
 
@@ -26,7 +32,9 @@ Taranis supports the following types of sources:
 
 You can add and edit all these sources by selecting ‘Sources’ from the main ‘Configuration’-menu.
 
-''Figure: Source example''
+''Figure: Sources example''
+
+[[Sources.png]]
 
 Taranis shows all configured sources on one page. For each source, Taranis shows the icon used for displaying messages of this source, the full URL, the category, language and status of the source, and the action icons. The first action icon (???) will open the source details screen and will delete the source. When you click on the status, the status will change into disabled. Clicking again will re-enable the source.
 
@@ -38,11 +46,15 @@ Taranis allows you to export and import the sources. By clicking on the button, 
 
 ''Figure: Import sources''
 
+[[Import sources.png]]
+
 Taranis will automatically create sources, parsers, and icons for the sources to be imported. Once completed, Taranis gives you an overview of the sources and parsers imported. It will also report problems encountered during the import.
 
 '''Export''' When you click on the export tab, you will see the different selection options available for exporting. You can select sources based on protocol, category, language, and parser.
 
 ''Figure: Export sources''
+
+[[Export sources.png]]
 
 The result of the export is a tarball with icons (GIF files), parser definitions (<code>taranis.parsers.xml</code>), and source definitions (<code>taranis.sources.xml</code>).
 
@@ -55,6 +67,8 @@ Add a new source by clicking on the button. The source details window will open 
 A HTTP-source can be any source that is visited over HTTP and is properly structured so that it can be parsed in a standardized way.
 
 ''Figure: A HTTP-based source configuration''
+
+[[A http based source.png]]
 
 With every HTTP(S)-based source, you’ll have to specify the hostname, port number and URL of the source.
 
@@ -97,6 +111,8 @@ How often a source is actually checked also depends on how often you run the Col
 
 ''Figure: Add a new source (icon)''
 
+[[Add a new source (icon).png]]
+
 When you add new source you are required to specify a name and a path to an icon image. Icon images must meet the following criteria:
 * The size of the image must be exactly 72x30 pixels (width x height).
 * The size of the image must not exceed 5 kb.
@@ -108,6 +124,8 @@ Adding an IMAP(S)-source works almost the same as a HTTP(S)-based source. Instea
 The figure below shows an example where Taranis is configured to read the contents of a Gmail-account over IMAPS and move read messages to the ‘Done’ folder.
 
 ''Figure: Gmail as an IMAPS-source''
+
+[[Gmail as an IMAPS-source.png]]
 
 The way you specify the mailbox, depends on the specific IMAP(S)-implementation your organization is using. To read a public or subfolder on an IMAPS-installation you might need to configure something like ‘inbox.subfolder1.subfolder2’ where all the folders in the path are separated by a dot. Click on to see whether the options you specified work with Taranis.
 
@@ -123,6 +141,8 @@ Taranis supports the use of XML-advisories written by other CERT’s as a source
 
 ''Figure: XML advisories as source''
 
+[[XML advisories as source.png]]
+
 Note that this option is only available for email based sources and not for HTTP(S)-sources. Every advisory is linked to a specific author, so you must assign an author responsible for the automatically collected advisories.
 
 == using wordlists ==
@@ -132,6 +152,8 @@ With every source you use, you can make use of word lists. Word lists allow you 
 To enable a wordlist for your source, first click on the “Wordlists” tab. On this tab, you have the option to turn keyword filtering on or off use one or two wordlists. When you select one wordlist, Taranis will check whether a keyword on this list is found in the each item. If so, Taranis will mark the item as unread, otherwise as read.
 
 ''Figure: Wordlists''
+
+[[Wordlists.png]]
 
 You can also specify two wordlists. In that case, keywords from both wordlists will be combined. A new item needs a keyword match in either lists to become ‘unread’.
 
@@ -158,6 +180,8 @@ Default source categories:
 Clusters are defined per category and per language. Taranis supports clustering of items collected from sources indicated as Dutch or English. Should you require clustering of news items in different languages, add a Clustering runs after each collector run.
 
 ''Figure: Cluster details''
+
+[[Cluster details.png]]
 
 The different configuration options:
 ; Category
@@ -201,6 +225,8 @@ In this example, monitor the mentioning of the keyword ‘mykeyword’ on Twitte
 
 ''Figure: Example Twitter source''
 
+[[Example twitter source.png]]
+
 The source is configured to connect to <code>api.twitter.com</code> over port <code>443</code> (https) It queries for ‘mykeyword’ with a maximum of 100 results. In the same way you can add Twitter users you want to follow.
 
 === Custom Parser ===
@@ -208,6 +234,8 @@ The source is configured to connect to <code>api.twitter.com</code> over port <c
 Let’s have a look at a simplified example to explain the working of parsers. Imagine you want to monitor new messages on a website.
 
 ''Figure: Example website''
+
+[[Example website.png]]
 
 To write a parser for this page, you must first take a look at its HTML-code behind the website:
 
@@ -247,6 +275,8 @@ Let’s assume the page we are parsing is the same as the one before, but starts
 If we were to parse the webpage with the parser we just defined, not only would we see the messages we need, but also the ‘Unwanted content’ message at the top of the page. To prevent this, we configure to first strip of all the contents starting at <code><head></code> and ending at <code></ul></code>. This way, the unwanted content is removed before parsing. The resulting parser configuration in Taranis is:
 
 ''Figure: Parser example''
+
+[[Parser example.png]]
 
 == Strips ==
 
