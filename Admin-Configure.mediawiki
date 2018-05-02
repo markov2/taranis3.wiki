@@ -660,7 +660,12 @@ The strength of templates lies in the fact that you can easily create publicatio
 
 When describing vulnerabilities and solutions, for example, you will regularly see updates from the same vendor. The texts you use to describe these solutions are often the same. To ease this process you decide to create a template to describe an update from Ubuntu. The text you use for Ubuntu-updates is something like this:
 
-<pre>Ubuntu released updates for Ubuntu 12.04 LTS to resolve this issue. You can install these updates by using 'apt-get update' and 'apt-get upgrade'. More information about the vulnerability can be found here: http://www.ubuntu.com/usn/USN-1439-1</pre>
+<pre>
+Ubuntu released updates for Ubuntu 12.04 LTS to resolve this issue. You can install
+these updates by using 'apt-get update' and 'apt-get upgrade'. More information about
+the vulnerability can be found here: http://www.ubuntu.com/usn/USN-1439-1
+</pre>
+
 You can create a template for the text shown above by choosing “Publication Templates” from the main configuration screen and then clicking ???. The window that will open, allows you to specify some general properties of the template you’re about to create.
 
 ''Figure: New publication template''
