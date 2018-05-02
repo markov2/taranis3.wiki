@@ -351,6 +351,8 @@ An identifier pattern is a Perl5 regular expression. Every identifier pattern ha
 
 ''Figure: Example ID-pattern''
 
+[[Example ID pattern.png]]
+
 Click on the button to verify the regular expression(s) you enter. Every source that is visited by the Collector and has the option ‘Check ID’ set to ‘Yes’ will automatically be scanned against all identifier patterns defined.
 
 = Constituent configuration =
@@ -377,6 +379,8 @@ You can manage the Constituent groups by choosing ‘Constituent groups’ from 
 
 ''Figure: Management of Constituent groups''
 
+[[Management of constituent groups.png]]
+
 If you have a lot of Constituent groups configured, you can search through them based on Constituent type, keyword or status. For every Constituent group, the name of this group is shown. To the right of the Constituent group, a maximum of four action icons is displayed. The user can edit the Constituent group by clicking on the icon. The icon will give you an overview of this specific Constituent group, including Constituent individuals that are linked to this Constituent group. Clicking the icon will delete the specific Constituent group.
 
 The icon does not have any action configured with it, but is simply an indicator that this Constituent group will have to be called in case of a high/high advisory.
@@ -386,6 +390,8 @@ When you edit a Constituent group or add a new Constituent group (by clicking on
 '''General settings''' The ‘General settings’ tab allows you to administer general properties of the Constituent group. An example of these properties:
 
 ''Figure: Constituent group properties''
+
+[[Constituent group properties.png]]
 
 Many of the properties are pretty straight forward: you can edit the name, the type, and the current status of the Constituent group. The list of Constituent types available is based on the list of types you configured. The configured Constituent type defines what kind of publications the members of this group will be allowed to receive.
 
@@ -401,6 +407,8 @@ You can link hard- and software by searching through the soft-/hardware list and
 
 ''Figure: Populating the hard-/software list of a Constituent group''
 
+[[Populating the hard-software list of a constituent group.png]]
+
 '''Notes''' You can add notes to a Constituent group. These notes enable users to record unstructured information about the Constituent. The notes show in a high/high caller list so that any particulars about the Constituent group is automatically presented to the person responsible for informing this group.
 
 == constituent individuals ==
@@ -408,6 +416,8 @@ You can link hard- and software by searching through the soft-/hardware list and
 As described in the previous paragraph, Constituent individuals are part of a Constituent group. Constituent individuals can be managed by selecting the ‘Constituent individuals’ option from the Configuration menu.
 
 ''Figure: Management of Constituent individuals''
+
+[[Management of constituent individuals.png]]
 
 The action icons for each Constituent individual works basically the same as for the Constituent groups described in the previous paragraph: the user can edit the Constituent individual by clicking on the icon and delete the Constituent individual by clicking on the icon. The icon is again an indicator that this Constituent individual will have to be called in case of a high/high advisory. Hovering your mouse pointer over the icon allows you to quickly see the main information about this individual.
 
@@ -419,7 +429,9 @@ When you edit a Constituent individual or create a new one, Taranis will open th
 
 '''Specifying publication types''' You can define which publication types a user wishes to receive. The publication types available depend on the Constituent group(s) the individual is a member of, the type of these Constituent group(s) and the publication types linked to these Constituent types.
 
-''Figure: Publication types for a certain individual''
+''Figure: Publication types for an individual''
+
+[[Publication types for an individual.png]]
 
 Taranis currently supports the following publication types:
 ; Advisory (email)
@@ -448,6 +460,8 @@ You start the import-process by clicking the button in the Photo management-sect
 
 ''Figure: Import photo''
 
+[[Import photo.png]]
+
 The list of imports shows the Constituent group for which a photo was imported, the time the import was created and the time the import was finalized (‘imported on’). For all pending imports (imports that still have issues), the ‘imported on’ property is empty. You can open such an import by clicking on the Constituent group name.
 
 You start an import by selecting a Constituent group from the dropdown list and browsing for a CSV file. All Constituent groups, for which an import is pending, will not show up in the dropdown list. This is to prevent concurrency issues.
@@ -455,6 +469,8 @@ You start an import by selecting a Constituent group from the dropdown list and 
 Once you have selected a Constituent group and a CSV file, click on the button to start the import. If the CSV is properly structured, you get an overview of the items to be imported as follows:
 
 ''Figure: Items to be imported''
+
+[[Items to be imported.png]]
 
 Different colors indicate whether attention is needed before the import of the item can be executed. Items are colored white, green, light orange or dark orange.
 
@@ -503,15 +519,21 @@ Every import will most probably result in issues that need to be resolved before
 
 ''Figure: Open issues''
 
+[[Open issues.png]]
+
 You must resolve all open issues before you can actually import the photo of the Constituent. If no match was found for a particular software item you must first add a new item to the hard-/software list, and then reopen the issue. You can then link the issue to the new soft-/hardware item just created and then resolve the issue as illustrated in
 
 ''Figure: Resolve issue''
+
+[[Resolve issue.png]]
 
 Taranis remembers the choices you make. This means that an item you resolve will automatically be resolved in future imports when the same item shows up in this import.
 
 Special attention is required if you add an item to a photo that is not yet in use by any of the other Constituents. In this case you must make sure that you have proper sources in Taranis to monitor for new vulnerabilities in that product. You must resolve these issues by following a workflow that mostly resembles the workflow of publications: add your comments, set the issue to <code>Ready for review</code>, and <code>Accept &amp; resolve</code> the issue.
 
 ''Figure: Accept and resolve issue''
+
+[[Accept and resolve issue.png]]
 
 '''Export empty photo''' You can export the list of soft- and hardware by clicking from within Photo management. This will present you with a comma separated file that lists the following information of all soft- and hardware:
 
@@ -521,6 +543,8 @@ Special attention is required if you add an item to a photo that is not yet in u
 * Soft-/hardware type, e.g. ‘Application.
 
 ''Figure: Empty photo''
+
+[[Empty photo.png]]
 
 You can send the soft-/hardware list to your constituents so that they can specify which products they use. The Constituent must then create a new CSV file in which only the products they use are listed. This file can then be imported through the ‘Photo import’ functionality (see previous section).
 
@@ -537,6 +561,8 @@ After installation of Taranis only the ‘admin’ user is defined. To add a new
 The “Role” tab allows the administrator to specify which roles the users will have.
 
 ''Figure: User configuration''
+
+[[User configuration.png]]
 
 By default only the role ‘Taranis Administrator’ is available, which allows full access to the configuration. You may link multiple roles to a single user; to do this, the access rights the user will receive are cumulative (the rights of all the roles combined).
 
@@ -620,6 +646,8 @@ The ‘Rights’ tab for a role shows all the entitlements along with three chec
 
 ''Figure: Role rights''
 
+[[Role rights.png]]
+
 Some entitlements support a particularization. These particularizations enable the administrator to further limit the access of the user to certain subsets of the entitlement. The example shows that the role has read-, write- and execute-access to analyses, but only for analyses with the statuses ‘Done’, ‘Eow’, ‘Eow Done’ and ‘Pending’. This means that the user does not have access to analyses with another status than those.
 
 = Publication configuration =
@@ -637,6 +665,8 @@ You can create a template for the text shown above by choosing “Publication Te
 
 ''Figure: New publication template''
 
+[[New publication template.png]]
+
 Make sure the title properly describes the contents of your template, as this is the name you will see when loading templates into your advisory or other publications. Also, specify in which product you want to normally use your template.
 
 The ‘Template’-tab contains the actual template, formatted as XML. Taranis fills in the following XML in this tab:
@@ -647,7 +677,7 @@ The ‘Template’-tab contains the actual template, formatted as XML. Taranis f
   <fields>
   </fields>
 </publication></source>
-The template-text must be placed in the &lt;template&gt; container. Variables to be used in the text must be placed in the &lt;fields&gt; container.
+The template-text must be placed in the &lt;template&gt; container. Variables to be used in the text must be placed in the <code><fields></code> container.
 
 If we use the example text for Ubuntu and replace the dynamic parts with variables, the text could look something like this:
 
