@@ -89,3 +89,5 @@ Now the advisory is ‘Approved’, the “publish” phase helps this written a
 Taranis is implemented as a Perl web application. The figure below gives an overview of the technical components used by Taranis.
 
 ''Figure: Components used by Taranis''
+
+[[components used by Taranis.png]]
