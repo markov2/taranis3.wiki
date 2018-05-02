@@ -266,7 +266,7 @@ Try to find out how the website is structured and especially look for strings de
 Now that we isolated the different news items, we must further parse these items into titles, descriptions and links. Again, we will look for strings that help us split the different items into these components. Looking at the items, we can conclude the following:
 * The message title starts at <code>"></code> and ends at <code></a></code>.
 * The message description starts at <code><br /></code> and ends at <code><br</code>.
-* The link starts at <code>href="</code> and ends at <code>"</code>.
+* The link starts at <code>href="</code> and ends at <code>"></code>.
 
 We almost have enough information to parse the contents of this webpage. Parsing the webpage with the information gathered, will result in three items with the following properties:
 
