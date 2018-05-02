@@ -283,6 +283,8 @@ We advise you to leave most of the attributes of this file as they are. Only the
 
 ''Figure: Number of unread items''
 
+[[Number of unread items.png]]
+
 You can control which categories are included in the count of unread items. When you have multiple teams working on Taranis, it can be that the number of unread items is only relevant for the team that runs the operational process and less for the team that uses Taranis for less operational activities (e.g. monitoring new whitepapers and reports). Therefore, Taranis allows you to only include the categories that you think are relevant. Every category you want to be included in the count must be added between &lt;category&gt; tags.
 
 It is not possible to create different dashboard views for different users or roles. This can be confusing for users when they see there are still unread items in Taranis but they don’t see any of them because their role is not allowed to look into the categories involved.
@@ -290,6 +292,8 @@ It is not possible to create different dashboard views for different users or ro
 The second categories section is for the assessTagCloud data processor. This is the process that creates the tag cloud that is visible on the dashboard screen.
 
 ''Figure: Dashboard tag cloud''
+
+[[Dashboard tag cloud.png]]
 
 You can control the tags that are included in the tag cloud by specifying the news categories that should be included in the tag cloud. Specifying these categories works in the same way as specifying the categories for the unread items.
 

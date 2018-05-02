@@ -4,15 +4,21 @@ The configuration of Taranis is opened through the “Configuration” link on t
 
 ''Figure: Configuration options''
 
+[[Configuration options.png]]
+
 = Collector configuration =
 
 Taranis supports multiple collectors all reporting to the same Taranis database. The Collectors configuration option allows you to administer those collectors. When you want to add a new Collector to your installation, you click “Add new collector” on the top of the screen. A popup will then enable you to register this Collector based on a description.
 
 ''Figure: Add a new collector''
 
+[[Add new a collector.png]]
+
 After saving the configuration Taranis will create a secret that you’ll need on the Collector side to successfully establish a connection to the Taranis server. As you will see, next to the Description the Secret will show up in the screen.
 
 ''Figure: Looking up the Collector secret''
+
+[[Looking up the collector secret.png]]
 
 = Source configuration =
 
@@ -26,7 +32,9 @@ Taranis supports the following types of sources:
 
 You can add and edit all these sources by selecting ‘Sources’ from the main ‘Configuration’-menu.
 
-''Figure: Source example''
+''Figure: Sources example''
+
+[[Sources.png]]
 
 Taranis shows all configured sources on one page. For each source, Taranis shows the icon used for displaying messages of this source, the full URL, the category, language and status of the source, and the action icons. The first action icon (???) will open the source details screen and will delete the source. When you click on the status, the status will change into disabled. Clicking again will re-enable the source.
 
@@ -38,11 +46,15 @@ Taranis allows you to export and import the sources. By clicking on the button, 
 
 ''Figure: Import sources''
 
+[[Import sources.png]]
+
 Taranis will automatically create sources, parsers, and icons for the sources to be imported. Once completed, Taranis gives you an overview of the sources and parsers imported. It will also report problems encountered during the import.
 
 '''Export''' When you click on the export tab, you will see the different selection options available for exporting. You can select sources based on protocol, category, language, and parser.
 
 ''Figure: Export sources''
+
+[[Export sources.png]]
 
 The result of the export is a tarball with icons (GIF files), parser definitions (<code>taranis.parsers.xml</code>), and source definitions (<code>taranis.sources.xml</code>).
 
@@ -55,6 +67,8 @@ Add a new source by clicking on the button. The source details window will open 
 A HTTP-source can be any source that is visited over HTTP and is properly structured so that it can be parsed in a standardized way.
 
 ''Figure: A HTTP-based source configuration''
+
+[[A http based source.png]]
 
 With every HTTP(S)-based source, you’ll have to specify the hostname, port number and URL of the source.
 
@@ -97,6 +111,8 @@ How often a source is actually checked also depends on how often you run the Col
 
 ''Figure: Add a new source (icon)''
 
+[[Add a new source (icon).png]]
+
 When you add new source you are required to specify a name and a path to an icon image. Icon images must meet the following criteria:
 * The size of the image must be exactly 72x30 pixels (width x height).
 * The size of the image must not exceed 5 kb.
@@ -108,6 +124,8 @@ Adding an IMAP(S)-source works almost the same as a HTTP(S)-based source. Instea
 The figure below shows an example where Taranis is configured to read the contents of a Gmail-account over IMAPS and move read messages to the ‘Done’ folder.
 
 ''Figure: Gmail as an IMAPS-source''
+
+[[Gmail as an IMAPS-source.png]]
 
 The way you specify the mailbox, depends on the specific IMAP(S)-implementation your organization is using. To read a public or subfolder on an IMAPS-installation you might need to configure something like ‘inbox.subfolder1.subfolder2’ where all the folders in the path are separated by a dot. Click on to see whether the options you specified work with Taranis.
 
@@ -123,6 +141,8 @@ Taranis supports the use of XML-advisories written by other CERT’s as a source
 
 ''Figure: XML advisories as source''
 
+[[XML advisories as source.png]]
+
 Note that this option is only available for email based sources and not for HTTP(S)-sources. Every advisory is linked to a specific author, so you must assign an author responsible for the automatically collected advisories.
 
 == using wordlists ==
@@ -132,6 +152,8 @@ With every source you use, you can make use of word lists. Word lists allow you 
 To enable a wordlist for your source, first click on the “Wordlists” tab. On this tab, you have the option to turn keyword filtering on or off use one or two wordlists. When you select one wordlist, Taranis will check whether a keyword on this list is found in the each item. If so, Taranis will mark the item as unread, otherwise as read.
 
 ''Figure: Wordlists''
+
+[[Wordlists.png]]
 
 You can also specify two wordlists. In that case, keywords from both wordlists will be combined. A new item needs a keyword match in either lists to become ‘unread’.
 
@@ -158,6 +180,8 @@ Default source categories:
 Clusters are defined per category and per language. Taranis supports clustering of items collected from sources indicated as Dutch or English. Should you require clustering of news items in different languages, add a Clustering runs after each collector run.
 
 ''Figure: Cluster details''
+
+[[Cluster details.png]]
 
 The different configuration options:
 ; Category
@@ -201,6 +225,8 @@ In this example, monitor the mentioning of the keyword ‘mykeyword’ on Twitte
 
 ''Figure: Example Twitter source''
 
+[[Example twitter source.png]]
+
 The source is configured to connect to <code>api.twitter.com</code> over port <code>443</code> (https) It queries for ‘mykeyword’ with a maximum of 100 results. In the same way you can add Twitter users you want to follow.
 
 === Custom Parser ===
@@ -209,14 +235,55 @@ Let’s have a look at a simplified example to explain the working of parsers. I
 
 ''Figure: Example website''
 
+[[Example website.png]]
+
 To write a parser for this page, you must first take a look at its HTML-code behind the website:
 
-Try to find out how the website is structured and especially look for strings defining the news items. In the previous example, we can see that every news item starts with &lt;li&gt; and is closed with &lt;/li&gt;. We use these start- and end-tags as the basis of our parser. If we tell Taranis that it should parse this page based on these tags, Taranis will find three items on this page:
+<pre>
+<html>
+  <head>
+    <title>Test website</title>
+  </head>
+  <body>
+    <li>
+      <a href="/1.html">Message 1</a><br />
+      Description1<br /><br />
+    </li>
+    <li>
+      <a href="/2.html">Message 2</a><br />
+      Description2<br /><br />
+    </li>
+    <li>
+      <a href="/3.html">Message 3</a><br />
+      Description3<br /><br />
+    </li>
+  </body>
+</html>
+</pre>
+
+Try to find out how the website is structured and especially look for strings defining the news items. In the previous example, we can see that every news item starts with <code><li></code> and is closed with <code></li></code>. We use these start- and end-tags as the basis of our parser. If we tell Taranis that it should parse this page based on these tags, Taranis will find three items on this page:
+
+<pre>
+<li>
+  <a href="/1.html">Message 1</a><br />
+  Description1<br /><br />
+</li>
+
+<li>
+  <a href="/2.html">Message 2</a><br />
+  Description2<br /><br />
+</li>
+
+<li>
+  <a href="/3.html">Message 3</a><br />
+  Description3<br /><br />
+</li>
+</pre>
 
 Now that we isolated the different news items, we must further parse these items into titles, descriptions and links. Again, we will look for strings that help us split the different items into these components. Looking at the items, we can conclude the following:
-* The message title starts at <code>"></code> and ends at <code></</code>.
+* The message title starts at <code>"></code> and ends at <code></a></code>.
 * The message description starts at <code><br /></code> and ends at <code><br</code>.
-* The link starts at <code>href="</code> and ends at <code>"</code>.
+* The link starts at <code>href="</code> and ends at <code>"></code>.
 
 We almost have enough information to parse the contents of this webpage. Parsing the webpage with the information gathered, will result in three items with the following properties:
 
@@ -241,12 +308,22 @@ This seems to be good, except for the fact that the links are not absolute. If T
 The example described here is simplified. However, most websites that have a news page or the like, have a structured design. It can be a little bit tricky to figure out what the best way is to parse a website, but most of the time you will succeed. If, after parsing, you end up with both valid items and invalid items, you could consider to first strip the page from unwanted content.
 
 Let’s assume the page we are parsing is the same as the one before, but starts with the following HTML-code:
-
-''Figure''
+<pre>
+<html>
+  <head>
+    <title>Test website</title>
+  </head>
+  <body>
+    <ul><li><a href="#unwanted">Unwanted content</a></li></ul>
+    <li>
+      ...
+</pre>
 
 If we were to parse the webpage with the parser we just defined, not only would we see the messages we need, but also the ‘Unwanted content’ message at the top of the page. To prevent this, we configure to first strip of all the contents starting at <code><head></code> and ending at <code></ul></code>. This way, the unwanted content is removed before parsing. The resulting parser configuration in Taranis is:
 
 ''Figure: Parser example''
+
+[[Parser example.png]]
 
 == Strips ==
 
@@ -254,11 +331,15 @@ By using ID patterns in combination with the ‘Check ID’ feature with sources
 
 ''Figure: False positives on IDs''
 
+[[False positives on IDs.png]]
+
 Above example shows a web interface for a mailing list, in this case the former ‘Full Disclosure’ list. The web interface not only shows the current message, but also references to other messages posted on the list (‘Prev by Date’ and ‘Next by Date’). If these references contain an ID, these IDs will be added to an item. If you want to prevent this, you can configure strips. By using a strip you make sure that unwanted content is stripped from an item before Taranis will search for IDs.
 
-The figure belowshows an example of a strip. You can specify a maximum of three strips per host (strip 0, strip 1 and strip 2). Each strip is a regular expression describing the contents that should be stripped off. The strip definition of figure 5-17 specifies that all content from <code>&lt;HTML&gt;…</code> to <code>END PGP…</code> should be stripped off in case the hostname is equal to <code>lists.vmware.com</code>.
+The figure below shows an example of a strip. You can specify a maximum of three strips per host (strip 0, strip 1 and strip 2). Each strip is a regular expression describing the contents that should be stripped off. The strip definition of figure 5-17 specifies that all content from <code><HTML>…</code> to <code>END PGP…</code> should be stripped off in case the hostname is equal to <code>lists.vmware.com</code>.
 
 ''Figure: Strip example''
+
+[[Strip example.png]]
 
 When checking items for IDs, Taranis will automatically apply all relevant strips to the page.
 
@@ -269,6 +350,8 @@ One of the prime goals of Taranis is to link different items, analyses, and publ
 An identifier pattern is a Perl5 regular expression. Every identifier pattern has three properties: the name, the pattern, and an optional substitution. The substitution also is a regular expression that serves to substitute parts of the item in order to be able to extract identifier patterns. An example identifier pattern for Adobe security advisories:
 
 ''Figure: Example ID-pattern''
+
+[[Example ID pattern.png]]
 
 Click on the button to verify the regular expression(s) you enter. Every source that is visited by the Collector and has the option ‘Check ID’ set to ‘Yes’ will automatically be scanned against all identifier patterns defined.
 
@@ -296,6 +379,8 @@ You can manage the Constituent groups by choosing ‘Constituent groups’ from 
 
 ''Figure: Management of Constituent groups''
 
+[[Management of constituent groups.png]]
+
 If you have a lot of Constituent groups configured, you can search through them based on Constituent type, keyword or status. For every Constituent group, the name of this group is shown. To the right of the Constituent group, a maximum of four action icons is displayed. The user can edit the Constituent group by clicking on the icon. The icon will give you an overview of this specific Constituent group, including Constituent individuals that are linked to this Constituent group. Clicking the icon will delete the specific Constituent group.
 
 The icon does not have any action configured with it, but is simply an indicator that this Constituent group will have to be called in case of a high/high advisory.
@@ -305,6 +390,8 @@ When you edit a Constituent group or add a new Constituent group (by clicking on
 '''General settings''' The ‘General settings’ tab allows you to administer general properties of the Constituent group. An example of these properties:
 
 ''Figure: Constituent group properties''
+
+[[Constituent group properties.png]]
 
 Many of the properties are pretty straight forward: you can edit the name, the type, and the current status of the Constituent group. The list of Constituent types available is based on the list of types you configured. The configured Constituent type defines what kind of publications the members of this group will be allowed to receive.
 
@@ -320,6 +407,8 @@ You can link hard- and software by searching through the soft-/hardware list and
 
 ''Figure: Populating the hard-/software list of a Constituent group''
 
+[[Populating the hard-software list of a constituent group.png]]
+
 '''Notes''' You can add notes to a Constituent group. These notes enable users to record unstructured information about the Constituent. The notes show in a high/high caller list so that any particulars about the Constituent group is automatically presented to the person responsible for informing this group.
 
 == constituent individuals ==
@@ -327,6 +416,8 @@ You can link hard- and software by searching through the soft-/hardware list and
 As described in the previous paragraph, Constituent individuals are part of a Constituent group. Constituent individuals can be managed by selecting the ‘Constituent individuals’ option from the Configuration menu.
 
 ''Figure: Management of Constituent individuals''
+
+[[Management of constituent individuals.png]]
 
 The action icons for each Constituent individual works basically the same as for the Constituent groups described in the previous paragraph: the user can edit the Constituent individual by clicking on the icon and delete the Constituent individual by clicking on the icon. The icon is again an indicator that this Constituent individual will have to be called in case of a high/high advisory. Hovering your mouse pointer over the icon allows you to quickly see the main information about this individual.
 
@@ -338,7 +429,9 @@ When you edit a Constituent individual or create a new one, Taranis will open th
 
 '''Specifying publication types''' You can define which publication types a user wishes to receive. The publication types available depend on the Constituent group(s) the individual is a member of, the type of these Constituent group(s) and the publication types linked to these Constituent types.
 
-''Figure: Publication types for a certain individual''
+''Figure: Publication types for an individual''
+
+[[Publication types for an individual.png]]
 
 Taranis currently supports the following publication types:
 ; Advisory (email)
@@ -367,6 +460,8 @@ You start the import-process by clicking the button in the Photo management-sect
 
 ''Figure: Import photo''
 
+[[Import photo.png]]
+
 The list of imports shows the Constituent group for which a photo was imported, the time the import was created and the time the import was finalized (‘imported on’). For all pending imports (imports that still have issues), the ‘imported on’ property is empty. You can open such an import by clicking on the Constituent group name.
 
 You start an import by selecting a Constituent group from the dropdown list and browsing for a CSV file. All Constituent groups, for which an import is pending, will not show up in the dropdown list. This is to prevent concurrency issues.
@@ -374,6 +469,8 @@ You start an import by selecting a Constituent group from the dropdown list and 
 Once you have selected a Constituent group and a CSV file, click on the button to start the import. If the CSV is properly structured, you get an overview of the items to be imported as follows:
 
 ''Figure: Items to be imported''
+
+[[Items to be imported.png]]
 
 Different colors indicate whether attention is needed before the import of the item can be executed. Items are colored white, green, light orange or dark orange.
 
@@ -422,15 +519,21 @@ Every import will most probably result in issues that need to be resolved before
 
 ''Figure: Open issues''
 
+[[Open issues.png]]
+
 You must resolve all open issues before you can actually import the photo of the Constituent. If no match was found for a particular software item you must first add a new item to the hard-/software list, and then reopen the issue. You can then link the issue to the new soft-/hardware item just created and then resolve the issue as illustrated in
 
 ''Figure: Resolve issue''
+
+[[Resolve issue.png]]
 
 Taranis remembers the choices you make. This means that an item you resolve will automatically be resolved in future imports when the same item shows up in this import.
 
 Special attention is required if you add an item to a photo that is not yet in use by any of the other Constituents. In this case you must make sure that you have proper sources in Taranis to monitor for new vulnerabilities in that product. You must resolve these issues by following a workflow that mostly resembles the workflow of publications: add your comments, set the issue to <code>Ready for review</code>, and <code>Accept &amp; resolve</code> the issue.
 
 ''Figure: Accept and resolve issue''
+
+[[Accept and resolve issue.png]]
 
 '''Export empty photo''' You can export the list of soft- and hardware by clicking from within Photo management. This will present you with a comma separated file that lists the following information of all soft- and hardware:
 
@@ -440,6 +543,8 @@ Special attention is required if you add an item to a photo that is not yet in u
 * Soft-/hardware type, e.g. ‘Application.
 
 ''Figure: Empty photo''
+
+[[Empty photo.png]]
 
 You can send the soft-/hardware list to your constituents so that they can specify which products they use. The Constituent must then create a new CSV file in which only the products they use are listed. This file can then be imported through the ‘Photo import’ functionality (see previous section).
 
@@ -456,6 +561,8 @@ After installation of Taranis only the ‘admin’ user is defined. To add a new
 The “Role” tab allows the administrator to specify which roles the users will have.
 
 ''Figure: User configuration''
+
+[[User configuration.png]]
 
 By default only the role ‘Taranis Administrator’ is available, which allows full access to the configuration. You may link multiple roles to a single user; to do this, the access rights the user will receive are cumulative (the rights of all the roles combined).
 
@@ -539,6 +646,8 @@ The ‘Rights’ tab for a role shows all the entitlements along with three chec
 
 ''Figure: Role rights''
 
+[[Role rights.png]]
+
 Some entitlements support a particularization. These particularizations enable the administrator to further limit the access of the user to certain subsets of the entitlement. The example shows that the role has read-, write- and execute-access to analyses, but only for analyses with the statuses ‘Done’, ‘Eow’, ‘Eow Done’ and ‘Pending’. This means that the user does not have access to analyses with another status than those.
 
 = Publication configuration =
@@ -551,10 +660,17 @@ The strength of templates lies in the fact that you can easily create publicatio
 
 When describing vulnerabilities and solutions, for example, you will regularly see updates from the same vendor. The texts you use to describe these solutions are often the same. To ease this process you decide to create a template to describe an update from Ubuntu. The text you use for Ubuntu-updates is something like this:
 
-<pre>Ubuntu released updates for Ubuntu 12.04 LTS to resolve this issue. You can install these updates by using 'apt-get update' and 'apt-get upgrade'. More information about the vulnerability can be found here: http://www.ubuntu.com/usn/USN-1439-1</pre>
+<pre>
+Ubuntu released updates for Ubuntu 12.04 LTS to resolve this issue. You can install
+these updates by using 'apt-get update' and 'apt-get upgrade'. More information about
+the vulnerability can be found here: http://www.ubuntu.com/usn/USN-1439-1
+</pre>
+
 You can create a template for the text shown above by choosing “Publication Templates” from the main configuration screen and then clicking ???. The window that will open, allows you to specify some general properties of the template you’re about to create.
 
 ''Figure: New publication template''
+
+[[New publication template.png]]
 
 Make sure the title properly describes the contents of your template, as this is the name you will see when loading templates into your advisory or other publications. Also, specify in which product you want to normally use your template.
 
@@ -565,18 +681,21 @@ The ‘Template’-tab contains the actual template, formatted as XML. Taranis f
   </template>
   <fields>
   </fields>
-</publication></source>
-The template-text must be placed in the &lt;template&gt; container. Variables to be used in the text must be placed in the &lt;fields&gt; container.
+</publication>
+</source>
+
+The template-text must be placed in the <code><template></code> container. Variables to be used in the text must be placed in the <code><fields></code> container.
 
 If we use the example text for Ubuntu and replace the dynamic parts with variables, the text could look something like this:
 
-<pre>Ubuntu released updates for Ubuntu
-&lt;_fld_ubuntuversion_&gt; to resolve this issue. 
+<pre>
+Ubuntu released updates for Ubuntu _fld_ubuntuversion_ to resolve this issue. 
 You can install these updates by using 'apt-get update' 
 and 'apt-get upgrade'. More information about the vulnerability 
-can be found here:
-http://www.ubuntu.com/usn/USN-&lt;_fld_ID_&gt;</pre>
-Variables in the text must be enclosed by underscores (_). The first variable in the text is the Ubuntu versions that are updated which we will call variable <code>_fld_ubuntuversion_</code>. The second variable is the ID of the Ubuntu advisory-ID which we will call variable <code>_fld_ID_</code>.
+can be found here: http://www.ubuntu.com/usn/USN-_fld_ID_
+</pre>
+
+Variables in the text must be enclosed by underscores ('_'). The first variable in the text is the Ubuntu versions that are updated which we will call variable <code>_fld_ubuntuversion_</code>. The second variable is the ID of the Ubuntu advisory-ID which we will call variable <code>_fld_ID_</code>.
 
 Now that we defined these two variables, we will have to tell Taranis what kind of variables these are. Taranis supports the following input types for variables:
 * Text area;
@@ -585,9 +704,14 @@ Now that we defined these two variables, we will have to tell Taranis what kind 
 * Radio buttons;
 * Checkboxes.
 
-The input type of the variables is defined in the &lt;fields&gt; container. For the Ubuntu version we want to show a list of supported versions that can be checked by the user:
+The input type of the variables is defined in the <code><fields></code> container. For the Ubuntu version we want to show a list of supported versions that can be checked by the user:
 
-<pre>&lt;fld_ubuntuversion desc=&quot;Ubuntu version(s)&quot;&gt;multiple:10.04 LTS:11.10:12.04 LTS&lt;/fld_ubuntuversion&gt;</pre>
+<pre>
+<fld_ubuntuversion desc="Ubuntu version(s)">
+  multiple:10.04 LTS:11.10:12.04 LTS
+</fld_ubuntuversion>
+</pre>
+
 Each variable must be represented as an XML-tag. The description for the variable is stored in the desc-attribute. Between the variable tags, the user can specify the type of input field (textarea, text, dropdown, radio or multiple). Properties for the input field are placed behind the type-indicator, divided by colons.
 
 Example Result:
@@ -599,20 +723,27 @@ Example Result:
 
 To configure our Ubuntu-template we enter the following XML into the ‘Template’ tab:
 
-<source lang="xml"><publication>
+<source lang="xml">
+<publication>
 <template>
 Ubuntu released updates for Ubuntu _fld_ubuntuversion_ to resolve this issue. You can install these updates by using 'apt-get update' and 'apt-get upgrade'. More information about the vulnerability can be found here:
 http://www.ubuntu.com/usn/USN-_fld_ID_
 </template>
 
 <fields>
-<fld_ubuntuversion desc="Ubuntu version(s)">multiple:8.04 LTS:10.04 LTS:11.10:12.04 LTS:12.10</fld_ubuntuversion>
+<fld_ubuntuversion desc="Ubuntu version(s)">
+  multiple:8.04 LTS:10.04 LTS:11.10:12.04 LTS:12.10
+</fld_ubuntuversion>
 <fld_ID desc="Ubuntu-ID (USN-XXX-X):">text:170</fld_ID>
 </fields>
-</publication></source>
+</publication>
+</source>
+
 After you’ve entered the template, press the button to find out if your XML is syntactically correct. If validation of the template was successful, you can save it and use it in your publications. The figure below shows how the Ubuntu-template can be used in an advisory.
 
 ''Figure: Using templates''
+
+[[Using templates.png]]
 
 == damage descriptions ==
 
@@ -620,7 +751,9 @@ To standardize the damage descriptions for advisories, Taranis enables you to ad
 
 Examples of damage description that NCSC-NL uses in its advisories are ‘Remote code execution’ and ‘Denial of Service’. All the damage descriptions you add to this list, will automatically be loaded into the advisory.
 
-''Figure: a list of possible damage descriptions loaded in the advisory''
+''Figure: a list of possible damage descriptions loaded in an advisory''
+
+[[List of possible damage descriptions loaded in an advisory.png]]
 
 == software/hardware ==
 
@@ -630,6 +763,8 @@ Below an example of the soft-/hardware list. For each piece of soft-/hardware, T
 
 ''Figure: The soft-/hardware list''
 
+[[Hard-software list.png]]
+
 When a particular piece of soft-/hardware is in use (see the ‘in use indicator’), you can move your mouse pointer over the indicator to see which organizations use this soft-/hardware. An administrator can open the details of the soft-/hardware by clicking on the ???-icon next to it.
 
 == manually adding new hard- or software ==
@@ -637,6 +772,8 @@ When a particular piece of soft-/hardware is in use (see the ‘in use indicator
 You can add new hard- or software to the list by clicking on the button at the top of the page. This will open up a pop-up like:
 
 ''Figure: Add new hard- or software''
+
+[[Add new hard or software.png]]
 
 Specify the name of the producer (vendor), the name of the product, and optionally a version number of the soft- or hardware. CPE ID is only used with soft- and hardware imported from the CPE-list. The type indicates what you want to add to the list:
 * Hardware;
@@ -651,9 +788,12 @@ Keeping the list of soft- and hardware up-to-date can be a daunting task. To eas
 
 <blockquote>“CPE is a structured naming scheme for information technology systems, platforms, and packages. Based upon the generic syntax for Uniform Resource Identifiers (URI), CPE includes a formal name format, a language for describing complex platforms, a method for checking names against a system, and a description format for binding text and tests to a name.”
 </blockquote>
+
 You can import the latest CPE-dictionary by clicking on the button on top of the screen. Clicking on this button will open up this screen:
 
 ''Figure: Import CPE dictionary''
+
+[[Import CPE dictionary.png]]
 
 MITRE offers the CPE dictionary in the form of an XML file that is regularly updated. You can import this file directly by specifying the URL or you can enter a full path to the file on the server.
 
@@ -663,9 +803,13 @@ Click on ‘load file’ to start the import. This process is RAM intensive, so 
 
 ''Figure: Download and processing''
 
+[[Download and processing.png]]
+
 After Taranis successfully processed the dictionary, it will show:
 
 ''Figure: CPE-import''
+
+[[CPE import.png]]
 
 Taranis presents you a list of all new and changed items from the CPE-list. All new items are flagged with ???.
 
@@ -673,9 +817,13 @@ The figure below shows an example of a CPE-item where the product name name in T
 
 ''Figure: Changed CPE-item''
 
+[[Changed CPE item.png]]
+
 It is up to you to decide how you want to process the information from the CPE. The easiest way to make your choice is by clicking on the words on the bottom of the page:
 
 ''Figure: Actions on CPE-items''
+
+[[Actions on CPE items.png]]
 
 By clicking on the words you can define the actions to be taken on which pieces of information:
 * What you want to do: import or discard.
@@ -686,6 +834,8 @@ Usually you ‘discard all changed items’ and ‘import all new items’. Neve
 After you finished the complete list, Taranis may ask you if you want to import items that are only listed with a version number. This will happen if you selected the ‘Don’t import items with version’ option at the start of the import. The reason Taranis asks you this question, is because there are apparently products listed in the CPE that are only listed with a version number and not without. If you would ignore these items, you would end up with an incomplete list of hard- and software. What Taranis can do in this situation is to create a new soft- or hardware item based on the information in the CPE but without a version-number. Because this item is not listed in the CPE, it will not receive a CPE-ID. If you want to do this, click on the ???-button. If not, choose the ???-button.
 
 ''Figure: Remaining CPE-items after the import''
+
+[[Remaining CPE items after import.png]]
 
 == software/hardware types ==
 
@@ -699,6 +849,8 @@ Based on the CPE-list, Taranis distinguishes the following software and hardware
 Users can add their own soft- and hardware types but these types are always linked to one of the main soft- and hardware types. For example, you could create a software type ‘E-mail clients’ that is a specialization of the ‘Application’ main type.
 
 ''Figure: Creating a custom soft-/hardware type''
+
+[[Creating a custom hard or software type.png]]
 
 = Other configuration =
 
@@ -719,9 +871,26 @@ The figure below shows the configuration of the phishing checker that has both a
 
 ''Figure: tool configuration''
 
+[[Tool configuration.png]]
+
 '''Create your own tool''' You can easily add your own tools to Taranis. All you need is some creativity, some Perl knowledge, and the information provided in this paragraph. As an example we create a tool called the “Hello World” tool which will only display the message “Hello World”. In order to create this tool, you first create this very simplistic <code>helloworld.pl</code> script:
 
-''Figure''
+<pre>
+#!/usr/bin/perl
+
+my @EXPORT_OK = qw(displayHelloWorld);
+
+sub helloworld_export {
+  return @EXPOERT_OK;
+}
+
+sub displayHelloWorld {
+  my $htmlContent = "<h1>Hello world!</h1>";
+  return { content => $htmlContent };
+}
+
+1;
+</pre>
 
 The following things are important in creating this script:
 
@@ -731,17 +900,30 @@ The following things are important in creating this script:
 
 Before users of Taranis are allowed to use your new tool, you must configure an entitlement for this tool in the conf/taranis.conf.entitlements.xml file:
 
+<source lang="xml">
+<entitlement id="helloworld">
+  <menuitem>1</menuitem>
+  <use_entitlement>tools</use_entitlement>
+</entitlement>
+</source>
+
 Make sure that the ID of your entitlement matches the name of your script (without the <code>.pl</code> extension).
 
 Place your <code>helloworld.pl</code> in a subdirectory of the <code>mod_tools</code>-directory of Taranis. The directory name and the script name should correspond. In this case you create the directory <code>scripts/mod_tools/helloworld/</code> and copy the script helloworld.pl to this newly created directory.
 
 Your tool is now almost ready to use. Make sure that the permissions and ownership of your new tool are set correctly. On Ubuntu you should e.g. issue the following commands:
 
-''Figure''
+<pre>
+cd /opt/Taranis/mod_tools/
+chown -R apache: ./helloworld/
+chmod -R 755 ./helloworld/
+</pre>
 
 Now add your tool definition by following the steps outlined in the previous paragraph. Use the settings as shown below:
 
 ''Figure: Tool details''
+
+[[Tool configuration2.png]]
 
 The last step is to restart or reload your Apache daemon and login to Taranis for all changes to take effect. If all went well, you should now see your tool listed in the Tools menu. Of course, the example shown is very simple but it should help you get up and running with the tools functionality. You could check the other tools scripts included with Taranis to see what other functionalities are offered by this functionality. You can make use of all core Taranis components which should enable you to easily integrate your extension into Taranis!
 
@@ -754,6 +936,8 @@ Access Tokens are used to grant users access to the REST API of Taranis. Use the
 CVE descriptions can be used to translate or describe a CVE once and then use it in multiple advisories. The original descriptions are provided by MITRE. The URL from which these descriptions are downloaded can be managed with the ???-button. This will show the page shown here:
 
 ''Figure: Manage CVE download files''
+
+[[Manage CVE downloads.png]]
 
 Use the add URL link to add additional URL’s. The descriptions are downloaded and processed with <code>taranis cve descriptions</code>.
 
