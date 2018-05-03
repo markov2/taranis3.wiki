@@ -312,7 +312,7 @@ Taranis handles all requests from clients through a single URL. This makes it im
 
 Administrators can add their own shortcuts based on the desires of their users. Let’s go through an example to illustrate how this works. Let’s assume users want to bookmark the WHOIS tool. This is not possible by default, so the administrator decides to add a bookmark. First, the administrator needs to find out where the WHOIS script is located at: <code>~taranis/scripts/mod_tools/whois/whois.pl</code>
 
-The module name is mod_tools and the scriptname is whois.pl. The string <code>mod_</code> is stripped of the module name and “.pl” is stripped off the script name so that the resulting attributes are:
+The module name is mod_tools and the scriptname is whois.pl. The string <code>mod_</code> is stripped from the module name and <code>.pl</code> is stripped from the script name so that the resulting attributes are:
 
 <source lang="xml"><modname>tools</modname>
 <scriptname>whois</scriptname></source>
