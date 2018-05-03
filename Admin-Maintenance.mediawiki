@@ -51,6 +51,8 @@ Once you archived items they will become visible in the Dashboard screen of Tara
 
 ''Figure: Database characteristics''
 
+[[Database characteristics.png]]
+
 = Database maintenance =
 
 PostgreSQL offers a function called vacuuming to, amongst others, allow for recovery and reuse of disk space occupied by updated or deleted rows. You should either run the VACUUM command on the database regularly or turn on autovacuuming.
