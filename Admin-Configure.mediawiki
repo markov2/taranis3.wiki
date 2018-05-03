@@ -365,7 +365,7 @@ Taranis uses the concept of Constituents. Constituents can be seen as customers 
 
 The rest of this chapter will go into detail on the different aspects surrounding Constituents.
 
-== constituent types ==
+== Constituent types ==
 
 Users can define different Constituent types through the ‘Constituent Types’ option in the Configuration menu. Enter a name for a Constituent type and assign publication types to it. As described in further down in this chapter, linking publication types to a Constituent type will have a great impact on the publication types that Constituent individuals will be able to receive.
 
@@ -385,13 +385,15 @@ You can manage the Constituent groups by choosing ‘Constituent groups’ from 
 
 [[Management of constituent groups.png]]
 
-If you have a lot of Constituent groups configured, you can search through them based on Constituent type, keyword or status. For every Constituent group, the name of this group is shown. To the right of the Constituent group, a maximum of four action icons is displayed. The user can edit the Constituent group by clicking on the icon. The icon will give you an overview of this specific Constituent group, including Constituent individuals that are linked to this Constituent group. Clicking the icon will delete the specific Constituent group.
+If you have a lot of Constituent groups configured, you can search through them based on Constituent type, keyword or status. For every Constituent group, the name of this group is shown. To the right of the Constituent group, a maximum of four action icons is displayed. The user can edit the Constituent group by clicking on the first icon. The second icon will give you an overview of this specific Constituent group, including Constituent individuals that are linked to this Constituent group. Clicking the third icon will delete the specific Constituent group.
 
-The icon does not have any action configured with it, but is simply an indicator that this Constituent group will have to be called in case of a high/high advisory.
+The phone icon does not have any action configured with it, but is simply an indicator that this Constituent group will have to be called in case of a high/high advisory.
 
-When you edit a Constituent group or add a new Constituent group (by clicking on the button), the details window for Constituent groups is opened. This window has four tabs to manage the different properties of a Constituent group.
+When you edit a Constituent group or add a new Constituent group (by clicking on the <code>Add new</code> button), the details window for Constituent groups is opened. This window has four tabs to manage the different properties of a Constituent group.
 
-'''General settings''' The ‘General settings’ tab allows you to administer general properties of the Constituent group. An example of these properties:
+'''General settings'''
+
+The ‘General settings’ tab allows you to administer general properties of the Constituent group. An example of these properties:
 
 ''Figure: Constituent group properties''
 
@@ -403,9 +405,13 @@ You must also indicate whether or not to use the software/hardware list (‘Soft
 
 The ‘Call for H/H incident’ property indicates whether or not the Constituent group wishes to be called in case of an advisory that has high chance and high impact. If you choose ‘Yes’, the Constituent group will automatically be added to the calling list of such an advisory.
 
-'''Configuring Constituent group members''' The ‘Members’ tab allows users to link Constituent individuals to Constituent groups. On the right side of this tab, a list of all configured Constituent individuals is displayed. By selecting one or more Constituent individuals and then clicking the button, Taranis will link the individuals to the group. You can select more Constituent individuals at once by holding down the [Ctrl]-key while selecting or double clicking on a specific Constituent individual to only select that individual. Please note that it is possible to add a Constituent individual to multiple groups.
+'''Configuring Constituent group members'''
 
-'''Populating the software/hardware list''' Taranis supports the use of CPE to populate a list of possible hard- and software in use by Constituent groups. The ‘Software/Hardware’ tab enables users to link hard- and software from this list to a Constituent group. By linking hard- and software to Constituent groups it is possible to only send relevant advisories to this Constituent group.
+The ‘Members’ tab allows users to link Constituent individuals to Constituent groups. On the right side of this tab, a list of all configured Constituent individuals is displayed. By selecting one or more Constituent individuals and then clicking the <code><</code> button, Taranis will link the individuals to the group. You can select more Constituent individuals at once by holding down the [Ctrl]-key while selecting or double clicking on a specific Constituent individual to only select that individual. Please note that it is possible to add a Constituent individual to multiple groups.
+
+'''Populating the software/hardware list'''
+
+Taranis supports the use of CPE to populate a list of possible hard- and software in use by Constituent groups. The ‘Software/Hardware’ tab enables users to link hard- and software from this list to a Constituent group. By linking hard- and software to Constituent groups it is possible to only send relevant advisories to this Constituent group.
 
 You can link hard- and software by searching through the soft-/hardware list and then selecting all relevant items. Again, clicking the button (or double clicking on an item) will link the selected hard- and software to the group.
 
@@ -413,7 +419,9 @@ You can link hard- and software by searching through the soft-/hardware list and
 
 [[Populating the hard-software list of a constituent group.png]]
 
-'''Notes''' You can add notes to a Constituent group. These notes enable users to record unstructured information about the Constituent. The notes show in a high/high caller list so that any particulars about the Constituent group is automatically presented to the person responsible for informing this group.
+'''Notes'''
+
+You can add notes to a Constituent group. These notes enable users to record unstructured information about the Constituent. The notes show in a high/high caller list so that any particulars about the Constituent group is automatically presented to the person responsible for informing this group.
 
 == Constituent individuals ==
 
@@ -427,11 +435,17 @@ The action icons for each Constituent individual works basically the same as for
 
 When you edit a Constituent individual or create a new one, Taranis will open the Constituent individual details window. Split across three tabs, this window allows the user to specify individual properties, link the individual to Constituent groups, and specify the publication types the individual wishes to receive.
 
-'''Individual details''' The ‘Individual details’ tab enables the user to record contact information for this individual (e-mail, phone) and the role of the user. Regarding the preferences for contact over the phone in case of high/high advisories, the user cannot only specify whether the individual wants to be called, but also if he wants to be called outside office hours. Taranis will use these settings when it creates a calling list for a specific high/high advisory.
+'''Individual details'''
 
-'''Constituent role''' Each individual has a role. This role describes the type of contact this individual is to your organization. Examples of this role are: “operational contact” or “contract owner”. You can configure the Constituent role in the Constituent Roles configuration. Each entry in this configuration contains only one value. The possible values are given as the Role options in the Constituent individual information screen.
+The ‘Individual details’ tab enables the user to record contact information for this individual (e-mail, phone) and the role of the user. Regarding the preferences for contact over the phone in case of high/high advisories, the user cannot only specify whether the individual wants to be called, but also if he wants to be called outside office hours. Taranis will use these settings when it creates a calling list for a specific high/high advisory.
 
-'''Specifying publication types''' You can define which publication types a user wishes to receive. The publication types available depend on the Constituent group(s) the individual is a member of, the type of these Constituent group(s) and the publication types linked to these Constituent types.
+'''Constituent role'''
+
+Each individual has a role. This role describes the type of contact this individual is to your organization. Examples of this role are: “operational contact” or “contract owner”. You can configure the Constituent role in the Constituent Roles configuration. Each entry in this configuration contains only one value. The possible values are given as the Role options in the Constituent individual information screen.
+
+'''Specifying publication types'''
+
+You can define which publication types a user wishes to receive. The publication types available depend on the Constituent group(s) the individual is a member of, the type of these Constituent group(s) and the publication types linked to these Constituent types.
 
 ''Figure: Publication types for an individual''
 
@@ -455,7 +469,9 @@ The list of hard- and software in use by constituents is called the ‘photo’.
 
 You can import and export these lists through the Taranis web interface.
 
-'''Import photo''' Change a list of software and hardware used by a constituent via the Taranis GUI based by uploading a CSV file. Taranis will link all the soft- and hardware in that file to the constituent you specify.
+'''Import photo'''
+
+Change a list of software and hardware used by a constituent via the Taranis GUI based by uploading a CSV file. Taranis will link all the soft- and hardware in that file to the constituent you specify.
 
 The CSV file you specify must contain all the soft- and hardware you want to import, one component per line. Each component must be defined as producer, soft-/hardware name, soft-/hardware type and CPE-ID, divided by colons, for example:
 
@@ -539,7 +555,9 @@ Special attention is required if you add an item to a photo that is not yet in u
 
 [[Accept and resolve issue.png]]
 
-'''Export empty photo''' You can export the list of soft- and hardware by clicking from within Photo management. This will present you with a comma separated file that lists the following information of all soft- and hardware:
+'''Export empty photo'''
+
+You can export the list of soft- and hardware by clicking from within Photo management. This will present you with a comma separated file that lists the following information of all soft- and hardware:
 
 * Producer (vendor), e.g. ‘Oracle’.
 * Product, e.g. ‘PeopleSoft Enterprise’.
@@ -552,9 +570,13 @@ Special attention is required if you add an item to a photo that is not yet in u
 
 You can send the soft-/hardware list to your constituents so that they can specify which products they use. The Constituent must then create a new CSV file in which only the products they use are listed. This file can then be imported through the ‘Photo import’ functionality (see previous section).
 
-'''Export all products in use''' The button results in a CSV file, just like the CSV file described in the previous section. The only difference is that only soft- and hardware items that are in use by any of your Constituents will be placed in this file.
+'''Export all products in use'''
 
-'''Export all photos''' You can all the photos of your constituents. You can use this list e.g. as a backup in case Taranis is not available. The output is again a CSV-file just as with the empty photo. The only difference is that an extra column (“Constituent”) is added to the list.
+The button results in a CSV file, just like the CSV file described in the previous section. The only difference is that only soft- and hardware items that are in use by any of your Constituents will be placed in this file.
+
+'''Export all photos'''
+
+You can all the photos of your constituents. You can use this list e.g. as a backup in case Taranis is not available. The output is again a CSV-file just as with the empty photo. The only difference is that an extra column (“Constituent”) is added to the list.
 
 = User configuration =
 
@@ -864,7 +886,9 @@ The “Other configuration” pane is used to configure settings that do not fit
 
 The tools configuration pane enables you to administer the tools visible under de “Tools” menu on the frontpage.
 
-'''Plugging in existing tools''' You can plug different tools into Taranis. By default, Taranis comes with four different tools: ‘WHOIS’, ‘Phishing Checker’, ‘Big Screen’ and ‘Feed Digest’. Every tool you define has three properties:
+'''Plugging in existing tools'''
+
+You can plug different tools into Taranis. By default, Taranis comes with four different tools: ‘WHOIS’, ‘Phishing Checker’, ‘Big Screen’ and ‘Feed Digest’. Every tool you define has three properties:
 * Name;
 * Webscript; and
 * Back-end script.
@@ -877,7 +901,9 @@ The figure below shows the configuration of the phishing checker that has both a
 
 [[Tool configuration.png]]
 
-'''Create your own tool''' You can easily add your own tools to Taranis. All you need is some creativity, some Perl knowledge, and the information provided in this paragraph. As an example we create a tool called the “Hello World” tool which will only display the message “Hello World”. In order to create this tool, you first create this very simplistic <code>helloworld.pl</code> script:
+'''Create your own tool'''
+
+You can easily add your own tools to Taranis. All you need is some creativity, some Perl knowledge, and the information provided in this paragraph. As an example we create a tool called the “Hello World” tool which will only display the message “Hello World”. In order to create this tool, you first create this very simplistic <code>helloworld.pl</code> script:
 
 <pre>
 #!/usr/bin/perl
