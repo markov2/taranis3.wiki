@@ -32,16 +32,16 @@ As you can see from the list above, not all XML files are meant to be edited by 
 
 The main Taranis configuration file is <code>~/etc/taranis.conf.xml</code>: this is the file that should edited by every Taranis administrator.
 
-The table below lists the parameters in the main configuration file. Not all of these settings are meant to be edited by system administrators. The more important settings, which you should review when configuring Taranis for the first time, are marked with (#)
+The table below lists the parameters in the main configuration file. Not all of these settings are meant to be edited by system administrators. The more important settings, which you should review when configuring Taranis for the first time, are marked with <code>#</code>.
 
 Parameters in the main Taranis configuration file:
 ; access_token_default_expiry
 : Number of minutes after which an accesstoken should expire. If left blank it will default to 60 minutes. This token is used by the REST interface which Taranis offers.
 
-; advisory_id_length
+; advisory_id_length<code>#</code>
 : Number of digits to use for the advisory number. By default this is 4, which results in an ID like ‘NCSC-2016-1234’. Changing this setting to e.g. ‘5’ will result in something like ‘NCSC-2016-12345’.
 
-; advisory_prefix
+; advisory_prefix<code>#</code>
 : Prefix added to every advisory ID. By default this NCSC but it can be changed to anything you like. If you change it to e.g. MyOrganization, the next advisory you write will receive ID MyOrganization-2016-0001.
 
 ; advisory_xml_template
@@ -62,13 +62,13 @@ Parameters in the main Taranis configuration file:
 ; banner_html
 : Snippet of HTML that is displayed on top of the Taranis web interface. Use this to change the “branding” of Taranis.
 
-; collector_alerter_to_address
+; collector_alerter_to_address<code>#</code>
 : E-mail address for sending collector alerts.
 
 ; collector_secret
 : Secret used by a collector to communicate with Taranis. This secret is generated upon Collector definition in the Taranis web interface.
 
-; collector_threads
+; collector_threads<code>#</code>
 : Number of parallel processes used by the Collector.
 
 ; cookie_jar
@@ -110,10 +110,10 @@ Parameters in the main Taranis configuration file:
 ; logdirectory
 : Specifies the directory where the Collector will store log-information about sources visited.
 
-; maillist
+; maillist<code>#</code>
 : Contains a semicolon separated list of all the e-mail addresses that users should be able to send email to. This list is used when users click the envelope icon next to a news item. The email addresses are separated by a semi-colon and a space. Example: <code>one@myorganization.com; two@myorganization.com</code>
 
-; mail_from_address
+; mail_from_address<code>#</code>
 : ‘From’ e-mail address that is used by several back-end scripts, like back-end-tools and collector alerter.
 
 ; mimeparser_outputdir
@@ -122,34 +122,34 @@ Parameters in the main Taranis configuration file:
 ; no_proxy
 : URLs and IP addresses of websites that should not be accessed through the web proxy. The URLs and IP addresses are separated by a comma (,). Change this option if you use a proxy (proxy = yes) in combination with internal sources that should not be visited through the proxy. Examples: localhost, intranet.myorganization.com
 
-; organisatio
-:n Name of your organisation, used in different products.
+; organisation<code>#</code>
+: Name of your organisation, used in different products.
 
-; pgp_signing_advisory
+; pgp_signing_advisory<code>#</code>
 : Indicates whether or not Taranis requires a PGP signature for publishing advisories.
 
-; pgp_signing_endofday
+; pgp_signing_endofday<code>#</code>
 : Indicates whether or not Taranis requires a PGP signature for publishing an End-of-Day, End-of-Day-Public and End-of Day-White report.
 
-; pgp_signing_endofshift
+; pgp_signing_endofshift<code>#</code>
 : Indicates whether or not Taranis requires a PGP signature for publishing an End-of-Shift report.
 
-; pgp_signing_endofweek
+; pgp_signing_endofweek<code>#</code>
 : Indicates whether or not Taranis requires a PGP signature for publishing an End-of-Week report.
 
 ; phishdownkeysfile
 : The Phishing Checker configuration file. This file contains phrases which usually indicate that the phishing site is down.
 
-; phishfrom
+; phishfrom<code>#</code>
 : ‘From’ e-mail address to be used by the Phishing Checker in case it sends updates about phishing websites.
 
-; phishto
+; phishto<code>#</code>
 : E-mail addresses where the Phishing Checker will send notifications to.
 
-; phishreferencemandatory
+; phishreferencemandatory<code>#</code>
 : Set the reference setting of the phishing tool to mandatory. ON for mandatory, OFF for optional.
 
-; phishreferencepattern
+; phishreferencepattern<code>#</code>
 : Regular expression pattern rule for the reference setting of the phishing tool.
 
 ; proxy
@@ -158,43 +158,43 @@ Parameters in the main Taranis configuration file:
 ; proxy_host
 : http://URL:Portnumber of proxy server for HTTP-based connections. You should only specify a value if you set proxy to ‘yes’. Possible value: http://&lt;IPaddress&gt;:&lt;Portnumber&gt;
 
-; publication_eod_orange
+; publication_eod_orange<code>#</code>
 : Specifies the time from which Taranis shows the orange indicator as a reminder for sending out the daily End-of-Day report. Based on 24h standard (e.g. 1400 for 2pm).
 
-; publication_eod_red
+; publication_eod_red<code>#</code>
 : Specifies the time from which Taranis shows the red indicator as a reminder for sending out the daily End-of-Day report. Based on 24h standard (e.g. 1600 for 4pm).
 
 ; publication_templates
 : File that contains the available publication templates. This file is edited when the templates are configured through the web interface. publish_advisory_from_address Specifies the ‘from’ email address when sending advisories.
 
-; publish_advisory_from_name
+; publish_advisory_from_name<code>#</code>
 : Specifies the ‘from’ name when sending advisories.
 
-; publish_advisory_to
+; publish_advisory_to<code>#</code>
 : Specifies the ‘to’ email address when sending advisories without an XML-attachment. This can be a non-existent address as ‘real’ receivers of the advisory are placed in the ‘bcc’-section of the emails.
 
-; publish_eod_from
+; publish_eod_from<code>#</code>
 : Specifies the ‘from’ email address when sending End-of-Day publications.
 
-; publish_eod_to
+; publish_eod_to<code>#</code>
 : Specifies the ‘to’ email address where to send the End-of-Day to (this can only be one address!).
 
-; publish_eos_from
+; publish_eos_from<code>#</code>
 : Specifies the ‘from’ email address when sending End-of-Shifts.
 
-; publish_eos_to
+; publish_eos_to<code>#</code>
 : Specifies the ‘to’ email address where to send the End-of-Shift to (this can only be one address!).
 
-; publish_eow_from
+; publish_eow_from<code>#</code>
 : Specifies the ‘from’ email address when sending End-of-Weeks.
 
-; publish_eow_to
+; publish_eow_to<code>#</code>
 : Specifies the ‘to’ email address when sending End-of-Weeks. This can be a non-existent address as ‘real’ receivers of the advisory are placed in the ‘bcc’-section of the e-mails.
 
-; publish_LL_advisory
+; publish_LL_advisory<code>#</code>
 : Define whether or not you want to block advisories with low probability and low damage. Set this to ‘no’ to block L/L advisories and to ‘yes’ if you want to send out these types of advisories. Possible values: yes / no
 
-; publish_testing_to
+; publish_testing_to<code>#</code>
 : Specifies the ‘to’ email address when sending Advisories, End-of-Weeks and other publication when running in test mode (testmode = on).
 
 ; publish_xml_advisory_to
@@ -215,8 +215,8 @@ Parameters in the main Taranis configuration file:
 ; session_secure_cookie
 : Specifies if the Taranis session cookie should be labeled ‘secure’. Set to ‘yes’ if you use SSL/TLS for the connection to the Taranis WebUI, and otherwise to ‘no’.
 
-; shifts
-: Sets the start, end, orange, and red time of shifts which are used for the Report and End-Of-Shift functionality. The &lt;shifts&gt; container consists of &lt;shift&gt; elements for each shift. The &lt;shift&gt; container consists of the elements &lt;start&gt;, &lt;end&gt;, &lt;orange&gt; and &lt;red&gt;. Expected values are times as 24 hour. Example: 2200 (means 10 pm).
+; shifts<code>#</code>
+: Sets the start, end, orange, and red time of shifts which are used for the Report and End-Of-Shift functionality. The <code><shifts></code> container element consists of a <code><shift></code> container element for each shift. The <code><shift></code> container consists of the <code><start></code>, <code><end></code>, <code><orange></code> and <code><red></code> elements. All 4 elements expect times in 24 hour 4 digit format e.g: 2200 for 10 PM.
 
 ; shortcutsconfig
 : Specifies the file in which URL-shortcuts are configured.
@@ -245,10 +245,10 @@ Parameters in the main Taranis configuration file:
 ; syslog
 : Specifies whether Taranis database errors should be sent to syslog. Possible values: on / off
 
-; syslog_facility
+; syslog_facility<code>#</code>
 : Specifies the syslog facility.
 
-; syslog_pid
+; syslog_pid<code>#</code>
 : Specifies if the process ID must be logged.
 
 ; syslog_priority
@@ -257,7 +257,7 @@ Parameters in the main Taranis configuration file:
 ; tagcloud_blacklist
 : The file that contains words that should not show up in the tag cloud on the dashboard.
 
-; testmode
+; testmode<code>#</code>
 : Run Taranis in ‘test mode’. This influences the e-mail addresses used for sending out advisories and other products. Possible values: on / off
 
 ; timeout
@@ -266,7 +266,7 @@ Parameters in the main Taranis configuration file:
 ; toolsconfig
 : File that contains the configuration of the tools that are ‘plugged into’ Taranis. This file is modified by the web-based configuration of the add-on tools.
 
-; twitter_consumer_key, twitter_consumer_secret, twitter_access_token, twitter_access_token_secret
+; twitter_consumer_key, twitter_consumer_secret, twitter_access_token, twitter_access_token_secret<code>#</code>
 : Settings used to access Twitter information based on OAuth. You can generate the consumer and access information from https://dev.twitter.com
 
 ; useragent_string
@@ -279,13 +279,13 @@ Parameters in the main Taranis configuration file:
 
 The <code>dashboard.xml</code> file contains attributes for the creation of the dashboard screen that is visible upon login and the minified dashboard on the right side of the screen.
 
-We advise you to leave most of the attributes of this file as they are. Only the two &lt;categories&gt; sections of this file are meant to be edited. The first categories section is for the numberOfUnreadItems data processor. The number of unread items in Taranis is shown both on the dashboard screen and the minified version of the dashboard.
+We advise you to leave most of the attributes of this file as they are. Only the two <code><categories></code> sections of this file are meant to be edited. The first categories section is for the numberOfUnreadItems data processor. The number of unread items in Taranis is shown both on the dashboard screen and the minified version of the dashboard.
 
 ''Figure: Number of unread items''
 
 [[Number of unread items.png]]
 
-You can control which categories are included in the count of unread items. When you have multiple teams working on Taranis, it can be that the number of unread items is only relevant for the team that runs the operational process and less for the team that uses Taranis for less operational activities (e.g. monitoring new whitepapers and reports). Therefore, Taranis allows you to only include the categories that you think are relevant. Every category you want to be included in the count must be added between &lt;category&gt; tags.
+You can control which categories are included in the count of unread items. When you have multiple teams working on Taranis, it can be that the number of unread items is only relevant for the team that runs the operational process and less for the team that uses Taranis for less operational activities (e.g. monitoring new whitepapers and reports). Therefore, Taranis allows you to only include the categories that you think are relevant. Every category you want to be included in the count must be added between <code><category></code> tags.
 
 It is not possible to create different dashboard views for different users or roles. This can be confusing for users when they see there are still unread items in Taranis but they don’t see any of them because their role is not allowed to look into the categories involved.
 
@@ -316,18 +316,23 @@ The module name is mod_tools and the scriptname is whois.pl. The string <code>mo
 
 <source lang="xml"><modname>tools</modname>
 <scriptname>whois</scriptname></source>
+
 Next you need to look into the script (whois.pl) and decide which function you want to call. In this case “displayWhois” is the sub that you most certainly are interested in:
 
 <source lang="xml"><action>displayWhois</action></source>
-Your definition is now almost ready to be used, but there is a catch here. As you can see from the filepath, the whois.pl script is not placed in the mod_tools directory but under the whois subdirectory in the mod_tools directory. Because Taranis does not allow for subdirectories in the &lt;scriptname&gt; attribute, this is solved by adding an extra parameter for tools:
+
+Your definition is now almost ready to be used, but there is a catch here. As you can see from the filepath, the whois.pl script is not placed in the mod_tools directory but under the whois subdirectory in the mod_tools directory. Because Taranis does not allow for subdirectories in the <code><scriptname></code> attribute, this is solved by adding an extra parameter for tools:
 
 <source lang="xml"><parameters>tool=whois</parameters></source>
+
 To make sure that the right menu item is highlighted in the Taranis top menu you must define that the focus should be on the “Tools” section:
 
 <source lang="xml"><menuitem>tools</menuitem></source>
+
 Finally, you must decide the keyword through which users can reach this shortcut, e.g. “whoistool”:
 
 <source lang="xml"><shortcut>whoistool</shortcut></source>
+
 After adding this configuration to the configuration file in the same way as the “assess” example shown in this paragraph, users will be able to access your shortcut through the following URL:
 
 <pre>http(s)://$yourserver/taranis/goto/whoistool/</pre>
@@ -340,7 +345,7 @@ View the downloaded statistics by choosing “Statistics” from the main menu a
 
 Editing the list of externally stored statistics is not (yet) possible through the Taranis web interface. If you want to edit this list, you must do so by editing the XML-file.
 
-This XML-file contains a list of all statistics to be downloaded. Each statistic is defined in &lt;stat&gt; container. To add new statistics, add a new container to the configuration file, and supply the information required.
+This XML-file contains a list of all statistics to be downloaded. Each statistic is defined in <code><stat></code> container. To add new statistics, add a new container to the configuration file, and supply the information required.
 
 Per statistic, you have to specify the following information:
 ; description
