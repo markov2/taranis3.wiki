@@ -23,7 +23,7 @@ Clustering means that related items are sorted together. Whether or not specific
 * Does this cluster definition support the language of the specific source (Dutch or English)?
 * Can this item be clustered with other items based on timeframe and threshold?
 
-More information on these variables can be found in chapter 4, which focuses on the web based configuration options that Taranis offers.
+More information on these variables can be found in the [[Admin-Configure#assess-clusters|Admin configure page]], which focuses on the web based configuration options that Taranis offers.
 
 = Statistics =
 
