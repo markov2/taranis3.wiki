@@ -12,7 +12,7 @@ Taranis supports multiple collectors all reporting to the same Taranis database.
 
 ''Figure: Add a new collector''
 
-[[Add new a collector.png]]
+[[Add a new collector.png]]
 
 After saving the configuration Taranis will create a secret that you’ll need on the Collector side to successfully establish a connection to the Taranis server. As you will see, next to the Description the Secret will show up in the screen.
 
@@ -177,7 +177,7 @@ Default source categories:
 
 == assess clusters ==
 
-Clusters are defined per category and per language. Taranis supports clustering of items collected from sources indicated as Dutch or English. Should you require clustering of news items in different languages, add a Clustering runs after each collector run.
+Clusters are defined per category and per language. Taranis supports clustering of items collected from sources indicated as Dutch or English. Should you require clustering of news items in different languages, add Clustering runs after each collector run.
 
 ''Figure: Cluster details''
 
