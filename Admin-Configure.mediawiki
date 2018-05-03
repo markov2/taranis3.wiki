@@ -36,13 +36,15 @@ You can add and edit all these sources by selecting ‘Sources’ from the main 
 
 [[Sources.png]]
 
-Taranis shows all configured sources on one page. For each source, Taranis shows the icon used for displaying messages of this source, the full URL, the category, language and status of the source, and the action icons. The first action icon (???) will open the source details screen and will delete the source. When you click on the status, the status will change into disabled. Clicking again will re-enable the source.
+Taranis shows all configured sources on one page. For each source, Taranis shows the icon used for displaying messages of this source, the full URL, the category, language and status of the source, and the action icons. The first action icon will open the source details screen and the second will delete the source. When you click on the status, the status will change into disabled. Clicking again will re-enable the source.
 
-== importing and exporting sources ==
+== Importing and exporting sources ==
 
-Taranis allows you to export and import the sources. By clicking on the button, you open the main screen through which you can import sources from a file or export sources to a CSV file.
+Taranis allows you to export and import the sources. By clicking on the <code>Import/Export sources</code> button, you open the main screen through which you can import sources from a file or export sources to a CSV file.
 
-'''Import''' Start an import by selecting an import file and then clicking on the button.
+'''Import'''
+
+Start an import by selecting an import file and then clicking on the button.
 
 ''Figure: Import sources''
 
@@ -50,7 +52,9 @@ Taranis allows you to export and import the sources. By clicking on the button, 
 
 Taranis will automatically create sources, parsers, and icons for the sources to be imported. Once completed, Taranis gives you an overview of the sources and parsers imported. It will also report problems encountered during the import.
 
-'''Export''' When you click on the export tab, you will see the different selection options available for exporting. You can select sources based on protocol, category, language, and parser.
+'''Export'''
+
+When you click on the export tab, you will see the different selection options available for exporting. You can select sources based on protocol, category, language, and parser.
 
 ''Figure: Export sources''
 
@@ -58,7 +62,7 @@ Taranis will automatically create sources, parsers, and icons for the sources to
 
 The result of the export is a tarball with icons (GIF files), parser definitions (<code>taranis.parsers.xml</code>), and source definitions (<code>taranis.sources.xml</code>).
 
-== adding a new source ==
+== Adding a new source ==
 
 Add a new source by clicking on the button. The source details window will open in which you enter the details of the new source. The first thing you’ll have to configure is the type of source you want to add: http, https, imap, imaps, pop3 or pop3s. Depending on the type of protocol you choose, different configuration options will be shown. This paragraph describes the way in which you can add the different types of sources.
 
@@ -107,7 +111,7 @@ Other available options:
 
 How often a source is actually checked also depends on how often you run the Collector. When you set the mtbc to 10 (minutes) but run the Collector only every hour, the source will also be checked once an hour and not every 10 minutes.
 
-== adding a source icon ==
+== Adding a source icon ==
 
 ''Figure: Add a new source (icon)''
 
@@ -145,7 +149,7 @@ Taranis supports the use of XML-advisories written by other CERT’s as a source
 
 Note that this option is only available for email based sources and not for HTTP(S)-sources. Every advisory is linked to a specific author, so you must assign an author responsible for the automatically collected advisories.
 
-== using wordlists ==
+== Using wordlists ==
 
 With every source you use, you can make use of word lists. Word lists allow you to reduce the number of items you collect from a specific source, based on a list of keywords. Usually, every item that is published by a source will show up as an unread item in Taranis. By using a wordlist, all items will still be inserted into the Taranis database, but only when the item contains a keyword in your wordlist, this item will be marked as unread. In other cases, the item will automatically be marked as read so that you don’t have to assess it.
 
@@ -159,7 +163,7 @@ You can also specify two wordlists. In that case, keywords from both wordlists w
 
 A possible use of this functionality is to filter on threats specific to your constituency. In this case, one wordlist lists names of your Constituents, and the other list is filled with threats. For example, the first wordlist contains the organization name ‘NCSC’ and the other list contain threats like ‘powned’, ‘attacked’, ‘XSS’, etc. In this case, only when an item describes a XSS vulnerability in the NCSC website, it will show up in your assess view.
 
-== source categories ==
+== Source categories ==
 
 The ‘Source Categories’ option under the main ‘Configuration’ menu allows you to administer the categories for your sources. By default, five categories are configured. Feel free to add new categories or remove default categories.
 
@@ -175,7 +179,7 @@ Default source categories:
 ; Security-vuln
 : Websites and feeds describing actual vulnerabilities in software, from vendors (e.g. Microsoft) and 3rd parties (e.g. SecurityFocus).
 
-== assess clusters ==
+== Assess clusters ==
 
 Clusters are defined per category and per language. Taranis supports clustering of items collected from sources indicated as Dutch or English. Should you require clustering of news items in different languages, add Clustering runs after each collector run.
 
@@ -197,7 +201,7 @@ The different configuration options:
 
 To give you an idea of typical settings you may use, figure 5-12 lists the settings that work well for regular news items on Dutch websites.
 
-== parsers ==
+== Parsers ==
 
 All data collected from HTTP(S)-based sources in Taranis is parsed based on parser-definitions. Initially Taranis supports two parsers:
 * the ‘xml’-parser that is valid for XML-based feeds like RSS and Atom.
@@ -369,11 +373,11 @@ Users can define different Constituent types through the ‘Constituent Types’
 NOTE: Taranis will warn you when you unlink a publication type from a Constituent type because this will break all links between Constituent individuals and publication types for all Constituent groups that are assigned to this specific Constituent type.
 </blockquote>
 
-== constituent roles ==
+== Constituent roles ==
 
 Each Constituent individual has a role. This role describes the type of contact person this individual is to your organization. Examples of this role are: “operational contact” or “contract owner”. You can configure the Constituent role in the Constituent Roles configuration item. Each entry in this configuration item contains only one value. The possible values are given as the Role options in the Constituent individual information screen.
 
-== constituent groups ==
+== Constituent groups ==
 
 You can manage the Constituent groups by choosing ‘Constituent groups’ from the Configuration menu. The figure below shows the information displayed for Constituent groups.
 
@@ -411,7 +415,7 @@ You can link hard- and software by searching through the soft-/hardware list and
 
 '''Notes''' You can add notes to a Constituent group. These notes enable users to record unstructured information about the Constituent. The notes show in a high/high caller list so that any particulars about the Constituent group is automatically presented to the person responsible for informing this group.
 
-== constituent individuals ==
+== Constituent individuals ==
 
 As described in the previous paragraph, Constituent individuals are part of a Constituent group. Constituent individuals can be managed by selecting the ‘Constituent individuals’ option from the Configuration menu.
 
@@ -445,7 +449,7 @@ Taranis currently supports the following publication types:
 ; End-of-Week (email)
 : an email with the end-of-week.
 
-== photo management ==
+== Photo management ==
 
 The list of hard- and software in use by constituents is called the ‘photo’. This is a historic term used by NCSC-NL that might lead to some confusion. It refers to the ‘snapshot’ of used hard- and software by a constituent.
 
@@ -554,7 +558,7 @@ You can send the soft-/hardware list to your constituents so that they can speci
 
 = User configuration =
 
-== users ==
+== Users ==
 
 After installation of Taranis only the ‘admin’ user is defined. To add a new user or edit the properties of an existing user, open the users’ details window. It will show some basic properties of the user (figure 5-30). You can specify the full name, email address. and email name of this user.
 
@@ -568,7 +572,7 @@ By default only the role ‘Taranis Administrator’ is available, which allows 
 
 The “Change password” tab allows the administrator to change the current password of the users. The “Actions” tab gives you an overview of the last actions by this user.
 
-== user roles ==
+== User roles ==
 
 Taranis supports a granular authorization framework in which users can get access to the different features of Taranis. This authorization framework makes use of “roles”, “entitlements”, and “particularizations”. An entitlement defines the authorization a user can have on a very specific component of Taranis, e.g. authorizations to access the “Assess”-part of Taranis.
 
@@ -652,7 +656,7 @@ Some entitlements support a particularization. These particularizations enable t
 
 = Publication configuration =
 
-== publication templates ==
+== Publication templates ==
 
 Publication templates ease the process of advisory creation. You can create templates for texts that you often use in your publications. Taranis comes with several publication templates: ‘Advisory (email)’, ‘Advisory (update)’, ‘Advisory (forward), ‘Advisory (forward update)’, ‘End-of-Shift (email)’, and ‘End-of-Week (email)’. You can change these templates to adapt the standard NCSC-NL products for your own use.
 
@@ -745,7 +749,7 @@ After you’ve entered the template, press the button to find out if your XML is
 
 [[Using templates.png]]
 
-== damage descriptions ==
+== Damage descriptions ==
 
 To standardize the damage descriptions for advisories, Taranis enables you to administer a standard list of damage descriptions to include in your advisory. Open the list of damage descriptions through “Damage description” on the “Publication configuration” pane.
 
@@ -755,7 +759,7 @@ Examples of damage description that NCSC-NL uses in its advisories are ‘Remote
 
 [[List of possible damage descriptions loaded in an advisory.png]]
 
-== software/hardware ==
+== Software/hardware ==
 
 Taranis keeps a list of all soft- and hardware. This list is used to indicate vulnerable software in an advisory. By linking Constituent groups to soft- and hardware, it is possible to automatically send an advisory only to Constituent groups that use that vulnerable soft- or hardware. You can manually add new items to the list or use the CPE list maintained by MITRE.
 
@@ -767,7 +771,7 @@ Below an example of the soft-/hardware list. For each piece of soft-/hardware, T
 
 When a particular piece of soft-/hardware is in use (see the ‘in use indicator’), you can move your mouse pointer over the indicator to see which organizations use this soft-/hardware. An administrator can open the details of the soft-/hardware by clicking on the ???-icon next to it.
 
-== manually adding new hard- or software ==
+== Manually adding new hard- or software ==
 
 You can add new hard- or software to the list by clicking on the button at the top of the page. This will open up a pop-up like:
 
@@ -837,7 +841,7 @@ After you finished the complete list, Taranis may ask you if you want to import 
 
 [[Remaining CPE items after import.png]]
 
-== software/hardware types ==
+== Software/hardware types ==
 
 All the records in the soft-/hardware list are linked to a soft-/hardware type. Taranis needs to know what type a specific piece of hard- or software is, in order to be able to distinguish operating systems from applications running on top of that. This is especially important for advisories as these publications have different sections for the selection of vulnerable operating systems and vulnerable applications.
 
@@ -856,7 +860,7 @@ Users can add their own soft- and hardware types but these types are always link
 
 The “Other configuration” pane is used to configure settings that do not fit under one of the other categories. Currently, the tools configuration, access tokens, CVE Descriptions and CVE Templates are part of this pane.
 
-== tools ==
+== Tools ==
 
 The tools configuration pane enables you to administer the tools visible under de “Tools” menu on the frontpage.
 
@@ -927,7 +931,7 @@ Now add your tool definition by following the steps outlined in the previous par
 
 The last step is to restart or reload your Apache daemon and login to Taranis for all changes to take effect. If all went well, you should now see your tool listed in the Tools menu. Of course, the example shown is very simple but it should help you get up and running with the tools functionality. You could check the other tools scripts included with Taranis to see what other functionalities are offered by this functionality. You can make use of all core Taranis components which should enable you to easily integrate your extension into Taranis!
 
-== access Tokens ==
+== Access Tokens ==
 
 Access Tokens are used to grant users access to the REST API of Taranis. Use the ‘Add new tokens’ to add them. Select a user and an expire time.
 
