@@ -25,7 +25,7 @@ root# ./taranis-bootstrap taranis-$version.tar.gz
 The bootstrap script will start with creating the user ‘taranis’ (if the name doesn’t already exist). It will unpack the sources (if not unpacked already) into '''~taranis/sources/taranis-$version'''.
 Then it starts the install scripts which are contained in the package.
 
-== bootstrap Options ==
+== Bootstrap options ==
 
 The more popular options of the taranis-bootstrap commands are:
 
@@ -43,11 +43,11 @@ During installation, you will get some questions. These values will get stored i
 
 Also, you may get some questions from the Perl modules during the installation. You can simply accept the defaults.
 
-== upgrading from 3.3.x to 3.4.x ==
+== Upgrading from 3.3.x to 3.4.x ==
 
 Please, read the [[Release-Notes-3.4.0|release notes for 3.4.0]].
 
-== upgrading after 3.4.0 ==
+== Upgrading after 3.4.0 ==
 
 When you wish to upgrade to a newer release, you have the following options:
 
@@ -72,6 +72,7 @@ If you have GIT configured:
 tara$  cd ~/sources/taranis-3.4.1
 tara$  taranis install –--git              # Reinstall from GIT
 </source>
+
 Once you have bootstrapped a Taranis user, you probably do not need to check for missing perl or distributions modules anymore. You may skip these checks via:
 
 <source lang="bash">
