@@ -24,7 +24,7 @@ If that results in a regression test failure then attempt it again adding the <c
 
 = Various errors =
 
-==="could not find ParserDetails.ini in ../lib/XML/SAX"===
+==="Could not find ParserDetails.ini in ../lib/XML/SAX"===
 Cross-dependency issue when installing XML::SAX.  Force a reinstallation like this:
 
 <source lang="bash">
