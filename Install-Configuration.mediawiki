@@ -9,7 +9,7 @@ Most of the settings of Taranis can be changed in the file <code>~taranis/etc/ta
 Taranis optionally offers extensive statistics on all the information stored and produced. These statistics can be shown through different types of charts like pie charts and bar charts. Taranis makes use of ChartDirector to produce these graphs.
 
 If you want to make use of these statistics, you are required to
-[[http://www.advsofteng.com/purchase.html|purchase a ChartDirector license]] through the website of Advanced Software Engineering (ASE).
+<a href="http://www.advsofteng.com/purchase.html">purchase a ChartDirector license</a> through the website of Advanced Software Engineering (ASE).
 
 After you purchased a license, you must create the license file <code>chartdir.lic</code> with the license key you received and place it here: <code>~taranis/etc/chartdir.lic</code>
 
