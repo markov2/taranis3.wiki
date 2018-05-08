@@ -43,9 +43,25 @@ Beside the default OS and application logging, Taranis supports both system logg
 
 Depending on the number of sources you add to Taranis and the number of items these sources generate, the list of items can grow pretty fast. All the items are stored in the items-table of the Taranis-database. Most items are not relevant anymore after a certain amount of time. To make sure Taranis performs well, we advise you to archive older items. The only disadvantage is that the information that is archived will not show up in e.g. the Assess-part of Taranis. However, you can still query the archived items through ‘Advanced Search’ - select ‘Yes’ for the option ‘Search in archive’.
 
-Archiving of items is done based on a date. All items that were collected before this date are moved to the archive-tables. Only items that are linked to an analysis or dossier will not be archived because this would hinder your analysis or dossier. Following is an example of how to archive all data before a certain date, let’s say January 1, 2014:
+Archiving of items is done based on a date. All items that were collected before this date are moved to the archive-tables. Only items that are linked to an analysis or dossier will not be archived because this would hinder your analysis or dossier. The following is an example of how to archive all data older than 14 days (from the 10th of Juli 2017):
 
-''Figure''
+<pre>
+tar$ taranis db archive --before +14d
+Archiving records before 20170627
+(+   0s) 12:57:26 record count before archiving: [...]
+(+   0s) 12:57:26 Collecting tagged items, to be excluded
+excluding 0 tagged items
+(+   0s) 12:57:26 Archiving email records (table email_item)
+(+   0s) 12:57:26 Delete archived email items
+(+   0s) 12:57:26 Archiving feed records (table item)
+(+   0s) 12:57:26 Deleting archived feed records
+(+   0s) 12:57:26 Archiving identifiers (table identifier)
+(+   0s) 12:57:26 Delete archived identifiers
+(+   0s) 12:57:26 Completing transaction
+(+   0s) 12:57:26 Re-analyze modified tables
+(+   0s) 12:57:26 Archiving successfully completed!
+Record count after archiving: [...]
+</pre>
 
 Once you archived items they will become visible in the Dashboard screen of Taranis. In the example of figure 6-1 you can see that an archiving action took place at the beginning of March which resulted in a decrease from 500k live items to around 200k items.
 
