@@ -6,7 +6,7 @@ From Taranis version 3.3 the Collector is no longer bound to the server, on whic
 
 ''Figure: Using multiple Collector instances''
 
-[[using multiple collector instances.png]]
+[[images/using multiple collector instances.png]]
 
 Above figure shows one central Taranis server that hosts the Taranis web interface and also runs one Collector instance to gather information from the local network. Next to this Collector instance there are also two remote Collector instances that gather information from external sources through internet connection 1 (ISP 1) and internet connection 2 (ISP 2).
 
@@ -140,7 +140,7 @@ The Collector will log any problems with sources to the Taranis database. You ca
 
 ''Figure: Collector errors''
 
-[[Collector errors.png]]
+[[images/Collector errors.png]]
 
 Every error reported by the Collector has an error type. In the above example, the Collector ran into a C012-error which means that this source results in items with hyperlinks that are too long. Most of the error codes are closely linked to standard HTTP error codes.
 

@@ -59,7 +59,6 @@ Combining the five phase workflow and the design principles has resulted in the 
 ''Figure: Taranis architecture''
 
 [[images/Taranis architecture.png|An image of the resulting architecture]]
-[[Taranis architecture.png|An image of the resulting architecture]]
 
 The basis of the architecture is formed by the different steps of the workflow (collect-assess-analyze-write-publish). The process is started by different kinds of input as HTML and POP3 and ends with different products as part of the publish phase.
 
@@ -91,4 +90,4 @@ Taranis is implemented as a Perl web application. The figure below gives an over
 
 ''Figure: Components used by Taranis''
 
-[[components used by Taranis.png]]
+[[images/components used by Taranis.png]]
