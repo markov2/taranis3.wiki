@@ -79,3 +79,17 @@ Once you have bootstrapped a Taranis user, you probably do not need to check for
 tara$  taranis install --no-internet       # Skip external  checks
 </source>
 
+= Upgrading via GIT =
+
+Taranis release branches are available through public GitHub.  You will first need to install Taranis via a packages, as described about.  Then run this:
+```bash
+tara$  taranis git init
+tara$  cd sources/taranis-git
+tara$  bin/taranis install
+```
+Now log-out and login again.  When you log-in, pick the 'git' alternative.
+
+When you make changes to
+* the templates or in the 'scripts' directory, they will be visible in the installed site immediately.
+* changes in javascript, css, or images, require a shift-reload in your browser.
+* changes in the pm directory are only effective when you reload the server with `taranis restart'
