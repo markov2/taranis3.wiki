@@ -81,7 +81,7 @@ tara$  taranis install --no-internet       # Skip external  checks
 
 = Upgrading via GIT =
 
-Taranis release branches are available through public GitHub.  You will first need to install Taranis via a packages, as described about.  Then run this:
+[requires 3.4.1-rc3] Taranis release branches are available through public GitHub.  You will first need to install Taranis via a packages, as described about.  Then run this:
 ```bash
 tara$  taranis git init
 tara$  cd sources/taranis-git
