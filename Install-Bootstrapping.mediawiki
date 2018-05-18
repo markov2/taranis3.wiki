@@ -81,15 +81,21 @@ tara$  taranis install --no-internet       # Skip external  checks
 
 = Upgrading via GIT =
 
-[requires 3.4.1-rc3] Taranis release branches are available through public GitHub.  You will first need to install Taranis via a packages, as described about.  Then run this:
+(requires 3.4.1-rc3) Taranis release branches are available through public GitHub.  You will first need to install Taranis via a packages, as described about.  Then run this:
 ```bash
 tara$  taranis git init
 tara$  cd sources/taranis-git
 tara$  bin/taranis install
+# log-out and login again, pick the 'git' alternative.
 ```
-Now log-out and login again.  When you log-in, pick the 'git' alternative.
-
 When you make changes to
 * the templates or in the 'scripts' directory, they will be visible in the installed site immediately.
 * changes in javascript, css, or images, require a shift-reload in your browser.
 * changes in the pm directory are only effective when you reload the server with `taranis restart'
+
+== before 3.4.1-rc3 ==
+
+When your latest installation is 3.4.0, or 3.4.1-rc1 or -rc2, the 'init' will not select the correct repository.  In that case, run this to replace the 'init' in above procedure:
+```bash
+tara$  git clone git@github.com:NCSC-NL/taranis3.git ~taranis/sources/taranis-git
+```
