@@ -2,12 +2,15 @@
 This page describes the things you have to know, when upgrading from a 3.3
 installation into a 3.4 version.
 
-= Download =
+= Download and documents =
 
-* [[v3.4.0/taranis-3.4.0.tar.gz]] sha256sum: e4903aea84a82d11e4777b6a8b129bdcc4c7a3c2adf3d940f4f1817cd4a98a4b
+Release 3.4.0 is not linked to this GitHub repository.  It was accompanied by three PDF documents which have
+meanwhil been converted to this wiki.
+
+* [https://taranis.ncsc.nl Download & Papers]
 
 = New features and enhancements =
- 
+
 Taranis version 3.4 is the successor of version 3.3.  It contains about
 one and a half year of development and maintenance effort.  This document
 gives a brief overview on the changes made.
