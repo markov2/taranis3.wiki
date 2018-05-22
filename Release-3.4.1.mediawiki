@@ -1,11 +1,11 @@
 = Upgrade/Migration =
 
 3.4.1 is a bug-fix release for 3.4.0.
-You can upgrade from 3.3.x to any 3.4.x directly, however: read the [[Release-Notes-3.4.0|3.4.0 Release notes]] first.
+You can upgrade from 3.3.x to any 3.4.x directly, however: read the [[release-3.4.0|3.4.0 Release notes]] first.
 
 = Download =
 
-* Get the sources from GitHub: [[/NCSC-NL/taranis3/releases/download/v3.4.1/taranis-3.4.1.tar.gz|taranis-3.4.1.tar.gz]]
+* Get the sources from GitHub: [[http://github.com/NCSC-NL/taranis3/releases/download/v3.4.1/taranis-3.4.1.tar.gz]]
 * Check the sha256sum: b82ac010f117d94ae41c370cd29ea615fa37e55faff3e0fd1d474052e63803e4
 * Follow the instructions from the [[Installation Guide]]
 
