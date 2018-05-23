@@ -8,7 +8,9 @@ Processing and enriching large amounts of information and transforming them into
 
 * [[Installation Guide]]
 * [[Administration Guide]]
-* Upgrading and Migration:
-** [[Release 3.4.1]] Notes & download (current)
-** [[release-3.4.0|Release 3.4.0]] Notes & download (deprecated)
+
+= Installation =
+
+* [[Release 3.4.1]] Notes & download (current)
+* [[release-3.4.0|Release 3.4.0]] Notes & download (deprecated)
 
