@@ -6,11 +6,11 @@ Processing and enriching large amounts of information and transforming them into
 
 = Documentation =
 
-* [[Installation Guide]]
 * [[Administration Guide]]
 
 = Installation =
 
-* [[Release 3.4.1]] Notes & download (current)
-* [[release-3.4.0|Release 3.4.0]] Notes & download (deprecated)
+* [[Installation Guide]] (generic)
+* [[Release 3.4.1]]: release notes & download (current)
+* [[release-3.4.0|Release 3.4.0]]: release notes & download (deprecated)
 
