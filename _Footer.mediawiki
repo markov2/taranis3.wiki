@@ -1,1 +1,1 @@
-[[images/taranis-logo-medium.png]] &copy;NCSC-NL, EUPL-1.2
+[[images/taranis-logo-medium.png]] &copy;NCSC-NL, License: EUPL-1.2
