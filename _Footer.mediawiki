@@ -1,1 +1,1 @@
-[[images/taranis-logo.png]]
+[[images/taranis-logo-medium.png]] &copy;NCSC-NL, EUPL-1.2
