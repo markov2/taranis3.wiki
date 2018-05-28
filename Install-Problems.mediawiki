@@ -31,3 +31,9 @@ Cross-dependency issue when installing XML::SAX.  Force a reinstallation like th
 tara$  cpan -if XML::SAX::Expat
 </source>
 
+==="WARNING-NEEDS-CONFIGURATION ..."===
+When you install Taranis under https, you need to complete the SSL configuration by hand.  There are various
+alternatives, and Taranis cannot make that choice for you.
+
+The Apache2 error will tell you which file in <code>~/etc/apache-vhost-extra/</code> you need to change.
+
