@@ -43,6 +43,10 @@ During installation, you will get some questions. These values will get stored i
 
 Also, you may get some questions from the Perl modules during the installation. You can simply accept the defaults.
 
+Have a look at [[Install Problems|Solving Issues]] when you encounter problems.
+
+= Upgrading =
+
 == Upgrading from 3.3.x to 3.4.x ==
 
 Please, read the [[Release-Notes-3.4.0|release notes for 3.4.0]].
@@ -79,7 +83,7 @@ Once you have bootstrapped a Taranis user, you probably do not need to check for
 tara$  taranis install --no-internet       # Skip external  checks
 </source>
 
-= Upgrading via GIT =
+= Upgrading/Installing via GIT =
 
 (requires 3.4.1-rc3) Taranis release branches are available through public GitHub.  You will first need to install Taranis via a packages, as described about.  Then run this:
 ```bash
@@ -93,7 +97,7 @@ When you make changes to
 * changes in javascript, css, or images, require a shift-reload in your browser.
 * changes in the pm directory are only effective when you reload the server with `taranis restart'
 
-== before 3.4.1-rc3 ==
+=== Git before 3.4.1-rc3 ===
 
 When your latest installation is 3.4.0, or 3.4.1-rc1 or -rc2, the 'init' will not select the correct repository.  In that case, run this to replace the 'init' in above procedure:
 ```bash
