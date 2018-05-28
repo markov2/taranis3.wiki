@@ -35,5 +35,5 @@ tara$  cpan -if XML::SAX::Expat
 When you install Taranis under https, you need to complete the SSL configuration by hand.  There are various
 alternatives, and Taranis cannot make that choice for you.
 
-The Apache2 error will tell you which file in <code>~/etc/apache-vhost-extra/</code> you need to change.
+So, when you have chosen to use https, you will always get this error.  The Apache2 error will tell you which file in <code>~/etc/apache-vhost-extra/</code> you need to change.
 
