@@ -104,6 +104,9 @@ Parameters in the main Taranis configuration file:
 ; entitlements
 : Specifies the file that contains all entitlement information.
 
+; glue_word
+: The word(s) to insert before the last element in a list, when an array of values gets serialized in a publication.  By default 'and'.  By default, ('a', 'b') becomes "a and b".
+
 ; identifiersconfig
 : Location of the file on the file system that is used to specify identifiers, such as CVE-IDs. This file is edited when doing web-based configuration.
 
