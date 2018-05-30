@@ -24,14 +24,14 @@ If that results in a regression test failure then attempt it again adding the <c
 
 = Various errors =
 
-==="Could not find ParserDetails.ini in ../lib/XML/SAX"===
-Cross-dependency issue when installing XML::SAX.  Force a reinstallation like this:
+== "Could not find ParserDetails.ini in ../lib/XML/SAX" ==
+Cross-dependency issue when installing XML::SAX.  Force a re-installation like this:
 
 <source lang="bash">
 tara$  cpan -if XML::SAX::Expat
 </source>
 
-==="WARNING-NEEDS-CONFIGURATION ..."===
+== "WARNING-NEEDS-CONFIGURATION ..." ==
 When you install Taranis under https, you need to complete the SSL configuration by hand.  There are various
 alternatives, and Taranis cannot make that choice for you.
 
