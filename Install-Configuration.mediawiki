@@ -2,7 +2,9 @@ Taranis can be configured on many different aspects. This chapter will guide you
 
 = The main configuration file =
 
-Most of the settings of Taranis can be changed in the file <code>~taranis/etc/taranis.conf.xml</code>. You can keep much of the default settings in this file, but not all of them. Please see the Administration Guide for a list of the settings that you should review at this time.
+Most of the settings of Taranis can be changed in the file <code>~taranis/etc/taranis.conf.xml</code>. You can keep much of the default settings in this file, but not all of them.
+
+Please see the Administration Guide about [[Admin CLI#The central configuration file|the central configuration file]], which you really need to modify to suit your needs immediately.
 
 = Graphs via ChartDirector =
 
