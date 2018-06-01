@@ -14,6 +14,13 @@ Every time the Collector runs, it will check for new items published by the sour
 
 When a newspaper corrects a typo of a news item in the title after an hour, Taranis will treat this change as a new item.
 
+= The collector cycle =
+
+The collector runs (by default) every 20 minutes.  It is triggered via cron (for user taranis), where you can change
+the scan frequency.
+
+Via cron, the script <code>~taranis/var/cron.cycle</code> gets run, which starts a bunch of maintenance steps as well.  Each step has its own log-file.  When a step is not re-entrant, it will set a lock: you can always safely start them by hand as well without the need to stop cron.
+
 = Clustering =
 
 Clustering means that related items are sorted together. Whether or not specific items will be clustered depends on many different variables:
