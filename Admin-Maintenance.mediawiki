@@ -37,9 +37,19 @@ Beside the default OS and application logging, Taranis supports both system logg
 * Apache logging
 * PostgreSQL logging
 * <code>journalctl -t TARANIS</code>
-* Logfiles under <code>~var/log/taranis/</code>
+* Logfiles under <code>/var/log/taranis/</code>
 
-= Archive your live database =
+= Backups =
+
+You need to backup
+* the database table <code>taranis</code>, where most data is stored
+* <code>~taranis/</code> where the code is stored
+
+Restore procedure:
+* restore the directory of user <code>taranis</code>
+* as root: <code>cd ~taranis/sources/taranis-$version; bin/taranis install</code>
+
+= Reduce size of active items =
 
 Depending on the number of sources you add to Taranis and the number of items these sources generate, the list of items can grow pretty fast. All the items are stored in the items-table of the Taranis-database. Most items are not relevant anymore after a certain amount of time. To make sure Taranis performs well, we advise you to archive older items. The only disadvantage is that the information that is archived will not show up in e.g. the Assess-part of Taranis. However, you can still query the archived items through ‘Advanced Search’ - select ‘Yes’ for the option ‘Search in archive’.
 
