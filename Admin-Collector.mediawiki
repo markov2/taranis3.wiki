@@ -14,7 +14,7 @@ Every time the Collector runs, it will check for new items published by the sour
 
 When a newspaper corrects a typo of a news item in the title after an hour, Taranis will treat this change as a new item.
 
-= The collector cycle =
+== The collector cycle ==
 
 The collector runs (by default) every 20 minutes.  It is triggered via cron (for user taranis), where you can change
 the scan frequency.
