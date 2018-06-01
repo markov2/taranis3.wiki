@@ -22,6 +22,7 @@ If you don’t purchase a license, you will see a message on the bottom of every
 Login to the Taranis web interface and start adding sources, parsers, users, etc.  During installation, you specified the virtual hostname to be used to reach the instance.  The default user is <code>admin</code> with password <code>admin</code>.
 
 Please refer to the [[Administration Guide]] for more information or the configuration options Taranis offers. We advise you to at least configure the following items in Taranis before actual use:
+* You may want to load an initial set of sources.  Go to  "taranis configuration" (top bar) → "collector configuration" → "Taranis sources" → "Import/Export sources" and then browse to <code>~taranis/sources/taranis-*/example-sources/</code> to pick them.
 * Compile a list of possible damage descriptions if you plan to use the advisory-functionality of Taranis.
 * Create at least one constituent type, followed by at least one constituent group, one constituent role and one constituent individual.
 * Create another Taranis-user. You’ll need at least two users to be able to approve any product (advisory, End-of-Week)
