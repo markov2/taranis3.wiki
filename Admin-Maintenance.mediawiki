@@ -27,6 +27,8 @@ When there are many extensions to your installation, it may be clearer to create
 
 (added in 3.5.0) When you have sources which demand you to remove items after some time, you can use '''taranis db remove-items'''.  It will remove the items and references to those items from the database.  Of course, you loose some traceability with this move.
 
+The item table can grow huge (hence slow), so you may want to archive items.  Read more about that below.
+
 = Your Taranis instance =
 
 Your Taranis instance is defined by the files in <code>~/var/</code> and the content of the database. When you move your instance to a new machine, they have to be moved as they are.
