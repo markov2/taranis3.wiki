@@ -21,6 +21,10 @@ You may alter these scripts to your own likes: add, move, or disable steps, redi
 
 When there are many extensions to your installation, it may be clearer to create your own separate cron scripts.
 
+== Optional scripts ==
+
+(added in 3.5.0) You may choose to add to cron a (yearly) call to '''taranis send advisory-counts''', which mails various statistics on created advisories in a certain period of time.
+
 = Your Taranis instance =
 
 Your Taranis instance is defined by the files in <code>~/var/</code> and the content of the database. When you move your instance to a new machine, they have to be moved as they are.
