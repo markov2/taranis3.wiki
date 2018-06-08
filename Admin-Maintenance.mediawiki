@@ -21,9 +21,11 @@ You may alter these scripts to your own likes: add, move, or disable steps, redi
 
 When there are many extensions to your installation, it may be clearer to create your own separate cron scripts.
 
-== Optional scripts ==
+== Optional scripts for cron ==
 
 (added in 3.5.0) You may choose to add to cron a (yearly) call to '''taranis send advisory-counts''', which mails various statistics on created advisories in a certain period of time.
+
+(added in 3.5.0) When you have sources which demand you to remove items after some time, you can use '''taranis db remove-items'''.  It will remove the items and references to those items from the database.  Of course, you loose some traceability with this move.
 
 = Your Taranis instance =
 
