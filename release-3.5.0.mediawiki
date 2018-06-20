@@ -8,7 +8,7 @@ This page is work in progress: it contains documentation fragments for features 
 = Upgrade =
 
 == Default reply-to header ==
-New option "<mail_reply_to>" to set a 'Reply-To" header in any message sent.
+New option '''mail_reply_to''' to set a "Reply-To" header in any message sent.
 
 Configure '''~taranis/etc/taranis.conf.xml''' with
 ```xml
