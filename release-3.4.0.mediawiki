@@ -171,8 +171,7 @@ upgrade your Taranis installation one version at the time (e.g. from 2.2.0
 to 3.0.0, then from 3.0.0 to 3.1.0 and finally from 3.1.0 to 3.3). Please
 contact us on info@ncsc.nl for more information should that be the case.
 
-**WARNING:**
-Before you get started make sure you have created and tested the backups
+'''WARNING:''' Before you get started make sure you have created and tested the backups
 of the exsiting system and database.
 
 == Stopping Taranis 3.3 ==
