@@ -1,0 +1,21 @@
+This page is work in progress: it contains documentation fragments for features which probably make it into 3.5.  You cannot use them yet.
+
+= Changes =
+
+* faster search
+* publish to additional sources (website)
+
+= Upgrade =
+
+== private website plugin ==
+The Website plugin can be used to implement your own step after advisory publication, which may be used to put advisories on your website... but may be used to implement other distributions.
+
+Configure the plugin in '''~taranis/etc/taranis.conf.xml'''like this:
+
+'''
+    <publish_website>
+       <implementation>Taranis::Website::XXX</implementation>
+       <configuration>var/website/XXX.xml</configuration>
+    </publish_website>
+'''
+Then you leave the '''implementation''' field empty, then publishing to the website is disabled.  It will not be visible in the web-interface.

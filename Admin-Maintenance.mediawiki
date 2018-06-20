@@ -21,6 +21,14 @@ You may alter these scripts to your own likes: add, move, or disable steps, redi
 
 When there are many extensions to your installation, it may be clearer to create your own separate cron scripts.
 
+== Optional scripts for cron ==
+
+(added in 3.5.0) You may choose to add to cron a (yearly) call to '''taranis send advisory-counts''', which mails various statistics on created advisories in a certain period of time.
+
+(added in 3.5.0) When you have sources which demand you to remove items after some time, you can use '''taranis db remove-items'''.  It will remove the items and references to those items from the database.  Of course, you loose some traceability with this move.
+
+The item table can grow huge (hence slow), so you may want to archive items.  Read more about that below.
+
 = Your Taranis instance =
 
 Your Taranis instance is defined by the files in <code>~/var/</code> and the content of the database. When you move your instance to a new machine, they have to be moved as they are.
@@ -37,14 +45,31 @@ Beside the default OS and application logging, Taranis supports both system logg
 * Apache logging
 * PostgreSQL logging
 * <code>journalctl -t TARANIS</code>
-* Logfiles under <code>~var/log/taranis/</code>
+* Logfiles under <code>/var/log/taranis/</code>
 
-= Archive your live database =
+= Backups =
 
-Depending on the number of sources you add to Taranis and the number of items these sources generate, the list of items can grow pretty fast. All the items are stored in the items-table of the Taranis-database. Most items are not relevant anymore after a certain amount of time. To make sure Taranis performs well, we advise you to archive older items. The only disadvantage is that the information that is archived will not show up in e.g. the Assess-part of Taranis. However, you can still query the archived items through ‘Advanced Search’ - select ‘Yes’ for the option ‘Search in archive’.
+You need to backup
+* the database table <code>taranis</code>, where most data is stored
+* <code>~taranis/</code> where the code is stored
 
-Archiving of items is done based on a date. All items that were collected before this date are moved to the archive-tables. Only items that are linked to an analysis or dossier will not be archived because this would hinder your analysis or dossier. The following is an example of how to archive all data older than 14 days (from the 10th of Juli 2017):
+Restore procedure:
+* restore the directory of user <code>taranis</code>
+* as root: <code>cd ~taranis/sources/taranis-$version; bin/taranis install</code>
 
+= Database maintenance =
+
+PostgreSQL offers a function called vacuuming to, amongst others, allow for recovery and reuse of disk space occupied by updated or deleted rows.  Taranis installation does not configure this.
+
+You should either run the VACUUM command on the database regularly or turn on autovacuuming.  Read [https://www.postgresql.org/docs/current/static/routine-vacuuming.html the PostgreSQL documentation on VACUUM]
+
+= Reduce size of active items =
+
+Depending on the number of sources you add to Taranis and the number of items these sources generate, the list of items can grow pretty fast. Most items are not relevant anymore after a few weeks. When the "assess"-page of your Taranis is slow, you may decide to archive older items. The disadvantage is that those archived items can only found via ‘Advanced Search’.
+
+Selecting items to get archived is based on a date. All items which were collected before some date are moved to separate database tables. Items that are linked to an analysis or dossier will not be archived, because this would hinder your analysis or dossier.
+
+The following is an example of how to archive all data older than 14 days (run on the 10th of July 2017):
 <pre>
 tar$ taranis db archive --before +14d
 Archiving records before 20170627
@@ -63,17 +88,11 @@ excluding 0 tagged items
 Record count after archiving: [...]
 </pre>
 
-Once you archived items they will become visible in the Dashboard screen of Taranis. In the example of figure 6-1 you can see that an archiving action took place at the beginning of March which resulted in a decrease from 500k live items to around 200k items.
+Once you archived items, that will become visible in the Dashboard. In the example below you can see that an archiving action took place at the beginning of March, which resulted in a reduction from 500k live items down to around 200k.
 
 ''Figure: Database characteristics''
 
 [[images/Database characteristics.png]]
-
-= Database maintenance =
-
-PostgreSQL offers a function called vacuuming to, amongst others, allow for recovery and reuse of disk space occupied by updated or deleted rows. You should either run the VACUUM command on the database regularly or turn on autovacuuming.
-
-To manually vacuum the database, execute <code>VACUUM</code> from the psql command line. To enable autovacuuming, consult the PostgreSQL manual with regard to the different autovacuuming options available in the <code>postgresql.conf</code> configuration file.
 
 = Keep your system up-to-date! =
 
