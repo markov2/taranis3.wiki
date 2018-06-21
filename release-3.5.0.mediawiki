@@ -4,6 +4,7 @@ This page is work in progress: it contains documentation fragments for features 
 
 * faster search
 * publish to additional sources (website)
+* release 3.4.0 added short-cut '^' to the assess page, to select all items above the current.  Now, we also have a '!' which selects everything visible below.
 
 = Upgrade =
 
@@ -27,7 +28,3 @@ Configure the plugin in '''~taranis/etc/taranis.conf.xml''' like this:
     </publish_website>
 ```
 Then you leave the '''implementation''' field empty, then publishing to the website is disabled.  It will not be visible in the web-interface.
-
-== Assess short-cut ==
-
-Release 3.4.0 added short-cut '^' to the assess page, to select all items above the current.  Now, we also have a '!' which selects everything visible below.
