@@ -12,90 +12,18 @@ Option blocks:
 * [[Admin-Configure-Constituents|configure Constituents]]
 * [[Admin-Configure-Publications|configure Publications]]
 
-= Other configuration =
+The other block:
+* [[Admin-Configure-Tools|configure Tools]]
 
-The “Other configuration” pane is used to configure settings that do not fit under one of the other categories. Currently, the tools configuration, access tokens, CVE Descriptions and CVE Templates are part of this pane.
-
-== Tools ==
-
-The tools configuration pane enables you to administer the tools visible under de “Tools” menu on the frontpage.
-
-'''Plugging in existing tools'''
-
-You can plug different tools into Taranis. By default, Taranis comes with four different tools: ‘WHOIS’, ‘Phishing Checker’, ‘Big Screen’ and ‘Feed Digest’. Every tool you define has three properties:
-* Name;
-* Webscript; and
-* Back-end script.
-
-‘Name’ is just the name of the tool which will show up in the ‘Tools’-menu after configuration of the tool. The front-end of the tool (visible through the web interface of Taranis) is specified in the ‘Webscript’-property. An optional property of a tool is the ‘Back-end script’-property. The back-end script is called each time the Collector runs. The Collector retrieves a list of all the back-end scripts and then calls them one at a time. It is possible to have a tool configured without a back-end script (for example the WHOIS-tool).
-
-The figure below shows the configuration of the phishing checker that has both a front-end and back-end: the front-end shows the status of all phishing websites, the back-end checks the current status of those websites.
-
-''Figure: tool configuration''
-
-[[images/Tool configuration.png]]
-
-'''Create your own tool'''
-
-You can easily add your own tools to Taranis. All you need is some creativity, some Perl knowledge, and the information provided in this paragraph. As an example we create a tool called the “Hello World” tool which will only display the message “Hello World”. In order to create this tool, you first create this very simplistic <code>helloworld.pl</code> script:
-
-<pre>
-#!/usr/bin/perl
-
-my @EXPORT_OK = qw(displayHelloWorld);
-
-sub helloworld_export {
-  return @EXPOERT_OK;
-}
-
-sub displayHelloWorld {
-  my $htmlContent = "<h1>Hello world!</h1>";
-  return { content => $htmlContent };
-}
-
-1;
-</pre>
-
-The following things are important in creating this script:
-
-* It must contain an <code>@EXPORT_OK</code> array defining the subs that you want to be accessible through the web interface.
-* It must contain an <code>_export</code>-sub that returns this <code>@EXPORT_OK</code> array. The name of this sub corresponds with your tool name followed by the <code>_export</code> string (e.g. <code>helloworld_export</code>).
-* The subs specified in the <code>@EXPORT_OK</code> array must be part of the same file.
-
-Before users of Taranis are allowed to use your new tool, you must configure an entitlement for this tool in the conf/taranis.conf.entitlements.xml file:
-
-<source lang="xml">
-<entitlement id="helloworld">
-  <menuitem>1</menuitem>
-  <use_entitlement>tools</use_entitlement>
-</entitlement>
-</source>
-
-Make sure that the ID of your entitlement matches the name of your script (without the <code>.pl</code> extension).
-
-Place your <code>helloworld.pl</code> in a subdirectory of the <code>mod_tools</code>-directory of Taranis. The directory name and the script name should correspond. In this case you create the directory <code>scripts/mod_tools/helloworld/</code> and copy the script helloworld.pl to this newly created directory.
-
-Your tool is now almost ready to use. Make sure that the permissions and ownership of your new tool are set correctly. On Ubuntu you should e.g. issue the following commands:
-
-<pre>
-cd /opt/Taranis/mod_tools/
-chown -R apache: ./helloworld/
-chmod -R 755 ./helloworld/
-</pre>
-
-Now add your tool definition by following the steps outlined in the previous paragraph. Use the settings as shown below:
-
-''Figure: Tool details''
-
-[[images/Tool configuration2.png]]
-
-The last step is to restart or reload your Apache daemon and login to Taranis for all changes to take effect. If all went well, you should now see your tool listed in the Tools menu. Of course, the example shown is very simple but it should help you get up and running with the tools functionality. You could check the other tools scripts included with Taranis to see what other functionalities are offered by this functionality. You can make use of all core Taranis components which should enable you to easily integrate your extension into Taranis!
+= REST (server) =
 
 == Access Tokens ==
 
 Access Tokens are used to grant users access to the REST API of Taranis. Use the ‘Add new tokens’ to add them. Select a user and an expire time.
 
-== CVE Descriptions ==
+= CVE Definitions =
+
+== CVE descriptions ==
 
 CVE descriptions can be used to translate or describe a CVE once and then use it in multiple advisories. The original descriptions are provided by MITRE. The URL from which these descriptions are downloaded can be managed with the ???-button. This will show the page shown here:
 
@@ -105,7 +33,7 @@ CVE descriptions can be used to translate or describe a CVE once and then use it
 
 Use the add URL link to add additional URL’s. The descriptions are downloaded and processed with <code>taranis cve descriptions</code>.
 
-== CVE Templates ==
+== CVE templates ==
 
 CVE descriptions can be very similar for vulnerabilities that are related to each other. In such a case you can use a CVE Template. A new template can be added with the ???-button.
 
