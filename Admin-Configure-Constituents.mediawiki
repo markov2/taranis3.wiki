@@ -1,24 +1,38 @@
-Taranis uses the concept of Constituents. Constituents can be seen as
-customers of the security team. Constituent individuals are grouped into
-Constituent groups. Constituent groups are usually organizations within
+Taranis uses the concept of ''Constituents''. Constituents can be seen as
+customers of the security team. Constituent '''individuals''' are grouped into
+Constituent '''groups'''. Constituent groups are usually organizations within
 the constituency, whereas Constituent individuals are the employees of
 these organizations.
 
-Each Constituent group is of a specific Constituent type. The type of
+Each Constituent group is of a specific Constituent '''type'''. The type of
 Constituent dictates what kind of products this Constituent group is
 allowed to receive.
 
 = Constituent types =
 
-Users can define different Constituent types through the ‘Constituent Types’ option in the Configuration menu. Enter a name for a Constituent type and assign publication types to it. As described in further down in this chapter, linking publication types to a Constituent type will have a great impact on the publication types that Constituent individuals will be able to receive.
+Users can define different Constituent types through the ‘Constituent
+Types’ option in the Configuration menu. Enter a name for a Constituent
+type and assign publication types to it. As described in further down in
+this chapter, linking publication types to a Constituent type will have
+a great impact on the publication types that Constituent individuals
+will be able to receive.
 
 <blockquote>
-NOTE: Taranis will warn you when you unlink a publication type from a Constituent type because this will break all links between Constituent individuals and publication types for all Constituent groups that are assigned to this specific Constituent type.
+NOTE: Taranis will warn you when you unlink a publication type from a
+Constituent type because this will break all links between Constituent
+individuals and publication types for all Constituent groups that are
+assigned to this specific Constituent type.
 </blockquote>
 
 = Constituent roles =
 
-Each Constituent individual has a role. This role describes the type of contact person this individual is to your organization. Examples of this role are: “operational contact” or “contract owner”. You can configure the Constituent role in the Constituent Roles configuration item. Each entry in this configuration item contains only one value. The possible values are given as the Role options in the Constituent individual information screen.
+Each Constituent individual has a role. This role describes the type of
+contact person this individual is to your organization. Examples of this
+role are: “operational contact” or “contract owner”. You can
+configure the Constituent role in the Constituent Roles configuration
+item. Each entry in this configuration item contains only one value. The
+possible values are given as the Role options in the Constituent
+individual information screen.
 
 = Constituent groups =
 
@@ -28,7 +42,14 @@ You can manage the Constituent groups by choosing ‘Constituent groups’ from 
 
 [[images/Management of constituent groups.png]]
 
-If you have a lot of Constituent groups configured, you can search through them based on Constituent type, keyword or status. For every Constituent group, the name of this group is shown. To the right of the Constituent group, a maximum of four action icons is displayed. The user can edit the Constituent group by clicking on the first icon. The second icon will give you an overview of this specific Constituent group, including Constituent individuals that are linked to this Constituent group. Clicking the third icon will delete the specific Constituent group.
+If you have a lot of Constituent groups configured, you can search
+through them based on Constituent type, keyword or status. For every
+Constituent group, the name of this group is shown. To the right of
+the Constituent group, a maximum of four action icons is displayed. The
+user can edit the Constituent group by clicking on the first icon. The
+second icon will give you an overview of this specific Constituent group,
+including Constituent individuals that are linked to this Constituent
+group. Clicking the third icon will delete the specific Constituent group.
 
 The phone icon does not have any action configured with it, but is simply an indicator that this Constituent group will have to be called in case of a high/high advisory.
 
