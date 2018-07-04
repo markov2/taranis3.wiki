@@ -22,6 +22,11 @@ tara$   cpan -i $module
 
 If that results in a regression test failure then attempt it again adding the <code>-f</code> (force) option. Simply rerun the installation again.
 
+'''Proxy and other configuration'''
+
+When you need proxy or other settings, then add them to ''~/etc/CPAN-MyConfig.pm''.  These settings will get
+merged with the defaults of the Perl distribution into the file ''~/.cpan/CPAN/MyConfig.pm''
+
 = Various errors =
 
 == "Could not find ParserDetails.ini in ../lib/XML/SAX" ==
