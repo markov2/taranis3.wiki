@@ -1,0 +1,23 @@
+= Upgrade/Migration =
+
+3.4.2 is a bug-fix release for 3.4.
+
+* read changes in [[Release 3.4.1]] (2018-05-22)
+* read changes in [[release-3.4.0|Release 3.4.0]]
+
+You can upgrade from 3.3.x to any 3.4.x directly, however: read the [[release-3.4.0|3.4.0 Release notes]] first.  The installation procedure of 3.4 is totally different from 3.3 and earlier.
+
+= Download =
+
+* Get the sources from GitHub: [[http://github.com/NCSC-NL/taranis3/releases/download/v3.4.2/taranis-3.4.2.tar.gz]]
+* Check the sha256sum: 982e838d1833e635b1156ec2935828bb0e2a0f19f3652495a251fe4e792930d1
+* Follow the instructions from the [[Installation Guide]]
+
+= Changes in 3.4.2 =
+
+Here, we only list changes with respect to release 3.4.1.
+The #XXX numbers refer to internal issue numbers.
+
+* [[https://github.com/NCSC-NL/taranis3/releases/tag/v3.4.2|Changes]]
+
+This release contains a bunch of minor changes which hindered installation and use of some components for Taranis instances other than NCSC-NL itself.  We can not test all configurations ourselves.
