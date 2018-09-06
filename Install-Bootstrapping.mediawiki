@@ -1,22 +1,17 @@
 = Get a Taranis distribution package =
 
-Since release 3.4.0, Taranis will install under a username, by default <code>taranis</code>. You may already have an older version of Taranis
+Since release 3.4.0, Taranis will install under a username, by default <code>taranis</code>. You may already have an older version of Taranis installed: 3.4 will try to attempt to convert your configuration.
 
-On a freshly installed host, you need to start with a Taranis distribution package. A Taranis distribution package is named as <code>taranis-$version.tar.gz</code>.
+On a freshly installed host, you need to start with a Taranis distribution package. A Taranis distribution package is named as <code>taranis-$version.tar.gz</code>.  Go to the Wiki Home to find the latest release.
 
-If you have not received the bootstrap script separately, you can collect extract it from the package:
+If you have not received the bootstrap script separately, you can extract it from the Taranis package itself:
 
 <source lang="bash">
 root# tar xzf taranis-$version.tar.gz taranis-$version/taranis-bootstrap
 root# mv taranis-$version/taranis-bootstrap
 </source>
-or
 
-<source lang="bash">
-tara$ taranis install --version 3.4    # Newest version in 3.4
-</source>
-
-With a recent bootstrap script, you run:
+With any recent bootstrap script, you run: (fill in your $version)
 
 <source lang="bash">
 root# ./taranis-bootstrap taranis-$version.tar.gz
@@ -49,55 +44,64 @@ Have a look at [[Install Problems|Solving Issues]] when you encounter problems.
 
 == Upgrading from 3.3.x to 3.4.x ==
 
-Please, read the [[Release-Notes-3.4.0|release notes for 3.4.0]].
+Please, read the [[Release-Notes-3.4.0|release notes for 3.4.0]].  You do not need to install intermediate releases: you can upgrade directly from any 3.3 version to any 3.4 version.
 
 == Upgrading after 3.4.0 ==
 
 When you wish to upgrade to a newer release, you have the following options:
 
-* Bootstrap with a new username: read the taranis bootstrap procedure.
-* Share an installation under an existing username: become that user and run <code>taranis install taranis-$new_version.tar.gz</code>
-* Install from GIT under the existing username
+# Bootstrap with a new username: read the taranis bootstrap procedure.
+# Share an installation under an existing username: become that user and run <code>taranis install taranis-$new_version.tar.gz</code>
+# Install from GIT under the existing username
 
-In both the second and third case, you must be careful which database you assign to the instances: you cannot share the database between 3.3 and 3.4 releases, but 3.4.0 and 3.4.1 can probably share one without too many problems. Read the release notes.
+In both the second and third case, you must be careful which database you assign to the instances: you cannot share the database between 3.3 and 3.4 releases, but 3.4.0 and 3.4.1 can share one without too many problems. Read the release notes to be sure.
 
 When you create a new username to install a parallel instance (or same username on a different server), you need the content of <code>~/var</code>, <code>~/local*</code>, and the database from your older installation.
 
-Example: upgrading a minor release
+== Reinstall a release ==
 
-<source lang="bash">
-tara$  taranis install --version 3.4.1-rc2 # Explicit version
-tara$  taranis install --version 3.4       # Newest version in 3.4
-</source>
+When working via GIT you may want to reinstall from source.  This may also happen when you have manually messed-up the installed sources f.i. for debugging.  You can rerun installation as often as you want: it should only make minimal changes to your configuration to make it work again.
 
-If you have GIT configured:
-
-<source lang="bash">
-tara$  cd ~/sources/taranis-3.4.1
-tara$  taranis install –--git              # Reinstall from GIT
-</source>
-
-Once you have bootstrapped a Taranis user, you probably do not need to check for missing perl or distributions modules anymore. You may skip these checks via:
+Once you have bootstrapped a Taranis user, you may want to skip the check for missing Perl modules or Linux packages. Newer versions have other bugs, and the check is relatively slow.  Skip these checks via:
 
 <source lang="bash">
 tara$  taranis install --no-internet       # Skip external  checks
 </source>
 
-= Upgrading/Installing via GIT =
+== installing via GIT ==
 
 (requires 3.4.1-rc3) Taranis release branches are available through public GitHub.  You will first need to install Taranis via a packages, as described about.  Then run this:
 ```bash
 tara$  taranis git init
-tara$  cd sources/taranis-git
-tara$  bin/taranis install
+tara$  taranis install      # adds GIT-setup to login
 # log-out and login again, pick the 'git' alternative.
+tara$  cd sources/taranis-git
+tara$  git checkout $any_branch
+tara$  taranis install      # code stays in GIT
+tara$  taranis restart      # daemon needs to run new code
 ```
 When you make changes to
 * the templates or in the 'scripts' directory, they will be visible in the installed site immediately.
 * changes in javascript, css, or images, require a shift-reload in your browser.
 * changes in the pm directory are only effective when you reload the server with `taranis restart'
 
-=== Git before 3.4.1-rc3 ===
+== Use GIT to upgrade a distributed version ==
+
+Once you have GIT configured, you can also upgrade an installed version.  In this case, the used files will get copied into `~taranis/taranis-$version`.  To achieve this, run (in any directory)
+
+<source lang="bash">
+tara$  taranis install --version 3.4.1-rc2 # Explicit version
+tara$  taranis install --version 3.4       # Newest version in 3.4
+</source>
+
+or
+
+<source lang="bash">
+tara$  cd ~/sources/taranis-3.4.1
+tara$  taranis install –--git              # Reinstall 3.4.1 from GIT
+</source>
+
+== Init GIT before 3.4.1-rc3 broken ==
 
 When your latest installation is 3.4.0, or 3.4.1-rc1 or -rc2, the 'init' will not select the correct repository.  In that case, run this to replace the 'init' in above procedure:
 ```bash
