@@ -32,7 +32,7 @@ The more popular options of the taranis-bootstrap commands are:
 
 Install the software under this username. You can safely run very distinct releases of Taranis under different usernames on the same server.
 
-= Questions During Installation =
+== Questions during installation ==
 
 During installation, you will get some questions. These values will get stored in <code>~taranis/etc/setup-generic</code> or <code>~taranis/etc/setup-$version</code> may change them later, by hand in that file, but need to rerun <code>taranis install</code> to effectuate them.
 
