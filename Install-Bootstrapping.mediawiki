@@ -2,7 +2,7 @@
 
 Since release 3.4.0, Taranis will install under a username, by default <code>taranis</code>. You may already have an older version of Taranis installed: 3.4 will try to attempt to convert your configuration.
 
-On a freshly installed host, you need to start with a Taranis distribution package. A Taranis distribution package is named as <code>taranis-$version.tar.gz</code>.  Go to the Wiki Home to find the latest release.
+On a freshly installed host, you need to start with a Taranis distribution package. A Taranis distribution package is named as <code>taranis-$version.tar.gz</code>. (Fill in your $version) Go to the Wiki Home to find the latest release.
 
 If you have not received the bootstrap script separately, you can extract it from the Taranis package itself:
 
@@ -11,7 +11,7 @@ root# tar xzf taranis-$version.tar.gz taranis-$version/taranis-bootstrap
 root# mv taranis-$version/taranis-bootstrap
 </source>
 
-With any recent bootstrap script, you run: (fill in your $version)
+With any recent bootstrap script, you run:
 
 <source lang="bash">
 root# ./taranis-bootstrap taranis-$version.tar.gz
