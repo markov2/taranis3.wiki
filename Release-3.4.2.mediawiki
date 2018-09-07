@@ -10,7 +10,7 @@ You can upgrade from 3.3.x to any 3.4.x directly, however: read the [[release-3.
 = Download =
 
 * Get the sources from GitHub: [[http://github.com/NCSC-NL/taranis3/releases/download/v3.4.2/taranis-3.4.2.tar.gz]] (Download)
-* Check the sha256sum: 982e838d1833e635b1156ec2935828bb0e2a0f19f3652495a251fe4e792930d1
+* Check the sha256sum: f20055787c78ac3063e3884416a1a2fe1342134829d8deee0a3289692b6109fa
 * Follow the instructions from the [[Installation Guide]]
 
 = Changes in 3.4.2 =
