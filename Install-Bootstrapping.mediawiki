@@ -8,7 +8,7 @@ If you have not received the bootstrap script separately, you can extract it fro
 
 <source lang="bash">
 root# tar xzf taranis-$version.tar.gz taranis-$version/taranis-bootstrap
-root# mv taranis-$version/taranis-bootstrap
+root# mv taranis-$version/taranis-bootstrap .
 </source>
 
 With any recent bootstrap script, you run:
