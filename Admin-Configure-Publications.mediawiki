@@ -74,14 +74,14 @@ To configure our Ubuntu-template we enter the following XML into the ‘Template
 <publication>
 <template>
 Ubuntu released updates for Ubuntu _fld_ubuntuversion_ to resolve this issue. You can install these updates by using 'apt-get update' and 'apt-get upgrade'. More information about the vulnerability can be found here:
-http://www.ubuntu.com/usn/USN-_fld_ID_
+http://www.ubuntu.com/usn/USN-_fld_id_
 </template>
 
 <fields>
 <fld_ubuntuversion desc="Ubuntu version(s)">
   multiple:8.04 LTS:10.04 LTS:11.10:12.04 LTS:12.10
 </fld_ubuntuversion>
-<fld_ID desc="Ubuntu-ID (USN-XXX-X):">text:170</fld_ID>
+<fld_id desc="Ubuntu-ID (USN-XXX-X):">text:170</fld_id>
 </fields>
 </publication>
 </source>
