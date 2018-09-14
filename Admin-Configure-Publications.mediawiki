@@ -1,3 +1,6 @@
+(Generic explanation on "publications" needed here)
+
+= Publication templates =
 
 Publication templates ease the process of advisory creation. You can create templates for texts that you often use in your publications. Taranis comes with several publication templates: ‘Advisory (email)’, ‘Advisory (update)’, ‘Advisory (forward), ‘Advisory (forward update)’, ‘End-of-Shift (email)’, and ‘End-of-Week (email)’. You can change these templates to adapt the standard NCSC-NL products for your own use.
 
@@ -11,7 +14,7 @@ these updates by using 'apt-get update' and 'apt-get upgrade'. More information 
 the vulnerability can be found here: http://www.ubuntu.com/usn/USN-1439-1
 </pre>
 
-= Creating publication templates =
+== Creating publication templates ==
 
 You can create a template for the text shown above by choosing “Publication Templates” from the main configuration screen and then clicking "add new publication template". The window that will open, allows you to specify some general properties of the template you’re about to create.
 
@@ -92,7 +95,7 @@ After you’ve entered the template, press the button to find out if your XML is
 
 [3.6] The list of fields is show in alphabetic order on the field name.  You can enforce your order by using a digit in the name, for instance "fld_1ubuntu" and "fld_2id".
 
-= Using publication templates =
+== Using publication templates ==
 
 The figure below shows how the Ubuntu-template can be used in an advisory.
 
