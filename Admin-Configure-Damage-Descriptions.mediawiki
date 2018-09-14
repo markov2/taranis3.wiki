@@ -1,0 +1,7 @@
+To standardize the damage descriptions for advisories, Taranis enables you to administer a standard list of damage descriptions to include in your advisory. Open the list of damage descriptions through “Damage description” on the “Publication configuration” pane.
+
+Examples of damage description that NCSC-NL uses in its advisories are ‘Remote code execution’ and ‘Denial of Service’. All the damage descriptions you add to this list, will automatically be loaded into the advisory.
+
+''Figure: a list of possible damage descriptions loaded in an advisory''
+
+[[images/List of possible damage descriptions loaded in an advisory.png]]
