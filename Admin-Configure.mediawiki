@@ -11,6 +11,8 @@ Option blocks:
 * [[Admin-Configure-Sources|configure Collector and Sources]]
 * [[Admin-Configure-Constituents|configure Constituents]]
 * [[Admin-Configure-Publications|configure Publications]]
+* [[Admin-Configure-Damage-Descriptions|configure Damage Descriptions]]
+* [[Admin-Configure-Software-Hardware|configure Software, Hardware and Platform names]] (CPEs)
 
 The other block:
 * [[Admin-Configure-Tools|configure Tools]]
