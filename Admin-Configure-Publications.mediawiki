@@ -13,7 +13,7 @@ these updates by using 'apt-get update' and 'apt-get upgrade'. More information 
 the vulnerability can be found here: http://www.ubuntu.com/usn/USN-1439-1
 </pre>
 
-You can create a template for the text shown above by choosing “Publication Templates” from the main configuration screen and then clicking ???. The window that will open, allows you to specify some general properties of the template you’re about to create.
+You can create a template for the text shown above by choosing “Publication Templates” from the main configuration screen and then clicking "add new publication template". The window that will open, allows you to specify some general properties of the template you’re about to create.
 
 ''Figure: New publication template''
 
@@ -59,7 +59,7 @@ The input type of the variables is defined in the <code><fields></code> containe
 </fld_ubuntuversion>
 </pre>
 
-Each variable must be represented as an XML-tag. The description for the variable is stored in the desc-attribute. Between the variable tags, the user can specify the type of input field (textarea, text, dropdown, radio or multiple). Properties for the input field are placed behind the type-indicator, divided by colons.
+Each variable must be represented as an XML-tag. The description for the variable is stored in the desc-attribute. Between the variable tags, the user can specify the type of input field (textarea, text, dropdown, radio, or multiple). Properties for the input field are placed behind the type-indicator, divided by colons.
 
 Example Result:
 * <code>textarea:10:20</code> Shows a text area with 10 columns and 20 rows.
@@ -86,7 +86,11 @@ http://www.ubuntu.com/usn/USN-_fld_id_
 </publication>
 </source>
 
-After you’ve entered the template, press the button to find out if your XML is syntactically correct. If validation of the template was successful, you can save it and use it in your publications. The figure below shows how the Ubuntu-template can be used in an advisory.
+After you’ve entered the template, press the button to find out if your XML is syntactically correct. If validation of the template was successful, you can save it and use it in your publications.  This validation step is very limited: most errors will only be discovered during the use of the template.
+
+[3.6] The list of fields is show in alphabetic order on the field name.  You can enforce your order by using a digit in the name, for instance "fld_1ubuntu" and "fld_2id".
+
+The figure below shows how the Ubuntu-template can be used in an advisory.
 
 ''Figure: Using templates''
 
