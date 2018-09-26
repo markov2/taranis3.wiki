@@ -24,8 +24,13 @@ If that results in a regression test failure then attempt it again adding the <c
 
 '''Proxy and other configuration'''
 
-When you need proxy or other settings, then add them to ''~/etc/CPAN-MyConfig.pm''.  These settings will get
-merged with the defaults of the Perl distribution into the file ''~/.cpan/CPAN/MyConfig.pm''
+When you need proxy or other settings, then add them to ''~/etc/CPAN-MyConfig.pm''.  For instance,
+```perl
+http_proxy => 'http://my-proxy-server',
+```
+You can find a full list of configurable options in the manual page named 'CPAN', section "Config Variables".
+
+These settings will get merged with the defaults of the Perl distribution into the file ''~/.cpan/CPAN/MyConfig.pm'' each time that you restart Taranis installation.  Editing this file or the system wide perl CPAN configuration file will not help you.
 
 = Various errors =
 
