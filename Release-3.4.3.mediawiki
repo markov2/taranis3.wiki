@@ -22,3 +22,10 @@ The #XXX numbers refer to internal issue numbers, which are not publicly availab
 * [[https://github.com/NCSC-NL/taranis3/releases/tag/v3.4.3]] (Changes)
 
 This release fixes two nasty mistakes in the 3.4.2 release which complicated fresh installations of Taranis.
+
+= Known issues =
+
+We will prepare a 3.4.4 to fix these issues, but until then please solve this yourself:
+
+* The install script install/801.upgrade-to-3.4.2 attempts to connect to the database in a way that does not always work.  In case you get an error, simply remove it and restart installation.
+* On RedHat 7.* you need to pre-install packages lbzip2 and rsync
