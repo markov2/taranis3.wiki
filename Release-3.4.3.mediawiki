@@ -29,5 +29,6 @@ We will prepare a 3.4.4 to fix these issues, but until then please solve this yo
 
 * The install script install/801.upgrade-to-3.4.2 attempts to connect to the database in a way that does not always work.  In case you get an error, simply remove the script (with 'rm') and restart installation.
 * On RedHat 7.* you need to pre-install packages lbzip2 and rsync (with 'yum install')
+* When you get 'ERROR: illegal version number '3.4.3.tar.gz', then move '''/home/taranis/taranis-*.tar.gz''' to '''/tmp''' (internal issue 241)
 
 You do not need to report these known issues again, but we would really like to know about other problems and inconveniences experienced during installation.  We lack resources to test all "supported" Linux environments for each minor release.
