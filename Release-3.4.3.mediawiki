@@ -1,6 +1,6 @@
 = Upgrade/Migration =
 
-3.4.3 is a bug-fix release for 3.4.
+3.4.3 is a bug-fix release for 3.4.  '''Please use a newer version, like [[Release 3.4.4]]'''
 
 * read changes in [[Release 3.4.2]] (2018-09-05)
 * read changes in [[Release 3.4.1]] (2018-05-22)
