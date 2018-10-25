@@ -16,7 +16,7 @@ To ensure you have a robust setup, we recommend that your system/configuration i
 
 = Supported Linux distributions =
 
-Taranis installation is only supported for the latest versions of CentOS (currently version 7 with or without SELinux), Ubuntu (currently 16.04LTS), and RedHat (7EL). We also run Taranis on RedHat 6EL and OpenSUSE 42.3/Tumbleweed, but those are not supported. It may work for you.
+Taranis installation is only supported for the latest versions of CentOS (currently version 7 with or without SELinux), Ubuntu (16.04LTS or 18.04LTS), and RedHat (7EL). We also run Taranis on RedHat 6EL and OpenSUSE Leap 42.3/Leap 15/Tumbleweed, but those are not supported. It may work for you.
 
 NCSC will try to help you with Taranis on request, but without guarantee on success or response time (Best effort).
 
