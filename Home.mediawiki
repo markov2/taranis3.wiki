@@ -13,3 +13,4 @@ Taranis scans the internet for texts about digital threats and vulnerabilities i
 
 * [[release-3.5.0|Release 3.5.0]]: no release date yet (we are testing rc1)
 
+Bart was here
