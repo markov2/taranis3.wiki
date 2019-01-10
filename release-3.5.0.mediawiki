@@ -1,4 +1,4 @@
-This page is work in progress: it contains documentation fragments for features which probably make it into 3.5.  You cannot use them yet.
+This page contains information about release 3.5.0, which contains new developments.  It also contains all patches which have been applied to 3.4.4
 
 = Changes =
 
@@ -9,22 +9,9 @@ This page is work in progress: it contains documentation fragments for features 
 = Upgrade =
 
 == Default reply-to header ==
-New option '''mail_reply_to''' to set a "Reply-To" header in any message sent.
+New option '''mail_reply_to''' to set a "Reply-To" header in any message sent.  When you do not configure this, the header will not be included (which is compatible with earlier releases: no such header)
 
 Configure '''~taranis/etc/taranis.conf.xml''' with
 ```xml
    <mail_reply_to>info@example.com</mail_reply_to>
 ```
-
-== private website plugin ==
-The Website plugin can be used to implement your own step after advisory publication, which may be used to put advisories on your website... but may be used to implement other distributions.
-
-Configure the plugin in '''~taranis/etc/taranis.conf.xml''' like this:
-
-```
-    <publish_website>
-       <implementation>Taranis::Website::XXX</implementation>
-       <configuration>var/website/XXX.xml</configuration>
-    </publish_website>
-```
-Then you leave the '''implementation''' field empty, then publishing to the website is disabled.  It will not be visible in the web-interface.
