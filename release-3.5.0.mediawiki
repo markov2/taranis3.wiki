@@ -1,12 +1,29 @@
 This page contains information about release 3.5.0, which contains new developments.  It also contains all patches which have been applied to 3.4.4
 
+= Improvements =
+
+* Faster search
+* Support for RedHat 7
+* Release 3.4.0 added short-cut '^' to the assess page, to select all items above the current.  Now, we also have a '!' which selects everything visible below.
+* Add reply-to header to publications
+* Advisory printed preview now contains advisory matrix
+* Add "taranis send year-stats"
+* Add "taranis db remove-items"
+* Add "taranis db schema-version"
+* Add "taranis install --remove" to get rid of unused software versions
+
 = Changes =
 
-* faster search
-* publish to additional sources (website)
-* release 3.4.0 added short-cut '^' to the assess page, to select all items above the current.  Now, we also have a '!' which selects everything visible below.
+* Renamed "taranis specint send-reminders" to "taranis send specint-reminders"
 
-= Upgrade =
+= How to upgrade =
+You can upgrade directly from 3.3.4 or any 3.4 release.
+
+== Download ==
+
+* Get the sources from GitHub: [[http://github.com/NCSC-NL/taranis3/releases/download/v3.5.0/taranis-3.5.0.tar.gz]] (Download)  '''not available yet'''
+* Check the sha256sum: '''XXX'''
+* Follow the instructions from the [[Installation Guide]]
 
 == Default reply-to header ==
 New option '''mail_reply_to''' to set a "Reply-To" header in any message sent.  When you do not configure this, the header will not be included (which is compatible with earlier releases: no such header)
