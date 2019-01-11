@@ -2,15 +2,16 @@ This page contains information about release 3.5.0, which contains new developme
 
 = Improvements =
 
-* Faster search
+* Much faster search.
 * Support for RedHat 7
 * Release 3.4.0 added short-cut '^' to the assess page, to select all items above the current.  Now, we also have a '!' which selects everything visible below.
-* Add reply-to header to publications
+* Add reply-to header to publications.
+* sort buttons on product- and publication text areas.
 * Advisory printed preview now contains advisory matrix
-* Add "taranis send year-stats"
-* Add "taranis db remove-items"
-* Add "taranis db schema-version"
-* Add "taranis install --remove" to get rid of unused software versions
+* Add "taranis send year-stats".
+* Add "taranis db remove-items".
+* Add "taranis db schema-version".
+* Add "taranis install --remove" to get rid of unused software versions.
 
 = Changes =
 
