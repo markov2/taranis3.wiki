@@ -1,6 +1,6 @@
 = Upgrade/Migration =
 
-3.4.4 is a bug-fix release for 3.4.
+3.4.4 is a bug-fix release for 3.4.  There is a newer release: [[release-3.5.0|release 3.5.0]]  It is very simple and safe to upgrade to that release: there are changes but only few extensions the database.
 
 * See changes in all releases at [[https://github.com/NCSC-NL/taranis3/releases]]
 * [[Release 3.4.3]] (2018-09-20)
