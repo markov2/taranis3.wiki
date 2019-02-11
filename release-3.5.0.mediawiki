@@ -21,7 +21,8 @@ This page contains information about release 3.5.0, which contains new developme
 You can upgrade directly from 3.3.4 or any 3.4 release.
 
 == Known issues ==
-In one of the last RCs, we accidentally broke searching in products.  We will release 3.5.1 soon, to fix this inconvenience (patches still need to see testing)
+* In one of the last RCs, we accidentally broke searching in products.  We will release 3.5.1 soon, to fix this inconvenience (patches still need to see testing)
+* Pre-installation, the perl module File::Remove must be present.  Install this via your distribution or "cpan -i File::Remove".  (issue #19, internal issue 269)
 
 == Download ==
 
