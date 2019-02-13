@@ -4,7 +4,9 @@ Taranis scans the internet for texts about digital threats and vulnerabilities i
 
 = Documentation =
 
+* [[Installation Guide]]
 * [[Administration Guide]]
+* [[Developers Guide]]
 
 = Installation =
 
