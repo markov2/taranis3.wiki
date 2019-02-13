@@ -98,7 +98,7 @@ or
 
 <source lang="bash">
 tara$  cd ~/sources/taranis-3.4.1
-tara$  taranis install –--git              # Reinstall 3.4.1 from GIT
+tara$  taranis install --git               # Reinstall 3.4.1 from GIT
 </source>
 
 == Init GIT before 3.4.1-rc3 broken ==
