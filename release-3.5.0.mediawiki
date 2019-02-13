@@ -21,6 +21,7 @@ This page contains information about release 3.5.0, which contains new developme
 You can upgrade directly from 3.3.4 or any 3.4 release.
 
 == Known issues ==
+* When you have put your tar-ball in the home directory of the taranis user, you will get an ugly error message ''ERROR: cannot read from /home/taranis/etc/setup-*.json for JSON''  Work-around: move the file to '/tmp'. This gets fixed in 3.5.1.
 * In one of the last RCs, we accidentally broke searching in products.  We will release 3.5.1 soon, to fix this inconvenience (patches still need to see testing)
 * Pre-installation, the perl module File::Remove must be present.  Install this via your distribution or "cpan -i File::Remove".  (issue #19, internal issue 269)
 
