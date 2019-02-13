@@ -2,4 +2,4 @@ The Developers Guide is just being started.  It will try to explain parts of the
 
 * [[Coding style]]
 * Database
-  * [[primary key (id) ranges]]
+  * [[Primary key (id) ranges]]
