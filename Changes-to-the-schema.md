@@ -11,12 +11,14 @@ This works when you make a change in 'develop', for instance add an index or con
 - the script name starts with four digits: the first to are the digits of the next major release.  For instance, when  the next release is 3.6.0, than start with 3600.  The last two digits are simply sequential.  The four digits are followed by a dot and a short indication about the purpose.
 - your script may also implement content changes or transformations.  The script runs in a single transaction: when it fails anywhere, data changes will get reverted.
 - run the script via "taranis install --no-internet" until it works.
+- "git add install/db-upgrade-scripts/3600.*"
 - apply the same changes to install/db-load/taranis-schema.sql
 - do not forget to change the schema version in that same file:
 ```
 - INSERT INTO taranis VALUES ('schema_version', 3456);
 + INSERT INTO taranis VALUES ('schema_version', 3600);
 ```
+* "git commit -a"
 
 # Complex changes
 
