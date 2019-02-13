@@ -18,12 +18,13 @@ The server implementation can be found in "pm/"  (should have been "lib/").  Mod
 ## Javascript
 
 Templates and responses to Ajax calls may order the browser to load Javascript modules, which can be found in
-"webinterface/include/js/".  It's a shame that this directory mixes external javascript components with Taranis
-specific components.
+"webinterface/include/js/".
+
+It's a shame that this directory mixes external javascript components with Taranis specific components. Also, at least 90% of all Javascript code is used for Ajax calls to fetch page fragments. There is too little abstraction, so far too much code to maintain.
 
 ## Ajax
 
-At least 90% of all Javascript code is used for Ajax calls to fetch page fragments. There is too little abstraction, so far to large.  The process looks like this:
+The process looks like this:
 
 * Some browser event gets triggered, for instance a click on a button which should open a popup.
 * The browser creates a popup to later display the information in
