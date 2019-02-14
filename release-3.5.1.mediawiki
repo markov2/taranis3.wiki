@@ -1,0 +1,25 @@
+This page contains information about release 3.5.1, the first maintenance release in 3.5.0.
+
+= Changes =
+This release fixes the known issues for the [[release-3.5.0|3.5.0 release]], and adds no new features.
+- #241 Profile generation dies when distribution in /home/taranis
+- #266 Analysis open crashes list on the background
+- #269 (E#19) File::Remove missing at install
+
+Various serious issues with complex searching should have been fixed now.  Search in publications got
+seriously broken by our last 3.5.0 release candidate, but did not work correctly before that bug either.
+
+= How to upgrade =
+You can upgrade directly from 3.3.4, any 3.4 release, and 3.5.0.
+
+== Known issues with this release ==
+(none yet)
+
+== Download ==
+
+* Get the sources from GitHub: [[http://github.com/NCSC-NL/taranis3/releases/download/v3.5.1/taranis-3.5.1.tar.gz]] (Download)
+* Check the sha256sum: 286a1903e6925700491f1e82ee90201d0f7b0a0c5aad7fc434cc42110637688f
+* Follow the instructions from the [[Installation Guide]]
+
+== Configuration ==
+When you are upgrading from 3.4.x, you need to read the upgrade info from [[release-3.5.0|release 3.5.0]], which explains how to configure new features.
