@@ -1,5 +1,7 @@
 This page contains information about release 3.5.0, which contains new developments.  It also contains all patches which have been applied to 3.4.4
 
+'''This release has been succeeded by [[release-3.5.1|Release 3.5.1]], which fixes some bugs.'''
+
 = Improvements =
 
 * Much faster search.
@@ -27,6 +29,7 @@ You can upgrade directly from 3.3.4 or any 3.4 release.
 
 == Download ==
 
+* '''This release has been succeeded by [[release-3.5.1|Release 3.5.1]], which fixes above issues.'''
 * Get the sources from GitHub: [[http://github.com/NCSC-NL/taranis3/releases/download/v3.5.0/taranis-3.5.0.tar.gz]] (Download)
 * Check the sha256sum: 637ccf1c20c2c2234f9cca236a03cab74c2db89c97772e3a6b0e278307f62e56
 * Follow the instructions from the [[Installation Guide]]
