@@ -13,7 +13,7 @@ seriously broken by our last 3.5.0 release candidate, but did not work correctly
 You can upgrade directly from 3.3.4, any 3.4 release, and 3.5.0.
 
 == Known issues with this release ==
-(none yet)
+- Taranis 3.5 requires PostgreSQL 9.5
 
 == Download ==
 
