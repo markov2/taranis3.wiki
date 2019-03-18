@@ -3,6 +3,7 @@ The Developers Guide is just being started.  It will try to explain parts of the
 * Programming
   * [[Directory structure]]
   * [[Coding style]] (Perl)
+  * [[Code cleanup Perl]]
 * Database
   * [[Primary key (id) ranges]]
   * [[Changes to the schema]]
