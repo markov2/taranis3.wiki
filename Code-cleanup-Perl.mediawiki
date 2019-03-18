@@ -1,3 +1,5 @@
+For good examples of coding, see <code>pm/Taranis/Constituent/*.pm</code> (since release 3.7.0) and <code>scripts/mod_tools/phishing_checker/phishing_overview.pl</code> (since release 3.6.0).  Please study that code.
+
 = Validation =
 Do check the pattern of parameters very early in any each sub which receives form fields, using <code>val_int</code> and <code>val_text</code>
 Only a few modules have been rewritten: have a look at the constituent handling and phishing checker for examples how code should look.
@@ -83,8 +85,9 @@ $log_error_enabled = Config->isEnabled('syslog');
 = Perl syntax improvements =
 
 * Do not use the same reference more than once: use helper variables.
+* Inline variables which are only used once, unless that adds complication to readibility.
 * Switch 'use warnings;' on, per module: may produce many warnings.
-* Replace "<code>my (%kvArgs) = @_</code>" by "<code>my %kvArgs = @_</code>", because <code>%kvArgs</code> already enforces LIST context.
+* Replace "<code>my (%kvArgs) = @_</code>" by "<code>my %kvArgs = @_</code>", because <code>%kvArgs</code> already enforces LIST context.  Yes, <code>kvArgs</code> is a stupid name.
 * Replace "<code>($condition) ? 1 : 0</code>" by "<code>$condition || 0</code>".  The parenthesis around the condition are superfluous.  When setting-up template variables or database fields, you need an explicit '0' instead of 'undef' which is the default for false.
 * Replace
 ```perl
