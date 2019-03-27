@@ -7,8 +7,6 @@ installation into a 3.4 version.
 Release 3.4.0 is not linked to this GitHub repository.  It was accompanied by three PDF documents which have
 meanwhil been converted to this wiki.
 
-* [https://taranis.ncsc.nl Download & Papers]
-
 = New features and enhancements =
 
 Taranis version 3.4 is the successor of version 3.3.  It contains about
