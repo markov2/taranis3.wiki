@@ -3,6 +3,9 @@ This page lists features and changes which will probably make it into release 3.
 == Small improvements ==
 *
 
+== Known issues ==
+* XML feeds (sources using parser 'xml') will produce all items again: you will see old items arrive again.  This is caused by a bugfix which slightly modifies the text which gets check-summed.
+
 == private website plugin ==
 The Website plugin can be used to implement your own step after advisory publication, which may be used to put advisories on your website... but may be used to implement other distributions.
 
