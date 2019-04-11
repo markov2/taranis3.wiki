@@ -1,3 +1,4 @@
+* [[Home]] (Download)
 * [[Installation Guide]]
 ** [[Install-Prepare-a-System|Prepare a System]]
 ** [[Install-Bootstrapping|Bootstrapping]]
