@@ -1,0 +1,17 @@
+This page contains information about release 3.6.1, the first public release in the 3.6 branch.  The 3.6 branch mainly contains fixes without visual impact, to prepare for 3.7 which is expect to see two large feature extensions.
+
+= Changes =
+
+= How to upgrade =
+You can upgrade directly from 3.3.4, and any 3.4 or 3.5 release.
+
+== Known issues with this release ==
+* A buglet was fixed in relation to newline handling in XML feeds.  However, this causes all items from those feeds to change: they will reappear in the assess list.  It may take some effort to remove those duplicate items by hand.
+
+== Download ==
+* Get the sources from GitHub: [[http://github.com/NCSC-NL/taranis3/releases/download/v3.6.1/taranis-3.6.1.tar.gz]] (Download)
+* Check the sha256sum: e7305e2c620a46bcc6b81adca6b4bda2f2d78e33543e5d242d0e0ba6d5e59738
+* Follow the instructions from the [[Installation Guide]]
+
+== Configuration ==
+You have to apply all configuration changes as described in releases since the previous version you have installed. Start with getting your configuration to [[release-3.5.1|Release 3.5.1]].  At the moment, we are not aware of any required configuration changes to get 3.6.1 to work.
