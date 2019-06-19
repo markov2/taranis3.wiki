@@ -4,4 +4,5 @@ The goal of this document is to explain and guide you through the initial instal
 # [[Install-Bootstrapping|Bootstrapping an Installation]]
 # [[Install-Problems|Solving issues during Installation]]
 # [[Install-Configuration|Initial Configuration]]
+# [[Taranis4u]]
 
