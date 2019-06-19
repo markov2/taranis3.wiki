@@ -1,0 +1,18 @@
+= Taranis4u =
+
+The Taranis4u is a "big screen": it shows various kinds of statistics about the Taranis processes, like the number of unread news items.
+
+== Access the vhost ==
+
+The configuration of the Tarans4u website can be read in <code>~taranis/lib/apache_vhost4u.conf</code>.  It requires you to define an additional hostname for your server.  When your taranis hostname is <code>advs.example.com</code>, then the taranis4u website is on <code>advs4u.example.com</code>.  When your hostname ends on a digit, an additional dash gets added <code>taranis3.example.com</code> becomes <code>taranis3-4u.example.com</code>.
+
+== Running on an other server ==
+
+Although the default installation will set-up Taranis4u on the same server as Taranis runs, it should be possible to run it on a different server.  The Taranis4u website has separate code (in the <code>taranis4u</code> directory of the distribution) and communicates to the main Taranis via a REST interface.
+
+(Please contribute the procedure you followed to achieve this, to help an other)
+== Examples ==
+
+[[images/t4u-index.png|height=400px|Front page]]
+[[images/t4u-assess.png|height=400px|Assess page]]
+[[images/t4u-pending.png|height=400px|Analyses pending page]]
