@@ -1,0 +1,16 @@
+This page contains information about release 3.6.2, the first bugfix release in the 3.6 branch.  The 3.6 branch mainly contains fixes without visual impact, to prepare for 3.7 which is expect to see two large feature extensions.
+
+= Changes =
+
+= How to upgrade =
+You can upgrade directly from 3.3.4, and any 3.4, 3.5, or 3.6 release.
+
+== Known issues with this release ==
+
+== Download ==
+* Get the sources from GitHub: [[http://github.com/NCSC-NL/taranis3/releases/download/v3.6.2/taranis-3.6.2.tar.gz]] (Download)
+* Check the sha256sum: 9d0021a7fa4190651fb1ccdc08577d82e192a2ae6a63cb284781cc45d22eb497
+* Follow the instructions from the [[Installation Guide]]
+
+== Configuration ==
+You have to apply all configuration changes as described in releases since the previous version you have installed. Start with getting your configuration to [[release-3.6.1|Release 3.6.1]].  At the moment, we are not aware of any required configuration difference between 3.5 and 3.6.
