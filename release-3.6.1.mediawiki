@@ -1,3 +1,5 @@
+'''This is not the latest version.  Please use a newer version, like [[Release 3.6.2]]'''
+
 This page contains information about release 3.6.1, the first public release in the 3.6 branch.  The 3.6 branch mainly contains fixes without visual impact, to prepare for 3.7 which is expect to see two large feature extensions.
 
 = Changes =
