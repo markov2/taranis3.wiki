@@ -1,3 +1,5 @@
+'''This is not the latest version.  Please use a newer version, like [[Release 3.6.2]]'''
+
 This page contains information about release 3.5.1, the first maintenance release in 3.5.0.
 
 = Changes =
