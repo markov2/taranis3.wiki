@@ -68,13 +68,11 @@ Once you have bootstrapped a Taranis user, you may want to skip the check for mi
 tara$  taranis install --no-internet       # Skip external  checks
 </source>
 
-== installing via GIT ==
+== Installing via GIT ==
 
 (requires 3.4.1-rc3) Taranis release branches are available through public GitHub.  You will first need to install Taranis via a packages, as described about.  Then run this:
 ```bash
 tara$  taranis git init
-tara$  taranis install      # adds GIT-setup to login
-# log-out and login again, pick the 'git' alternative.
 tara$  cd sources/taranis-git
 tara$  git checkout $any_branch
 tara$  taranis install      # code stays in GIT
