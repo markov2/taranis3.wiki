@@ -7,4 +7,5 @@ information to configure and maintain a Taranis installation.
 # [[Admin-CLI|Configuration (via CLI)]]
 # [[Admin-Configure|Configuration (Graphical)]]
 # [[Admin-Maintenance|Automate Maintenance]]
+# [[Plugins]]
 
