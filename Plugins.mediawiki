@@ -1,0 +1,15 @@
+= Plugins =
+
+At NCSC, we use our own fork on top of the public Taranis release.  This has only one reason: that code is very, very bound to our own environment.  Only a few of Taranis' components are nicely pluggable.  Other changes can get their place in your own fork of this project.
+
+== How to create plugins ==
+
+The few components which support pluggable code do support your private namespace.  At the moment, there are two of those: for sub-commands of <tt>bin/taranis</tt>, and for the REST server. Configure <tt>local_package_base</tt> in the <tt>taranis.conf.xml</tt> file.
+
+For instance, we use <tt>NCSC_NL</tt> which will try to load additional components from the <tt>NCSC/Command/*.pm</tt> (new sub-commands for the 'taranis' command) and <tt>NCSC_NL/REST/*.pm</tt> (additional REST server calls).
+
+== NCSC extensions ==
+When you start developing your own plugins, you may want to have a look at our extensions as example.  That's the only reason to list them here.
+# an additional step after sending advisory emails, to publish them to the website.
+# import constituent groups (organizations) and their individuals (contact persons) into Taranis automatically
+# publish selected items to Confluence
