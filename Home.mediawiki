@@ -11,6 +11,7 @@ Taranis scans the internet for texts about digital threats and vulnerabilities i
 = Installation =
 
 * [[Installation Guide]] (generic)
+* [[release-3.7.3|Release 3.7.3]] expected soon
 * [[release-3.6.2|Release 3.6.2]] (2019-06-20) release notes & download, '''current'''
 * [[release-3.5.1|Release 3.5.1]] (2019-02-14) release notes & download, '''maintenance'''
 * [[Release 3.4.4]] (2018-10-16) release notes & download, '''End Of Life'''
