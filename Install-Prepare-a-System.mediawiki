@@ -1,3 +1,7 @@
+= Disclaimeer =
+
+NCSC will try to help you with Taranis on request, but without guarantee on success or response time (Best effort).
+
 = Hardware requirements =
 
 It is difficult to provide hard requirements regarding CPU, internal memory and disk space needed to run Taranis. We recommend a minimal configuration with around 10 GB of disk space, 1 processor with 4 cores, and 4 GB of internal RAM.
@@ -16,15 +20,17 @@ To ensure you have a robust setup, we recommend that your system/configuration i
 
 = Supported Linux distributions =
 
-Taranis installation is only supported for the latest versions of CentOS (currently version 7 with or without SELinux), Ubuntu (16.04LTS or 18.04LTS), and RedHat (7EL). We also run Taranis on RedHat 6EL and OpenSUSE Leap 42.3/Leap 15/Tumbleweed, but those are not supported. It may work for you.
-
-NCSC will try to help you with Taranis on request, but without guarantee on success or response time (Best effort).
+Taranis installation is only supported for
+* the latest versions of CentOS (currently version 7 with or without SELinux),
+* Ubuntu (16.04LTS, 18.04LTS, 20.04LTS), and
+* RedHat (7EL).
+We also run Taranis on RedHat 6EL and OpenSUSE Leap 42.3/Leap 15/Tumbleweed, but those are not supported. It may work for you.
 
 = Prepare a server =
 
 Install a server or VM with one of the supported operating systems. Configure a hostname.
 
-<blockquote>NOTE: It is not easy to install Taranis in Docker, because we run multiple daemons. Although there are some tricks to get it work, of course.
+<blockquote>NOTE: It would not be easy to put Taranis in Docker, because it runs multiple daemons.
 </blockquote>
 
 == Install Perl, if not installed. ==
