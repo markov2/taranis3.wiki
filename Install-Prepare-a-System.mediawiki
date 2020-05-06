@@ -30,11 +30,7 @@ Install a server or VM with one of the supported operating systems. Configure a 
 == Install Perl, if not installed. ==
 
 * For CentOS, run <code>yum install perl</code>.
-* On Ubuntu, run <code>apt-get install perl-modules</code>
-
-Upgrade Perl’s CPAN.pm to at least 1.94_63 (released in 2011) with
-
-<source lang="bash">perl -MCPAN -e 'install CPAN'</source>
+* On Ubuntu 16.04LTS (not needed for 20.04), run <code>apt-get install perl-modules</code>.  Upgrade Perl’s CPAN.pm to at least 1.94_63 (released in 2011) with <source lang="bash">perl -MCPAN -e 'install CPAN'</source>
 
 == Configure an MTA (mail transfer agent) ==
 
