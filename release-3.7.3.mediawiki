@@ -4,6 +4,7 @@ This page contains information about release 3.7.3, the first public release in 
 
 * sub-commands of the 'taranis' command and the REST server operations can use your own namespace.  See [[Plugins]].
 * The central pages moved from activity icons presented as images to the recognizable fontawesome icon set.  These scale.
+* One user can now have multiple roles (gets the rights related to any of the roles he/she is in)
 * Dozens of minor fixes.
 
 == How to upgrade ==
