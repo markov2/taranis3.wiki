@@ -98,10 +98,3 @@ or
 tara$  cd ~/sources/taranis-3.4.1
 tara$  taranis install --git               # Reinstall 3.4.1 from GIT
 </source>
-
-== Init GIT before 3.4.1-rc3 broken ==
-
-When your latest installation is 3.4.0, or 3.4.1-rc1 or -rc2, the 'init' will not select the correct repository.  In that case, run this to replace the 'init' in above procedure:
-```bash
-tara$  git clone git@github.com:NCSC-NL/taranis3.git ~taranis/sources/taranis-git
-```
