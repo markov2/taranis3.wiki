@@ -6,6 +6,7 @@ This page contains information about release 3.7.3, the first public release in 
 * The central pages moved from activity icons presented as images to the recognizable fontawesome icon set.  These scale.
 * One user can now have multiple roles (gets the rights related to any of the roles he/she is in)
 * Dozens of minor fixes.
+* Older releases will not be available in parallel (on other ports)
 
 == How to upgrade ==
 You can upgrade directly from 3.3.4, and any 3.4, 3.5, or 3.6 release.
