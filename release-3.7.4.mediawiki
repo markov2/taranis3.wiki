@@ -13,6 +13,8 @@ You can upgrade directly from 3.3.4, and any 3.4, 3.5, or 3.6 release.
 
 == Known issues with this release ==
 
+* Call-list does not contain all people to be called (patch available)
+
 == Download ==
 * Get the sources from GitHub: https://github.com/NCSC-NL/taranis3/releases/download/v3.7.4/taranis-3.7.4.tar.gz
 * Check the sha256sum: 2e8ab25a969fa61a8503960a69a17ab0e73f56efc62fcb9c92aa2d4da59b5b3d
