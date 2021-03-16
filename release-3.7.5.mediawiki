@@ -1,5 +1,3 @@
-= TO BE RELEASED TODAY =
-
 This page contains information about release 3.7.5, the first bug-fix release for the 3.7 branch.  The main reason for this release, is a new release of SQL::Abstract which breaks close to every database query in Taranis.
 
 Read [[release-3.7.4|Release 3.7.4]] about changes to 3.6 and older releases. 
