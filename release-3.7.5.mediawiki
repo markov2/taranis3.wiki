@@ -1,6 +1,8 @@
 = TO BE RELEASED TODAY =
 
-This page contains information about release 3.7.5, the first bug-fix release for the 3.7 branch.  Read [[release-3.7.4|Release 3.7.4]] about changes to 3.6 and older releases. 
+This page contains information about release 3.7.5, the first bug-fix release for the 3.7 branch.  The main reason for this release, is a new release of SQL::Abstract which breaks close to every database query in Taranis.
+
+Read [[release-3.7.4|Release 3.7.4]] about changes to 3.6 and older releases. 
 
 == Changes ==
 * #361 Individuals without roles not shown in call list
@@ -16,7 +18,7 @@ You can upgrade directly from 3.3.4, and any 3.4, 3.5, 3.6 or 3.7 release.
 
 == Download ==
 * Get the sources from GitHub: https://github.com/NCSC-NL/taranis3/releases/download/v3.7.5/taranis-3.7.5.tar.gz
-* Check the sha256sum: 
+* Check the sha256sum: b00f4fa14297be00ca9f621b7e9bada9242b58156a89947faf2f2db0b426f557
 * Follow the instructions from the [[Installation Guide]]
 
 == Configuration ==
