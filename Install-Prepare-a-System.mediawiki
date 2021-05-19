@@ -1,4 +1,4 @@
-= Disclaimeer =
+= Disclaimer =
 
 NCSC will try to help you with Taranis on request, but without guarantee on success or response time (Best effort).
 
