@@ -1,8 +1,31 @@
-(Generic explanation on "publications" needed here)
+= Publication types =
+
+Publications are products which are directed toward consumers.  With standardized templates, you can shape them to your own needs, with a kind of template system.  The following publication types have their own template group:
+* "Advisory (email)"
+* "Advisory (update)", when an advisory gets a new version
+* "Advisory (forward)", forward advisory from a different source
+* "Advisory (forward_update)"
+* "Advisory (website)", publish advisory to the website
+* "Advisory (website_update)"
+* "End-of-Shift (email)", inform the next working shift about the current status
+* "End-of-Day (email)", summary with classified information
+* "End-of-Day (email_public)", summary with only non-classified information
+* "End-of-Week (email).
+
+Each of the types can have multiple templates.
+
+Organizations (Constituent Groups) have a type, which restrict all their employees (Constituent Individuals) to a sub-set of these products.  Per person, you can pick products from that restricted list.  But you cannot select the "update" versions: their are used automatically when their initial publication type is assigned to the person.  For instance, when someone has "Advisory (email)" as publication it will receive,
+it will also get publications "Advisory (update)".
+
+For people, you can also select two very weird publication types.  They are not publications at all!!!  They have no associated templates.
+Those are
+* "Advisory (XML)", add an XML attachment to each "Advisory (email)" publication.
+* [3.8] "Advisory (only H/H)", only send "Advisory (email)" publications when they are High/High: very serious.
+These two can be combined.  They should have been implemented as modifiers on the product, as flags.  They are ignored when the "Advisory (email)" is not selected for the user.
 
 = Publication templates =
 
-Publication templates ease the process of advisory creation. You can create templates for texts that you often use in your publications. Taranis comes with several publication templates: ‘Advisory (email)’, ‘Advisory (update)’, ‘Advisory (forward), ‘Advisory (forward update)’, ‘End-of-Shift (email)’, and ‘End-of-Week (email)’. You can change these templates to adapt the standard NCSC-NL products for your own use.
+Publication templates ease the process of advisory creation. You can create templates for texts that you often use in your publications. You can change these default Taranis templates for your own use.
 
 The strength of templates lies in the fact that you can easily create publications thereby avoiding errors and using uniform texts. To enable flexibility in your templates, you can use variables in your texts.
 
