@@ -47,5 +47,4 @@ alternatives, and Taranis cannot make that choice for you.
 
 So, when you have chosen to use https, you will always get this error.  The Apache2 error will tell you which file in <code>~/etc/apache-vhost-extra/</code> you need to change.
 
-Consider consulting the NCSC whitepaper on TLS (in dutch) for information on a secure configuration of TLS: https://www.ncsc.nl/actueel/whitepapers/ict-beveiligingsrichtlijnen-voor-transport-layer-security-tls.html.
-
+Consider consulting the NCSC whitepaper on TLS (in dutch) for information on a secure configuration of TLS: https://www.ncsc.nl/documenten/publicaties/2021/januari/19/ict-beveiligingsrichtlijnen-voor-transport-layer-security-2.1.
